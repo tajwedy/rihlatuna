@@ -558,13 +558,13 @@ function bindAcct(){const o=$('lout');if(o)o.onclick=()=>{setSess(null);PR={};tr
 const CPBOX='<div class="lg" id="cpbox" hidden><label>الرمز الحالي<input id="cpo" type="password" inputmode="numeric" autocomplete="current-password"></label><label>الرمز الجديد (٤ إلى ٨ أرقام)<input id="cpn" type="password" inputmode="numeric" autocomplete="new-password"></label><button class="s" id="cpgo">حفظ الرمز</button><p class="lerr" id="cperr" role="alert"></p></div>';
 function renderTrk(){_renderTrk();const b=$('tbody');if(b&&SESS&&!$('trk').hidden&&!b.querySelector('.acct')){b.insertAdjacentHTML('afterbegin',acctHTML()+(SESS.r==='s'?CPBOX:''));bindAcct()}}
 function _renderTrk(){const b=$('tbody');if(!b||$('trk').hidden)return;
- if(!SESS){showLogin(b);return}
+ if(!SESS&&API){showLogin(b);return}
  if(OWN&&!TSEL){$('tlink').textContent='متابعة الطالبات';
   if(!DB){b.innerHTML='<h2 class="th">متابعة الطالبات</h2><p class="soon">تعذّر الوصول إلى بيانات المتابعة.</p>';return}
   b.innerHTML=`<h2 class="th">متابعة الطالبات</h2><p class="mhint">تظهر هنا كل الطالبات وإنجازهن. اضغطي على اسمها لرؤية تفاصيل أورادها.</p>`+(STU.length?`<div class="slist">${STU.map(x=>{const d=summary(x.c);return `<button class="srow" data-id="${esc(x.id)}"><b>${esc(NAMES[x.id]||'طالبة')}</b><span class="bar"><i style="width:${Math.round(d/60*100)}%"></i></span><span>${ar(d)} / ٦٠ وردًا</span><small>${x.u?new Date(x.u).toLocaleDateString('ar-SA'):''}</small></button>`}).join('')}</div>`:'<p class="soon">لم تسجّل أي طالبة إنجازًا بعد.</p>');return}
  const ro=!!TSEL;const c=ro?((STU.find(x=>x.id===TSEL)||{}).c||{}):PR;const d=summary(c);
  const who=ro?esc(NAMES[TSEL]||'طالبة'):'صفحتي';
- b.innerHTML=`<h2 class="th">${ro?'متابعة: '+who:'صفحة متابعتي'}</h2><div class="tsum"><span class="bar big"><i style="width:${Math.round(d/60*100)}%"></i></span><b>${ar(d)} من ٦٠ وردًا مكتملة</b></div>${!ro&&!(DB&&ME)?'<p class="mhint">تُحفظ متابعتك على هذا الجوال فقط حتى يعود الاتصال.</p>':''}${!ro&&DB&&ME&&!PREADY?'<p class="mhint">جارٍ تحميل متابعتك…</p>':''}`+
+ b.innerHTML=`<h2 class="th">${ro?'متابعة: '+who:'صفحة متابعتي'}</h2><div class="tsum"><span class="bar big"><i style="width:${Math.round(d/60*100)}%"></i></span><b>${ar(d)} من ٦٠ وردًا مكتملة</b></div>${!ro&&!(DB&&ME)?'<p class="mhint">تُحفظ متابعتك على هذا الجوال، فلا تمسحي بيانات المتصفح.</p>':''}${!ro&&DB&&ME&&!PREADY?'<p class="mhint">جارٍ تحميل متابعتك…</p>':''}`+
   S.map((su,i)=>{const ws=WARDS.map(RG).filter(w=>w[1]===7+i);if(!ws.length)return '';return `<h3 class="tsh">سورة ${su.n}</h3>`+ws.map(w=>rowHTML(w,c[w[0]],ro||(DB&&ME&&!PREADY))).join('')}).join('')}
 $('tbody').addEventListener('click',e=>{const sr=e.target.closest('.srow');if(sr){TSEL=sr.dataset.id;renderTrk();scrollTo(0,0);return}
  const t=e.target.closest('button');if(!t||t.disabled||TSEL)return;const n=+t.dataset.w;if(!n)return;const c=PR[n]||{};
@@ -598,8 +598,8 @@ function refresh(){const a=document.activeElement;if(a&&/TEXTAREA|INPUT|SELECT/.
 applyInfo();
 async function api(o){if(!API)throw new Error('noapi');const r=await fetch(API,{method:'POST',body:JSON.stringify(o)});const j=await r.json();if(!j.ok&&j.relog){SESS=null;try{localStorage.removeItem('rihlaSess')}catch(e){}}return j}
 function setSess(x){SESS=x;try{x?localStorage.setItem('rihlaSess',JSON.stringify(x)):localStorage.removeItem('rihlaSess')}catch(e){}}
-async function loadEdits(){try{const j=await api({a:'edits'});if(j.ok){SH=j.edits||{};OV=Object.assign({},LOC,SH);applyInfo();refresh()}}catch(e){}}
-async function startSess(){OWN=null;ME=null;DB=null;PREADY=false;document.body.classList.remove('own');$('tlink').textContent='متابعتي';
+async function loadEdits(){if(!API)return;try{const j=await api({a:'edits'});if(j.ok){SH=j.edits||{};OV=Object.assign({},LOC,SH);applyInfo();refresh()}}catch(e){}}
+async function startSess(){if(!API){OWN=null;ME=null;DB=null;renderTrk();return}OWN=null;ME=null;DB=null;PREADY=false;document.body.classList.remove('own');$('tlink').textContent='متابعتي';
  if(!SESS){renderTrk();return}
  if(SESS.r==='t'){OWN=true;DB=1;document.body.classList.add('own');$('tlink').textContent='متابعة الطالبات';await loadAll();return}
  ME=SESS.name;DB=1;renderTrk();
