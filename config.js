@@ -1,0 +1,1 @@
+window.RIHLA_API='';
