@@ -375,7 +375,7 @@ renderChips();
 const TABS=[['c','سبب النزول'],['s','تقسيماتها'],['d','تدبرات'],['f','فوائد'],['m','متشابهات']];
 function body(s,k){
  const key=s.n+'|'+k; if(OV[key]!=null) return OV[key].split(/\n+/).filter(Boolean).map(p=>`<p style="margin:0 0 10px">${esc(p)}</p>`).join('');
- if((k==='d'||k==='f')&&!VER[s.n+'|'+k])return PEND;
+ if((k==='d'||k==='f'||k==='c'||k==='s')&&!VER[s.n+'|'+k])return PEND;
  if(k==='c')return `<ul>${s.c.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  if(k==='s')return s.s.map(x=>`<div class="sec"><b>الآيات ${x[0]}</b><span>${x[1]}</span></div>`).join('');
  if(k==='m')return s.m.map(x=>`<div class="mt"><div class="a">${x[0]}</div><div>${x[1]}</div></div>`).join('');
