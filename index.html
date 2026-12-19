@@ -154,17 +154,20 @@ header p{margin:6px 0 0;color:#c9d6ea;font-size:15px}.snd{margin-inline-start:au
 .qt{font-family:'Amiri Quran',serif;font-size:25px;line-height:2.35;text-align:justify;text-align-last:center;color:var(--ink,inherit)}.qt p{margin:0 0 8px}
 .an{color:var(--gold);white-space:nowrap}.qs{text-align:center;font-family:Thm,serif;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--n1),var(--n3));border-radius:12px;padding:6px;margin:6px 0 4px;font-size:18px;line-height:1.6}.qb{text-align:center;font-size:24px;margin-bottom:6px}
 .au{margin-inline-start:auto;display:flex;align-items:center;gap:6px;background:var(--n2);color:#fff;border-radius:999px;padding:0 14px;min-height:44px;font-weight:700;font-size:15px;border:0;cursor:pointer;flex:none}
-#apl{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:8px;padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:var(--n1,#0b1f4b);color:#fff;box-shadow:0 -4px 18px rgb(0 0 0/.25)}#apl[hidden]{display:none}
-#apl button{flex:none;min-width:44px;min-height:44px;border:0;border-radius:999px;background:rgb(255 255 255/.14);color:#fff;font:700 15px Thm,system-ui,sans-serif;cursor:pointer}
-#apl #apP{background:var(--gold,#c9a45a);color:#06122a;min-width:50px;min-height:50px}#apl .pa{display:none}#apl.on .pa{display:inline}#apl.on .pl{display:none}
-#apl .apm{flex:1;display:flex;flex-direction:column;gap:2px;max-width:760px;margin-inline:auto}#apl b{font-size:13px;opacity:.9;font-weight:700}
-#apl .apt{display:flex;justify-content:space-between;font-size:13px;opacity:.9}
-#apR{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer;direction:rtl}
-#apR::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(to left,var(--gold,#c9a45a) var(--v,0%),rgb(255 255 255/.28) var(--v,0%))}
-#apR::-moz-range-track{height:8px;border-radius:99px;background:rgb(255 255 255/.28)}#apR::-moz-range-progress{height:8px;border-radius:99px;background:var(--gold,#c9a45a)}
-#apR::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--gold,#c9a45a);margin-top:-7px}
-#apR::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--gold,#c9a45a)}
-body.aplon{padding-bottom:96px}
+#apl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;width:min(94vw,520px);display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgb(11 31 75/.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;box-shadow:0 6px 22px rgb(0 0 0/.18);border:1px solid rgb(255 255 255/.12);animation:apin .25s ease-out}#apl[hidden]{display:none}
+@keyframes apin{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+#apl button{flex:none;width:34px;height:34px;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:rgb(255 255 255/.85);font:700 12px Thm,system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;transition:background .15s}
+#apl button:hover{background:rgb(255 255 255/.12)}
+#apl #apP{width:38px;height:38px;background:var(--gold,#c9a45a);color:#06122a}#apl #apP svg{width:18px;height:18px}#apl .pa{display:none}#apl.on .pa{display:inline}#apl.on .pl{display:none}
+#apl #apX{width:28px;height:28px;font-size:12px;opacity:.7}
+#apl .apm{flex:1;display:flex;flex-direction:column;gap:0;min-width:0}#apl b{font-size:11.5px;opacity:.8;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#apl .apt{display:flex;justify-content:space-between;font-size:11px;opacity:.75;line-height:1.2}
+#apR{-webkit-appearance:none;appearance:none;width:100%;height:18px;background:transparent;margin:0;cursor:pointer;direction:rtl}
+#apR::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(to left,var(--gold,#c9a45a) var(--v,0%),rgb(255 255 255/.25) var(--v,0%))}
+#apR::-moz-range-track{height:4px;border-radius:99px;background:rgb(255 255 255/.25)}#apR::-moz-range-progress{height:4px;border-radius:99px;background:var(--gold,#c9a45a)}
+#apR::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;border:0;margin-top:-4.5px;box-shadow:0 0 0 3px rgb(201 164 90/.45)}
+#apR::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 3px rgb(201 164 90/.45)}
+body.aplon{padding-bottom:76px}
 .au .pa{display:none}.au.on .pa{display:inline}.au.on .pl{display:none}.au.on{background:var(--gold);color:#06122a}
 body:not(.own) #edit,body:not(.own) .wed,body:not(.own) .wre,body:not(.own) .ied,body:not(.own) .wae{display:none!important}
 .rg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.rg label,.fl{display:flex;flex-direction:column;gap:4px;font-weight:700;color:var(--n3);font-size:15px}.fl{margin-bottom:10px}
@@ -551,7 +554,7 @@ function mark(on){document.querySelectorAll('.au.on').forEach(b=>{b.classList.re
 function lbl(){const g=seg(APn),b=abtn(APn);if(g&&b&&!AP.paused)b.querySelector('span').textContent=mmss((g[2]-AP.currentTime)/SPD)}
 let APdrag=false;
 function plEl(){let e=document.getElementById('apl');if(e)return e;e=document.createElement('div');e.id='apl';e.hidden=true;e.setAttribute('role','region');e.setAttribute('aria-label','مشغّل التلاوة');
- e.innerHTML='<button id="apP" type="button" aria-label="تشغيل أو إيقاف"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="pl" d="M8 5v14l11-7z" fill="currentColor"/><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button><button id="apF" type="button" aria-label="تقديم ١٠ ثوانٍ">+١٠</button><div class="apm"><b id="apT"></b><input type="range" id="apR" min="0" max="1000" step="1" value="0" aria-label="موضع التلاوة"><div class="apt"><span id="apC">٠:٠٠</span><span id="apD">٠:٠٠</span></div></div><button id="apB" type="button" aria-label="رجوع ١٠ ثوانٍ">−١٠</button><button id="apX" type="button" aria-label="إغلاق المشغّل">✕</button>';
+ e.innerHTML='<button id="apP" type="button" aria-label="تشغيل أو إيقاف"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="pl" d="M8 5v14l11-7z" fill="currentColor"/><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button><button id="apF" type="button" aria-label="تقديم ١٠ ثوانٍ">١٠+</button><div class="apm"><b id="apT"></b><input type="range" id="apR" min="0" max="1000" step="1" value="0" aria-label="موضع التلاوة"><div class="apt"><span id="apC">٠:٠٠</span><span id="apD">٠:٠٠</span></div></div><button id="apB" type="button" aria-label="رجوع ١٠ ثوانٍ">−١٠</button><button id="apX" type="button" aria-label="إغلاق المشغّل">✕</button>';
  document.body.appendChild(e);const R=e.querySelector('#apR');
  const tAt=v=>{const g=seg(APn);return g?g[1]+v/1000*(g[2]-g[1]):0};
  R.addEventListener('input',()=>{APdrag=true;const g=seg(APn);if(g)e.querySelector('#apC').textContent=mmss(tAt(+R.value)-g[1]);R.style.setProperty('--v',R.value/10+'%')});
