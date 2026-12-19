@@ -136,7 +136,7 @@ async function show(p,push){p=Math.min(604,Math.max(1,p|0||1));cur=p;$('sp').val
  const pg=$('pg');
  try{const c=await load(p);if(cur!==p)return;data=c[p];GL=null;
   if(GM){try{const [g,ok]=await Promise.all([qglyph(p),qfont(p),qbasm()]).then(r=>[r[0],r[1]]);if(cur!==p)return;if(ok&&g[p]){GL=g[p];GP=p}}catch(e){}}
-  pg.classList.toggle('qg',!!GL);$('tj').hidden=!!GL;
+  pg.classList.toggle('qg',!!GL);{let n=$('fnote');if(!n){n=document.createElement('p');n.id='fnote';n.style.cssText='text-align:center;color:#b45309;font-size:14px;margin:4px 12px';document.querySelector('main').before(n)}n.textContent=GM&&!GL?'تعذّر تحميل خط مصحف المدينة على هذا الجهاز، فظهر الخط البديل ('+(SVGF?'نسخة الآيباد والآيفون':'نسخة كروم')+').':''}$('tj').hidden=!!GL;
   pg.innerHTML=data.map((L,i)=>GL?glineHTML(L,i):lineHTML(L)).join('')+`<div class="pn">${ar(p)}</div>`;fit();
   load(Math.min(604,p+20)).catch(()=>{});if(GL){qfont(Math.min(604,p+1));qfont(Math.max(1,p-1))}}
  catch(e){pg.innerHTML='<div class="ld">تعذّر تحميل الصفحة، أعيدي المحاولة.</div>'}}
