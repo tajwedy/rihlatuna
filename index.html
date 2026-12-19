@@ -544,7 +544,7 @@ function loginHTML(t){return t?`<h2 class="th">دخول المعلمة</h2><div 
  :`<h2 class="th">دخول الطالبة</h2><div class="lg"><label>اسمك<select id="ln"><option value="">جارٍ تحميل الأسماء…</option></select></label><label>رمزك<input id="lp" type="password" inputmode="numeric" autocomplete="current-password"></label><button class="s" id="lgo">دخول</button><button class="lnk" id="lsw">دخول المعلمة</button><p class="lerr" id="lerr" role="alert"></p></div>`}
 let LT=false;
 function showLogin(b){b.innerHTML=loginHTML(LT);$('lsw').onclick=()=>{LT=!LT;showLogin(b)};
- if(!LT)api({a:'names'}).then(j=>{if(j.ok)$('ln').innerHTML='<option value="">اختاري اسمك</option>'+j.names.map(n=>`<option>${esc(n)}</option>`).join('')}).catch(()=>{$('ln').innerHTML='<option value="">تعذّر الاتصال</option>'});
+ if(!LT)api({a:'names'}).then(j=>{if(j.ok)$('ln').innerHTML='<option value="">اختاري اسمك</option>'+j.names.map(n=>`<option>${esc(n)}</option>`).join('')}).catch(e=>{$('ln').innerHTML='<option value="">تعذّر الاتصال، أعيدي فتح الصفحة</option>';console.error(e);if(/[?&]diag/.test(location.search))$('lerr').textContent=String(e&&e.message||e)});
  $('lgo').onclick=async()=>{const pin=$('lp').value.trim(),e=$('lerr');e.textContent='';
   if(!LT&&!$('ln').value){e.textContent='اختاري اسمك';return}if(!pin){e.textContent='اكتبي الرمز';return}
   $('lgo').disabled=true;try{const j=await api(LT?{a:'tlogin',pin}:{a:'login',name:$('ln').value,pin});
