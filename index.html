@@ -518,8 +518,8 @@ const SURL=n=>SURA_N[n-1];const L1END={3:200,4:176,6:165};
 function l1rng(w){const [n,s1,a1,s2,a2]=w;const e=(s,a)=>L1END[s]===a&&!(s===s1&&a===a1)?'نهاية السورة':ar(a);return s1===s2?`${SURL(s1)} ${ar(a1)} – ${e(s2,a2)}`:`${SURL(s1)} ${ar(a1)} – ${SURL(s2)} ${e(s2,a2)}`}
 function renderL1(){const b=$('lv1w');if(!b)return; let h='',open=false;
  for(const w of L1W){const n=w[0];
-  if(L1EX[n]){h+=`<div class="l1ex">📝 ${L1EX[n]}</div>`}
   if(L1WK[n]){if(open)h+='</div>';h+=`<h3 class="l1wk">الأسبوع ${ar(L1WK[n])}</h3><div class="l1g">`;open=true}
+  if(L1EX[n]){h+=`<div class="l1ex" style="margin:0">📝 ${L1EX[n]}</div>`}
   const pg=w[6];
   h+=`<div class="l1r"><span class="wn"><small>الورد</small>${ar(n)}</span><div class="l1t"><b>${l1rng(w)}</b>${w[5]?`<small>التثبيت: ${w[5]}</small>`:''}</div>${pg?`<a class="l1m" href="#mushaf-${pg}" aria-label="افتحي الورد ${ar(n)} في المصحف">📖 ص ${ar(pg)}</a>`:''}</div>`}
  h+='</div><div class="l1ex">التثبيت: الأنعام ٩٣ – نهاية السورة</div><div class="l1ex">🎓 بداية الاختبارات النهائية</div>';
