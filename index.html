@@ -54,6 +54,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px;border
 header{background:linear-gradient(135deg,var(--n1),var(--n3));color:#fff;padding:22px 0 18px}
 header h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:0;color:#fff}header h1 i{font-style:normal;color:var(--gold)}
 header p{margin:6px 0 0;color:#c9d6ea;font-size:15px}.snd{margin-inline-start:auto;background:#ffffff1a;color:#fff;border:1px solid #ffffff40;padding:0 14px;min-height:40px;font-size:14px}
+.lvc.done{cursor:pointer}.lvc.done:hover{opacity:.8}
+.l1hd{position:relative;margin:14px 0 6px;padding:18px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}.l1hd h2{margin:0;font-size:24px}.l1hd p{margin:4px 0 0;color:var(--mut)}.l1hd .lvb{background:#fff4cf;color:#8a6500}
+.l1wk{font-size:17px;margin:18px 4px 8px;color:var(--n2)}.l1g{display:grid;gap:8px}
+.l1r{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.l1r .wn{flex:none}.l1t{flex:1;display:flex;flex-direction:column;gap:2px}.l1t b{font-size:16px}.l1t small{font-size:13px;color:var(--mut)}
+.l1m{flex:none;font-size:13px;font-weight:700;text-decoration:none;color:var(--n2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--bg);white-space:nowrap}
+.l1ex{margin:14px 0 4px;padding:10px 14px;border-radius:12px;background:#fff4cf;color:#6b4e00;font-weight:700;text-align:center}
 .lvh{font-size:22px;margin:22px 4px 12px;color:var(--n1)}
 .lvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:28px}
 .lvc{position:relative;display:flex;flex-direction:column;gap:4px;padding:20px 18px 18px;border-radius:20px;background:var(--card,#fff);border:1.5px solid var(--line);color:inherit;text-decoration:none;min-height:170px}
@@ -86,11 +93,13 @@ body.onlv .legend,body.onlv #hsub,body.onlv .htools{display:none}
 <section id="lv" class="wrap" hidden aria-label="المستويات">
 <h2 class="lvh">مستويات الحفظ</h2>
 <div class="lvg">
-<div class="lvc done" aria-label="المستوى الأول، تم"><span class="lvb">تم <span aria-hidden="true">⭐</span></span><span class="lvn">١</span><b>المستوى الأول</b><small>تمّ بحمد الله</small></div>
+<a class="lvc done" href="#level-1" aria-label="المستوى الأول، تم"><span class="lvb">تم <span aria-hidden="true">⭐</span></span><span class="lvn">١</span><b>المستوى الأول</b><small>من سورة الفاتحة إلى سورة الأنعام · ٦١ وردًا</small><small>تمّ بحمد الله</small></a>
 <a class="lvc cur" href="#level-2" aria-label="المستوى الثاني، ندرسه الآن"><span class="lvb">ندرسه الآن</span><span class="lvn">٢</span><b>المستوى الثاني</b><small>من سورة الأعراف إلى سورة الكهف · ٦٠ وردًا</small><small>الفصل الدراسي الثاني ١٤٤٨هـ</small><span class="lvgo">ادخلي ←</span></a>
 <div class="lvc lock" aria-label="المستوى الثالث، مقفل"><span class="lvb"><span aria-hidden="true">🔒</span> قريبًا</span><span class="lvn">٣</span><b>المستوى الثالث</b><small>لم نبدأ به بعد</small></div>
 <div class="lvc lock" aria-label="المستوى الرابع، مقفل"><span class="lvb"><span aria-hidden="true">🔒</span> قريبًا</span><span class="lvn">٤</span><b>المستوى الرابع</b><small>لم نبدأ به بعد</small></div>
 </div></section>
+<section id="lv1" class="wrap" hidden aria-label="المستوى الأول"><a class="tolv" href="#">→ العودة إلى المستويات</a>
+<div class="l1hd"><span class="lvb">تم <span aria-hidden="true">⭐</span></span><h2>المستوى الأول</h2><p>من سورة الفاتحة إلى سورة الأنعام · ٦١ وردًا</p></div><div id="lv1w"></div></section>
 <div id="home">
 <div class="wrap"><a class="tolv" href="#">→ العودة إلى المستويات</a></div>
 
@@ -484,11 +493,11 @@ $('wards').addEventListener('toggle',e=>{if(e.target.open)tick()},true);
 $('back').onclick=()=>{location.hash='level-2'};
 let lastView='';
 function route(){const h=location.hash;const mm=h.match(/^#mushaf(?:-(\d+))?$/);
- $('trk').hidden=true;$('lv').hidden=true;document.body.classList.remove('onlv');
+ $('trk').hidden=true;$('lv').hidden=true;$('lv1').hidden=true;document.body.classList.remove('onlv');
  if(h==='#tracker'){$('page').hidden=true;$('home').hidden=true;$('mus').hidden=true;$('trk').hidden=false;TSEL=null;renderTrk();scrollTo(0,0);return}
  if(mm){$('page').hidden=true;$('home').hidden=true;$('mus').hidden=false;const src='mushaf.html'+(mm[1]?'#page-'+mm[1]:'');const f=$('mfr');if(f.dataset.src!==src){f.dataset.src=src;f.src=src}scrollTo(0,0);return}
  $('mus').hidden=true;lastView=h;
- const m=h.match(/^#surah-(\d+)$/);if(m&&+m[1]>=7&&+m[1]<=18){openPage(+m[1]-7)}else if(h==='#level-2'){$('page').hidden=true;$('home').hidden=false}else{$('page').hidden=true;$('home').hidden=true;$('lv').hidden=false;document.body.classList.add('onlv');scrollTo(0,0)}}
+ const m=h.match(/^#surah-(\d+)$/);if(m&&+m[1]>=7&&+m[1]<=18){openPage(+m[1]-7)}else if(h==='#level-2'){$('page').hidden=true;$('home').hidden=false}else if(h==='#level-1'){$('page').hidden=true;$('home').hidden=true;$('lv1').hidden=false;document.body.classList.add('onlv');renderL1();scrollTo(0,0)}else{$('page').hidden=true;$('home').hidden=true;$('lv').hidden=false;document.body.classList.add('onlv');scrollTo(0,0)}}
 $('tback').onclick=()=>{if(TSEL){TSEL=null;renderTrk();return}if(lastView&&lastView!=='#')location.hash=lastView.slice(1);else{history.replaceState(null,'',location.pathname+location.search);route()}};
 $('mback').onclick=()=>{if(lastView&&lastView!=='#')location.hash=lastView.slice(1);else{history.replaceState(null,'',location.pathname+location.search);route()}};
 function wardPage(n){if(!QD)return null;const r=RG(WARDS.find(w=>w[0]===n));const v=(QD[r[1]]||{})[r[2]];return v?v[1]:null}
@@ -504,6 +513,18 @@ $('chips').addEventListener('click',e=>{
 });
 let QD=null;
 const SURA_N=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم"];
+const L1W=[[1, 1, 1, 2, 10, "", 1], [2, 2, 11, 2, 25, "الفاتحة – البقرة ١٠", 3], [3, 2, 26, 2, 43, "الفاتحة – البقرة ٢٥", 5], [4, 2, 44, 2, 59, "الفاتحة – البقرة ٤٣", 7], [5, 2, 60, 2, 74, "الفاتحة – البقرة ٥٩", 9], [6, 2, 75, 2, 91, "الفاتحة – البقرة ٧٤", 11], [7, 2, 92, 2, 105, "البقرة ١١ – ٩١", 14], [8, 2, 106, 2, 123, "البقرة ٢٦ – ١٠٥", 17], [9, 2, 124, 2, 141, "البقرة ٤٤ – ١٢٣", 19], [10, 2, 142, 2, 157, "البقرة ٦٠ – ١٤١", 22], [11, 2, 158, 2, 176, "البقرة ٧٥ – ١٥٧", 24], [12, 2, 177, 2, 188, "البقرة ٩٢ – ١٧٦", 27], [13, 2, 189, 2, 202, "البقرة ١٠٦ – ١٨٨", 29], [14, 2, 203, 2, 218, "البقرة ١٢٤ – ٢٠٢", 32], [15, 2, 219, 2, 232, "البقرة ١٤٢ – ٢١٨", 34], [16, 2, 233, 2, 242, "البقرة ١٥٨ – ٢٣٢", 37], [17, 2, 243, 2, 252, "البقرة ١٧٧ – ٢٤٢", 39], [18, 2, 253, 2, 262, "البقرة ١٨٩ – ٢٥٢", 42], [19, 2, 263, 2, 271, "البقرة ٢٠٣ – ٢٦٢", 44], [20, 2, 272, 2, 282, "البقرة ٢١٩ – ٢٧١", 46], [21, 2, 283, 3, 14, "البقرة ٢٣٣ – ٢٨٢", 49], [22, 3, 15, 3, 32, "البقرة ٢٤٣ – آل عمران ١٤", 51], [23, 3, 33, 3, 51, "البقرة ٢٥٣ – آل عمران ٣٢", 54], [24, 3, 52, 3, 74, "البقرة ٢٦٣ – آل عمران ٥١", 56], [25, 3, 75, 3, 92, "البقرة ٢٧٢ – آل عمران ٧٤", 59], [26, 3, 93, 3, 112, "البقرة ٢٨٣ – آل عمران ٩٢", 62], [27, 3, 113, 3, 132, "آل عمران ١٥ – ١١٢", 64], [28, 3, 133, 3, 152, "آل عمران ٣٣ – ١٣٢", 67], [29, 3, 153, 3, 168, "آل عمران ٥٢ – ١٥٢", 69], [30, 3, 169, 3, 185, "آل عمران ٧٥ – ١٦٨", 72], [31, 3, 186, 3, 200, "آل عمران ٩٣ – ١٨٥", 74], [32, 4, 1, 4, 11, "آل عمران ١١٣ – نهاية السورة", 76], [33, 4, 12, 4, 23, "آل عمران ١٣٣ – النساء ١١", 79], [34, 4, 24, 4, 35, "آل عمران ١٥٣ – النساء ٢٣", 82], [35, 4, 36, 4, 57, "آل عمران ١٦٩ – النساء ٣٥", 84], [36, 4, 58, 4, 73, "آل عمران ١٨٦ – النساء ٥٧", 87], [37, 4, 74, 4, 87, "النساء ١ – ٧٣", 89], [38, 4, 88, 4, 99, "النساء ١٢ – ٨٧", 92], [39, 4, 100, 4, 113, "النساء ٢٤ – ٩٩", 94], [40, 4, 114, 4, 134, "النساء ٣٦ – ١١٣", 97], [41, 4, 135, 4, 147, "النساء ٥٨ – ١٣٤", 100], [42, 4, 148, 4, 162, "النساء ٧٤ – ١٤٧", 102], [43, 4, 163, 4, 176, "النساء ٨٨ – ١٦٢", 104], [44, 5, 1, 5, 11, "النساء ١٠٠ – نهاية السورة", 106], [45, 5, 12, 5, 26, "النساء ١١٤ – المائدة ١١", 109], [46, 5, 27, 5, 40, "النساء ١٣٥ – المائدة ٢٦", 112], [47, 5, 41, 5, 50, "النساء ١٤٨ – المائدة ٤٠", 114], [48, 5, 51, 5, 66, "النساء ١٦٣ – المائدة ٥٠", 117], [49, 5, 67, 5, 81, "المائدة ١ – ٦٦", 119], [50, 5, 82, 5, 96, "المائدة ١٢ – ٨١", 121], [51, 5, 97, 5, 110, "المائدة ٢٧ – ٩٦", 124], [52, 5, 111, 6, 12, "المائدة ٤١ – ١١٠", 126], [53, 6, 13, 6, 35, "المائدة ٥١ – الأنعام ١٢", 129], [54, 6, 36, 6, 58, "المائدة ٦٧ – الأنعام ٣٥", 132], [55, 6, 59, 6, 73, "المائدة ٨٢ – الأنعام ٥٨", 134], [56, 6, 74, 6, 92, "المائدة ٩٧ – الأنعام ٧٣", 137], [57, 6, 93, 6, 110, "المائدة ١١١ – الأنعام ٩٢", 139], [58, 6, 111, 6, 126, "الأنعام ١٣ – ١١٠", 142], [59, 6, 127, 6, 140, "الأنعام ٣٦ – ١٢٦", 144], [60, 6, 141, 6, 150, "الأنعام ٥٩ – ١٤٠", 146], [61, 6, 151, 6, 165, "الأنعام ٧٤ – ١٥٠", 148]],L1WK={"1": 1, "6": 2, "11": 3, "16": 4, "20": 5, "23": 6, "28": 7, "32": 8, "37": 9, "42": 10, "46": 11, "51": 12, "56": 13, "60": 14},L1EX={"16": "الاختبار الدوري الأول", "28": "الاختبار الدوري الثاني", "42": "الاختبار الدوري الثالث", "56": "الاختبار الدوري الرابع"};
+const SURL=n=>SURA_N[n-1];const L1END={3:200,4:176,6:165};
+function l1rng(w){const [n,s1,a1,s2,a2]=w;const e=(s,a)=>L1END[s]===a&&!(s===s1&&a===a1)?'نهاية السورة':ar(a);return s1===s2?`${SURL(s1)} ${ar(a1)} – ${e(s2,a2)}`:`${SURL(s1)} ${ar(a1)} – ${SURL(s2)} ${e(s2,a2)}`}
+function renderL1(){const b=$('lv1w');if(!b)return; let h='',open=false;
+ for(const w of L1W){const n=w[0];
+  if(L1EX[n]){h+=`<div class="l1ex">📝 ${L1EX[n]}</div>`}
+  if(L1WK[n]){if(open)h+='</div>';h+=`<h3 class="l1wk">الأسبوع ${ar(L1WK[n])}</h3><div class="l1g">`;open=true}
+  const pg=w[6];
+  h+=`<div class="l1r"><span class="wn"><small>الورد</small>${ar(n)}</span><div class="l1t"><b>${l1rng(w)}</b>${w[5]?`<small>التثبيت: ${w[5]}</small>`:''}</div>${pg?`<a class="l1m" href="#mushaf-${pg}" aria-label="افتحي الورد ${ar(n)} في المصحف">📖 ص ${ar(pg)}</a>`:''}</div>`}
+ h+='</div><div class="l1ex">التثبيت: الأنعام ٩٣ – نهاية السورة</div><div class="l1ex">🎓 بداية الاختبارات النهائية</div>';
+ b.innerHTML=h}
+
 const MC={};
 const UA=navigator.userAgent,SVGF=/iP(hone|ad|od)/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)||(/Safari/.test(UA)&&!/Chrome|Chromium|CriOS|Edg|Android/.test(UA));
 const QFL={},QGC={};
