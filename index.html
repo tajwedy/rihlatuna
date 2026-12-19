@@ -65,7 +65,13 @@ header p{margin:6px 0 0;color:#c9d6ea;font-size:15px}.snd{margin-inline-start:au
 .lvc.cur{background:linear-gradient(150deg,var(--n1),var(--n2));color:#fff;border-color:var(--gold);box-shadow:0 10px 26px rgb(11 31 75/.28);cursor:pointer;transition:transform .15s}
 .lvc.cur:hover{transform:translateY(-3px)}.lvc.cur small{color:#d6e0f0}.lvc.cur .lvn{background:var(--gold);color:#06122a}.lvc.cur .lvb{background:var(--gold);color:#06122a}
 .lvgo{margin-top:auto;align-self:flex-end;font-weight:700;color:var(--gold);padding-top:8px}
-body.onlv .legend,body.onlv #hsub{display:none}
+body.onlv .legend,body.onlv #hsub,body.onlv .htools{display:none}
+.htools{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px;margin-top:12px}
+.ht{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#ffffff1a;border:1px solid #ffffff38;color:#fff;font:600 14px Thm,system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.ht:hover{background:#ffffff2a}
+.hrec select{background:transparent;border:0;color:#fff;font:inherit;padding:0 2px;min-height:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.hrec select option{color:#0b1f4b}
+@media(max-width:620px){.htools{grid-template-columns:1fr 1fr}.ht{min-height:42px;padding:0 10px}}
 .tolv{display:inline-block;margin:12px 0 0;font-weight:700;color:var(--n2);text-decoration:none}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:15px;align-items:center}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
@@ -74,7 +80,8 @@ body.onlv .legend,body.onlv #hsub{display:none}
 <header><div class="wrap" style="position:relative">
 <h1>رحلتي في حفظ <i>كتاب الله</i></h1>
 <p id="hsub">المستوى الثاني · من سورة الأعراف وحتى الكهف · اختاري سورة لتنطلق إلى موضع نزولها ثم تُفتح أورادها</p>
-<div class="legend"><span class="a">سورة مكية</span><span class="b">سورة مدنية</span><button class="snd" id="snd" aria-pressed="true">الصوت: يعمل</button><a class="snd mlink" href="#mushaf">المصحف الملوّن</a><a class="snd mlink" id="tlink" href="#tracker">متابعتي</a><label class="snd rlab2">القارئ: <select class="rsel" id="hrsel" aria-label="القارئ"></select></label></div>
+<div class="legend"><span class="a">سورة مكية</span><span class="b">سورة مدنية</span></div>
+<div class="htools"><a class="ht" href="#mushaf"><span aria-hidden="true">📖</span> المصحف الملوّن</a><a class="ht" id="tlink" href="#tracker">متابعتي</a><label class="ht hrec"><span aria-hidden="true">🎙️</span><select class="rsel" id="hrsel" aria-label="القارئ"></select></label><button class="ht" id="snd" aria-pressed="true">الصوت: يعمل</button></div>
 </div></header>
 <section id="lv" class="wrap" hidden aria-label="المستويات">
 <h2 class="lvh">مستويات الحفظ</h2>
