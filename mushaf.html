@@ -36,6 +36,7 @@ header .inf{font-size:14px;opacity:.9}
  <select id="sj" aria-label="الجزء"></select>
  <input id="sp" type="number" inputmode="numeric" min="1" max="604" aria-label="رقم الصفحة">
  <button id="tj" class="on" aria-pressed="true">الألوان</button>
+ <button id="ft" aria-pressed="false">الخط البديل</button>
  </div>
 <style>
 #leg{max-width:760px;margin:0 auto 20px;padding:4px 12px}
@@ -53,7 +54,7 @@ header .inf{font-size:14px;opacity:.9}
 #rst{margin-top:8px;min-height:44px;border:1.5px solid var(--line);background:var(--pg);color:var(--ink);border-radius:12px;padding:0 14px;font-weight:700;cursor:pointer}
 #leg p{font-size:13px;color:var(--mut);margin:6px 2px 0}
 </style>
-</div><div id="leg" hidden><h2>دليل ألوان أحكام التجويد</h2><div id="rules"></div><p>التلوين يحدَّد آليًا من رسم المصحف، وقد يحتاج بعض المواضع إلى مراجعة. اضغطي على المربع الملوّن لتغيير لون الحكم، وأزيلي العلامة لإخفائه.</p><button id="rst" type="button">استعادة الألوان الأصلية</button></div>
+</div><div id="leg" hidden><h2>دليل ألوان أحكام التجويد</h2><div id="rules"></div><p>هذا الدليل خاص بالخط البديل. أما خط مصحف المدينة فألوانه ثابتة كما أعدّها مجمع الملك فهد.</p><p>التلوين يحدَّد آليًا من رسم المصحف، وقد يحتاج بعض المواضع إلى مراجعة. اضغطي على المربع الملوّن لتغيير لون الحكم، وأزيلي العلامة لإخفائه.</p><button id="rst" type="button">استعادة الألوان الأصلية</button></div>
 <style>
 main{display:flex;justify-content:center;align-items:center;gap:0;padding:6px 8px 16px;user-select:none}
 .nav{flex:none;width:44px;height:88px;border:0;border-radius:12px;background:transparent;color:var(--gold);font-size:34px;cursor:pointer}
@@ -65,6 +66,7 @@ main{display:flex;justify-content:center;align-items:center;gap:0;padding:6px 8p
 .an{color:var(--gold)}
 .sn{display:flex;align-items:center;justify-content:center;height:var(--lh)}
 .sn b{display:block;width:100%;text-align:center;border:1.5px solid var(--gold);border-radius:8px;background:light-dark(#f6ecd2,#17284a);font:700 calc(var(--fs)*.78)/1.6 Thm,serif;color:var(--ink);padding:.05em 0}
+.page.qg{background:#fffdf6;color:#1b1b1b}.page.qg .pn{color:#7a6a45}.ln.q{line-height:1;font-feature-settings:normal}.ln.q span{display:inline-block}
 .pn{text-align:center;font-family:'Amiri Quran',serif;color:var(--mut);margin-top:4px;font-size:15px}
 .ld{padding:60px 0;text-align:center;color:var(--mut)}
 body.plain [class^="c-"]{color:inherit!important}
@@ -73,7 +75,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 12px 24px;max
 </style>
 <div id="vM2"><main><button class="nav" id="nx" aria-label="الصفحة التالية">‹</button><div class="page" id="pg"><div class="ld">جارٍ تحميل الصفحة…</div></div><button class="nav" id="pv" aria-label="الصفحة السابقة">›</button></main></div>
 <div id="meas" aria-hidden="true"></div>
-<footer>نص المصحف من مصحف المدينة النبوية (مجمع الملك فهد)، وتوزيع الأسطر على تخطيط صفحات مصحف المدينة (QUL). مرّري الصفحة يمينًا أو يسارًا للتنقل.</footer>
+<footer>نص المصحف وخطه وتلوينه بأحكام التجويد من مصحف المدينة النبوية بخط عثمان طه (مجمع الملك فهد، خط QPC V4)، ويمكن التبديل إلى الخط البديل من زر «الخط البديل»، وتوزيع الأسطر على تخطيط صفحات مصحف المدينة (QUL). مرّري الصفحة يمينًا أو يسارًا للتنقل.</footer>
 <script>
 {
 const SURA=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
@@ -84,6 +86,13 @@ const $=i=>document.getElementById(i);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BASM='بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
 const cache={};
+const UA=navigator.userAgent,SVGF=/iP(hone|ad|od)/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)||(/Safari/.test(UA)&&!/Chrome|Chromium|CriOS|Edg|Android/.test(UA));
+const QFL={},QGC={};
+function qfont(p){if(!(p in QFL)){const u='https://verses.quran.foundation/fonts/quran/hafs/v4/'+(SVGF?'ot-svg/light':'colrv1')+'/woff2/p'+p+'.woff2';
+ try{const f=new FontFace('qp'+p,'url('+u+')',{display:'block'});document.fonts.add(f);QFL[p]=f.load().then(()=>true,()=>false)}catch(e){QFL[p]=Promise.resolve(false)}}return QFL[p]}
+const qglyph=p=>{const k=Math.floor((p-1)/20)+1;if(!QGC[k])QGC[k]=fetch('g/'+String(k).padStart(2,'0')+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete QGC[k];throw e});return QGC[k]};
+let QBS=null;const qbasm=async()=>{if(QBS)return QBS;const g=await qglyph(1);const ok=await qfont(1);QBS=ok?g['1'][1].slice(0,4):[];return QBS};
+
 const chunk=p=>Math.floor((p-1)/20)+1;
 function load(p){const k=chunk(p);if(!cache[k])cache[k]=fetch('m/'+String(k).padStart(2,'0')+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[k];throw e});return cache[k]}
 const surOf=p=>{let s=1;for(let i=1;i<=114;i++)if(SP[i]<=p)s=i;return s};
@@ -92,6 +101,9 @@ $('ss').innerHTML=SURA.map((n,i)=>`<option value="${i+1}">${ar(i+1)}. ${n}</opti
 $('sj').innerHTML=JZ.map((x,i)=>`<option value="${i+1}">الجزء ${ar(i+1)}</option>`).join('');
 function word(w){if(w[0]==='#')return `<span class="an">\u06DD${ar(w.slice(1))}</span>`;
  return '<span>'+esc(w).replace(/\[(\w+)\]/g,'<i class="c-$1" style="font-style:normal">').replace(/\[\/\]/g,'</i>')+'</span>'}
+function glineHTML(L,i){if(L[0]==='s')return lineHTML(L);
+ if(L[0]==='b')return QBS&&QBS.length?`<div class="ln c q" style="font-family:qp1">${QBS.map(x=>'<span>'+x+'</span>').join('')}</div>`:lineHTML(L);
+ return `<div class="ln q${L[1]?' c':''}" style="font-family:qp${GP}">${GL[i].map(x=>'<span>'+x+'</span>').join('')}</div>`}
 function lineHTML(L){if(L[0]==='s')return `<div class="sn"><b>سورة ${SURA[L[1]-1]}</b></div>`;
  if(L[0]==='b')return `<div class="ln c">${BASM.split(' ').map(x=>'<span>'+x+'</span>').join('')}</div>`;
  return `<div class="ln${L[1]?' c':''}">${L[2].map(word).join('')}</div>`}
@@ -111,20 +123,22 @@ const saveRS=()=>{try{localStorage.setItem('mushafRules',JSON.stringify(RS))}cat
 $('rules').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){(RS[t.dataset.k]=RS[t.dataset.k]||{}).on=t.checked}if(t.dataset.c){(RS[t.dataset.c]=RS[t.dataset.c]||{}).c=t.value}saveRS();applyRules()});
 $('rst').onclick=()=>{RS={};saveRS();applyRules();legend()};
 applyRules();legend();
-let cur=1,data=null;
+let cur=1,data=null,GL=null,GP=0;let GM=true;try{GM=localStorage.getItem('mushafFont')!=='old'}catch(e){}
 function fit(){const pg=$('pg');const W=pg.clientWidth-parseFloat(getComputedStyle(pg).paddingLeft)*2;if(!data||W<=0)return;
  const m=$('meas');const base=40;m.style.fontSize=base+'px';let r=99;
- data.forEach(L=>{if(L[0]!=='a'||L[1])return;m.innerHTML=L[2].map(word).join(' ');const w=m.scrollWidth;if(w>0)r=Math.min(r,W/w)});
+ m.style.fontFamily=GL?'qp'+GP:'';data.forEach((L,i)=>{if(L[0]!=='a'||L[1])return;m.innerHTML=GL?GL[i].map(x=>'<span>'+x+'</span>').join(' '):L[2].map(word).join(' ');const w=m.scrollWidth;if(w>0)r=Math.min(r,W/w)});
  if(r===99)r=W/(base*14);const fs=Math.max(10,base*r*0.985);
- pg.style.setProperty('--fs',fs+'px');pg.style.setProperty('--lh',(fs*1.9)+'px');pg.querySelectorAll('.ln').forEach(l=>l.style.fontSize=fs+'px')}
+ pg.style.setProperty('--fs',fs+'px');pg.style.setProperty('--lh',(fs*(GL?1.75:1.9))+'px');pg.querySelectorAll('.ln').forEach(l=>l.style.fontSize=fs+'px')}
 async function show(p,push){p=Math.min(604,Math.max(1,p|0||1));cur=p;$('sp').value=p;
  const s=surOf(p);$('ss').value=s;$('sj').value=juzOf(p);$('inf').textContent=`سورة ${SURA[s-1]} · الجزء ${ar(juzOf(p))} · صفحة ${ar(p)}`;
  if(push!==false&&location.hash!=='#page-'+p)history.replaceState(null,'','#page-'+p);
  try{localStorage.setItem('mushafPage',p)}catch(e){}
  const pg=$('pg');
- try{const c=await load(p);if(cur!==p)return;data=c[p];
-  pg.innerHTML=data.map(lineHTML).join('')+`<div class="pn">${ar(p)}</div>`;fit();
-  load(Math.min(604,p+20)).catch(()=>{})}
+ try{const c=await load(p);if(cur!==p)return;data=c[p];GL=null;
+  if(GM){try{const [g,ok]=await Promise.all([qglyph(p),qfont(p),qbasm()]).then(r=>[r[0],r[1]]);if(cur!==p)return;if(ok&&g[p]){GL=g[p];GP=p}}catch(e){}}
+  pg.classList.toggle('qg',!!GL);$('tj').hidden=!!GL;
+  pg.innerHTML=data.map((L,i)=>GL?glineHTML(L,i):lineHTML(L)).join('')+`<div class="pn">${ar(p)}</div>`;fit();
+  load(Math.min(604,p+20)).catch(()=>{});if(GL){qfont(Math.min(604,p+1));qfont(Math.max(1,p-1))}}
  catch(e){pg.innerHTML='<div class="ld">تعذّر تحميل الصفحة، أعيدي المحاولة.</div>'}}
 $('nx').onclick=()=>show(cur+1);$('pv').onclick=()=>show(cur-1);
 $('sp').onchange=()=>show(+$('sp').value);
@@ -132,6 +146,7 @@ $('ss').onchange=()=>show(SP[+$('ss').value]);
 $('sj').onchange=()=>show(JZ[+$('sj').value-1]);
 $('tj').onclick=()=>{const on=document.body.classList.toggle('plain');$('tj').classList.toggle('on',!on);$('tj').setAttribute('aria-pressed',String(!on));try{localStorage.setItem('mushafPlain',on?'1':'')}catch(e){}};
 function tab(n){const m=n===1;$('t1').classList.toggle('on',m);$('t2').classList.toggle('on',!m);$('t1').setAttribute('aria-selected',String(m));$('t2').setAttribute('aria-selected',String(!m));$('vM').hidden=!m;$('vM2').hidden=!m;$('leg').hidden=m;if(m)fit();scrollTo(0,0)}
+$('ft').onclick=()=>{GM=!GM;try{localStorage.setItem('mushafFont',GM?'':'old')}catch(e){}$('ft').classList.toggle('on',!GM);$('ft').setAttribute('aria-pressed',String(!GM));show(cur)};if(!GM){$('ft').classList.add('on');$('ft').setAttribute('aria-pressed','true')}
 $('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
 addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowLeft')show(cur+1);if(e.key==='ArrowRight')show(cur-1)});
 let sx=null,sy=0;const mn=document.querySelector('main');
