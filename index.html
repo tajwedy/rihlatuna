@@ -160,6 +160,10 @@ body:not(.own) #edit,body:not(.own) .wed,body:not(.own) .wre,body:not(.own) .ied
 .fl textarea{width:100%;min-height:120px;font:16px/1.7 inherit;font-family:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:inherit;box-sizing:border-box}
 .stats{flex-wrap:wrap}
 #toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,30px);background:var(--n2);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:1000px){body{font-size:19px}.mapbox{max-width:900px;margin-inline:auto}#map{height:min(72vh,720px)}.tl .tln{width:34px;height:34px;font-size:14px}}
+@media(min-width:1600px){.wrap{max-width:1280px}body{font-size:20px}}
+@media(max-width:380px){body{font-size:16px}.tl .tln{width:26px;height:26px;font-size:11px}}
+img,svg,video{max-width:100%}
 </style>
 </div>
 <section id="trk" class="wrap" hidden><button class="back" id="tback">→ العودة</button><div id="tbody"></div></section>
@@ -406,9 +410,9 @@ const VD={"11":{"d":[["«الذين إذا ذكر الله وجلت قلوبهم
 const VER={};
 const PEND='<p class="pend">هذا القسم قيد المطابقة الحرفية مع تفسير السعدي، وسيظهر بعد التحقق منه.</p>';
 const WT=[['q','الآيات'],['d','تدبرات'],['k','معاني كلمات'],['m','متشابهات'],['f','فوائد']];
-function wplain(n,k){const key='w'+n+'|'+k;if(OV[key]!=null)return OV[key];if(k==='q')return qText(n,false);const c=WC[n];if(!c)return '';if(k==='k'){const r=RG(WARDS.find(w=>w[0]===n));return SJ.filter(x=>{const v=x[0]*1000+x[1];return v>=r[1]*1000+r[2]&&v<=r[3]*1000+r[4]}).map(x=>x[2]+': '+x[3]+' (السراج ص '+x[4]+')').join('\n')}if(k==='d'||k==='f'){const v=VD[n]&&VD[n][k];return v?v.map(x=>x[0]+' (السعدي ص '+x[1]+')').join('\n'):''}if(k==='m')return c.m.map(x=>x[0]+' — '+x[1]).join('\n');return c[k].join('\n')}
+function wplain(n,k){const key='w'+n+'|'+k;if(OV[key]!=null)return OV[key];if(k==='q')return qText(n,false);const c=WC[n];if(!c)return '';if(k==='k'){const r=RG(WARDS.find(w=>w[0]===n));return SJ.filter(x=>{const v=x[0]*1000+x[1];return v>=r[1]*1000+r[2]&&v<=r[3]*1000+r[4]}).map(x=>x[2]+': '+x[3]).join('\n')}if(k==='d'||k==='f'){const v=VD[n]&&VD[n][k];return v?v.map(x=>x[0]+' (السعدي ص '+x[1]+')').join('\n'):''}if(k==='m')return c.m.map(x=>x[0]+' — '+x[1]).join('\n');return c[k].join('\n')}
 function wbody(n,k){const key='w'+n+'|'+k;if(k==='q'){if(OV[key]!=null)return '<div class="mp"><div class="qt">'+OV[key].split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')+'</div></div>';setTimeout(fillPages,0);return `<div class="mpgs" data-w="${n}"><p class="soon">جارٍ تحميل صفحات المصحف…</p></div>`}if(OV[key]!=null)return OV[key].split(/\n+/).filter(Boolean).map(p=>`<p style="margin:0 0 10px">${esc(p)}</p>`).join('');const c=WC[n];if(!c)return '<p class="soon">يُضاف محتوى هذا الورد قريبًا، ويمكنك إضافته من زر «تعديل هذا القسم».</p>';
- if(k==='k'){const r=RG(WARDS.find(w=>w[0]===n));const L=SJ.filter(x=>{const v=x[0]*1000+x[1];return v>=r[1]*1000+r[2]&&v<=r[3]*1000+r[4]});if(!L.length)return '<p class="pend">لا توجد كلمات لهذا الورد في المصدر.</p>';return `<div class="kw">${L.map(x=>`<b>${esc(x[2])} <small class="ay">(${ar(x[1])})</small></b><span>${esc(x[3])}<small class="src">السراج في بيان غريب القرآن، ص ${ar(x[4])}</small></span>`).join('')}</div>`}
+ if(k==='k'){const r=RG(WARDS.find(w=>w[0]===n));const L=SJ.filter(x=>{const v=x[0]*1000+x[1];return v>=r[1]*1000+r[2]&&v<=r[3]*1000+r[4]});if(!L.length)return '<p class="pend">لا توجد كلمات لهذا الورد في المصدر.</p>';return `<div class="kw">${L.map(x=>`<b>${esc(x[2])} <small class="ay">(${ar(x[1])})</small></b><span>${esc(x[3])}</span>`).join('')}</div>`}
  if(k==='d'||k==='f'){const v=VD[n]&&VD[n][k];if(!v)return PEND;return `<ul class="vd">${v.map(x=>`<li>${esc(x[0])}<small class="src">تفسير السعدي، ص ${ar(x[1])}</small></li>`).join('')}</ul>`}
  if(k==='m')return c.m.map(x=>`<div class="mt"><div class="a">${x[0]}</div><div>${x[1]}</div></div>`).join('');
  return `<ul>${c[k].map(x=>`<li>${x}</li>`).join('')}</ul>`}
