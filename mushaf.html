@@ -140,7 +140,7 @@ function fit(){const pg=$('pg');const W=pg.clientWidth-parseFloat(getComputedSty
  m.style.fontFamily=GL?'qp'+GP:'';data.forEach((L,i)=>{if(L[0]!=='a'||L[1])return;m.innerHTML=GL?GL[i].map(x=>'<span>'+x+'</span>').join(' '):L[2].map(word).join(' ');const w=m.scrollWidth;if(w>0)r=Math.min(r,W/w)});
  if(r===99)r=W/(base*14);const fs=Math.max(10,base*r*0.985);
  pg.style.setProperty('--fs',fs+'px');pg.style.setProperty('--lh',(fs*(GL?1.75:1.9))+'px');pg.querySelectorAll('.ln').forEach(l=>l.style.fontSize=fs+'px')}
-async function show(p,push){if(HZ.on&&!HZ.auto)hzStop();if(!HZ.auto&&HZ.pend&&cur&&p!==cur&&!HZ.on){HZ.pend=null;hzBtn()}HZ.auto=false;p=Math.min(604,Math.max(1,p|0||1));cur=p;$('sp').value=p;
+async function show(p,push){if(HZ.on&&!HZ.auto)hzStop();if(HZ.sh&&!HZ.auto&&HZ.pend&&p!==cur&&!HZ.on){HZ.pend=null;hzBtn()}HZ.sh=1;HZ.auto=false;p=Math.min(604,Math.max(1,p|0||1));cur=p;$('sp').value=p;
  const s=surOf(p);$('ss').value=s;$('sj').value=juzOf(p);$('inf').textContent=`سورة ${SURA[s-1]} · الجزء ${ar(juzOf(p))} · صفحة ${ar(p)}`;
  if(push!==false&&location.hash!=='#page-'+p)history.replaceState(null,'','#page-'+p);
  try{localStorage.setItem('mushafPage',p)}catch(e){}
