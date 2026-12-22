@@ -1256,9 +1256,9 @@ function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);
 function txt(c,s,x,y,sz,wt,col,mw,al){c.fillStyle=col;c.direction='rtl';c.textAlign=al||'right';c.textBaseline='alphabetic';do{c.font=wt+' '+sz+'px Thm, Tahoma, sans-serif'}while(c.measureText(s).width>mw&&(sz-=1)>10);c.fillText(s,x,y)}
 /* البطاقة ٩٠٠×٦٠٠ وحدة */
 function draw(c,x,o,im){c.save();rr(c,4,4,892,592,40);c.fillStyle='#fff';c.fill();c.save();c.clip();
- const g=c.createLinearGradient(900,0,0,170);g.addColorStop(0,o.p);g.addColorStop(1,o.p2);c.fillStyle=g;c.fillRect(0,0,900,158);c.fillStyle=o.g;c.fillRect(0,158,900,7);
- let tx=850;if(im){rr(c,726,17,124,124,26);c.fillStyle='#fff';c.fill();const k=Math.min(100/im.width,100/im.height),w=im.width*k,h=im.height*k;c.drawImage(im,788-w/2,79-h/2,w,h);tx=700}
- txt(c,o.t1,tx,72,48,'700','#fff',tx-40);txt(c,o.t2,tx,134,30,'400','#fff',tx-40);
+ const g=c.createLinearGradient(900,0,0,170);g.addColorStop(0,o.s1);g.addColorStop(1,o.s2);c.fillStyle=g;c.fillRect(0,0,900,158);c.fillStyle=o.g;c.fillRect(0,158,900,7);
+ let tx=850;if(im){const k=Math.min(124/im.width,124/im.height),w=im.width*k,h=im.height*k;c.drawImage(im,788-w/2,79-h/2,w,h);tx=700}
+ txt(c,o.t1,tx,72,48,'700',o.p,tx-40);txt(c,o.t2,tx,134,30,'400',o.p2,tx-40);
  const q=Q(link(x,o)),n=q.getModuleCount(),S=332,m=S/(n+8);rr(c,40,196,S,S,20);c.fillStyle='#fff';c.fill();c.fillStyle='#0a1a33';
  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect(40+(k+4)*m,196+(r+4)*m,m+.35,m+.35);
  txt(c,'امسحيه بالكاميرا للدخول',206,562,25,'400',o.k,340,'center');
