@@ -93,8 +93,9 @@ body.onlv .legend,body.onlv #hsub,body.onlv .htools{display:none}
 <div class="legend"><span class="a">سورة مكية</span><span class="b">سورة مدنية</span></div>
 <div class="htools"><a class="ht" href="#mushaf"><span aria-hidden="true">📖</span> المصحف الملوّن</a><a class="ht" id="tlink" href="#tracker">متابعتي</a><label class="ht hrec"><span aria-hidden="true">🎙️</span><select class="rsel" id="hrsel" aria-label="القارئ"></select></label><button class="ht" id="snd" aria-pressed="true">الصوت: يعمل</button></div>
 </div></header>
+<section id="gate" class="wrap" hidden aria-label="صفحة الدخول"></section>
 <section id="lv" class="wrap" hidden aria-label="المستويات">
-<h2 class="lvh">مستويات الحفظ</h2>
+<div class="acct" id="whob"></div><h2 class="lvh">مستويات الحفظ</h2>
 <div class="lvg">
 <a class="lvc done" href="#level-1" aria-label="المستوى الأول، تم"><span class="lvb">تم <span aria-hidden="true">⭐</span></span><span class="lvn">١</span><b>المستوى الأول</b><small>من سورة الفاتحة إلى سورة الأنعام · ٦١ وردًا</small><small>تمّ بحمد الله</small></a>
 <a class="lvc cur" href="#level-2" aria-label="المستوى الثاني، ندرسه الآن"><span class="lvb">ندرسه الآن</span><span class="lvn">٢</span><b>المستوى الثاني</b><small>من سورة الأعراف إلى سورة الكهف · ٦٠ وردًا</small><small>الفصل الدراسي الثاني ١٤٤٨هـ</small><span class="lvgo">ادخلي ←</span></a>
@@ -227,6 +228,22 @@ body:not(.own) #edit,body:not(.own) .wed,body:not(.own) .wre,body:not(.own) .ied
 img,svg,video{max-width:100%}
 </style>
 </div>
+<style>
+.tc{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:700px){.tc{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.tk.no{background:#b3261e14;border-color:#b3261e}.tk.no b{color:light-dark(#b3261e,#ffb4a9)}.tk.lt{background:#d9820014;border-color:#d98200}.tk.lt b{color:light-dark(#8a5200,#ffd08a)}
+.tln.bad{border-color:#b3261e;box-shadow:0 0 0 2px #b3261e33}
+.needs{display:grid;gap:10px;margin:12px 0 18px}@media(min-width:800px){.needs{grid-template-columns:1fr 1fr;align-items:start}}
+.nb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}.nb h3{margin:0;padding:10px 14px;font-size:18px;color:#fff;background:#9c2b23;display:flex;justify-content:space-between}.nb.lt h3{background:#8a5200}
+.nb p{margin:0;padding:12px 14px;color:var(--mut)}.nr{display:block;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;padding:10px 14px;min-height:48px;cursor:pointer}.nr b{display:block;color:var(--n3)}.nw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:15px}.nw i{font-style:normal;font-weight:700;border:1.5px solid #b3261e;border-radius:9px;min-width:34px;padding:0 7px;text-align:center}.nb.lt .nw i{border-color:#d98200}
+.mt2{display:flex;gap:8px;margin:0 0 14px}.mt2 button{flex:1;min-height:48px;font:inherit;font-weight:700;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;cursor:pointer}.mt2 .on{background:var(--n2);color:#fff;border-color:var(--n2)}
+.srow .fl2{grid-column:1/-1;font-size:14px;font-weight:700;color:light-dark(#b3261e,#ffb4a9)}
+.sm{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:8px 0;padding:0 14px}.sm summary{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:54px;cursor:pointer;font-weight:700;list-style:none}.sm summary::-webkit-details-marker{display:none}.sm summary small{font-weight:400;color:var(--mut)}.sm .lg input,.addb .lg input,#gate .lg input,#gate .lg select{color:#0b1f3f}.addb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:4px 14px;margin:0 0 16px}.addb h3{margin:12px 0 0;color:var(--n3)}
+.del{font:inherit;font-weight:700;color:#b3261e;background:none;border:1.5px solid #b3261e;border-radius:12px;min-height:48px;cursor:pointer}.del.sure{background:#b3261e;color:#fff}
+#gate{max-width:520px;padding-top:26px;padding-bottom:40px}#gate h2{margin:0 0 4px;color:var(--n3);font-size:27px}#gate>p{margin:0 0 18px;color:var(--mut)}
+.gb{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;width:100%;text-align:start;font:inherit;background:var(--card);color:inherit;border:1.5px solid var(--line);border-inline-start:6px solid var(--gold);border-radius:16px;padding:14px 16px;margin:0 0 12px;min-height:78px;cursor:pointer}.gb:hover,.gb:focus-visible{border-color:var(--n2);outline:0}.gb span{font-size:30px;grid-row:1/3}.gb b{font-size:20px;color:var(--n3)}.gb small{color:var(--mut);font-size:15px}
+body.ongate .htools,body.ongate .legend,body.ongate #hsub{display:none}
+#whob{margin-top:14px;color:#0b1f3f}#whob a,#whob button{min-height:44px;display:inline-flex;align-items:center;font-weight:700}.acct span{color:#123a78}
+</style>
 <section id="trk" class="wrap" hidden><button class="back" id="tback">→ العودة</button><div id="tbody"></div></section>
 <section id="mus" class="wrap" hidden><button class="back" id="mback">→ العودة</button><iframe id="mfr" allow="microphone; autoplay" title="المصحف الملوّن بأحكام التجويد"></iframe></section>
 <section id="page" class="wrap" hidden><button class="back" id="back">→ العودة إلى الخريطة</button><article id="card" aria-live="polite"></article><h2 class="wt" id="wt"></h2><div id="wards"></div>
@@ -383,7 +400,10 @@ const X={"الأعراف": [["١٦٣–١٧٠", "md"]], "الأنفال": [["٣�
 const $=id=>document.getElementById(id);
 const API=window.RIHLA_API||'';
 let SESS=null;try{SESS=JSON.parse(localStorage.getItem('rihlaSess')||'null')}catch(e){}
-const RPC={names:['names',o=>({})],edits:['get_edits',o=>({})],login:['login',o=>({p_name:o.name,p_pin:o.pin})],tlogin:['tlogin',o=>({p_pin:o.pin})],get:['get',o=>({p_tok:o.tok})],save:['save',o=>({p_tok:o.tok,p_c:o.c})],chpin:['chpin',o=>({p_tok:o.tok,p_old:o.old,p_new:o.neu})],all:['all',o=>({p_tok:o.tok})],setEdit:['set_edit',o=>({p_tok:o.tok,p_k:o.k,p_v:o.v})]};
+const RPC={names:['names',o=>({})],edits:['get_edits',o=>({})],login:['login',o=>({p_name:o.name,p_pin:o.pin})],tlogin:['tlogin',o=>({p_pin:o.pin})],get:['get',o=>({p_tok:o.tok})],save:['save',o=>({p_tok:o.tok,p_c:o.c})],chpin:['chpin',o=>({p_tok:o.tok,p_old:o.old,p_new:o.neu})],all:['all',o=>({p_tok:o.tok})],slist:['slist',o=>({p_tok:o.tok})],sadd:['sadd',o=>({p_tok:o.tok,p_name:o.name,p_pin:o.pin})],sedit:['sedit',o=>({p_tok:o.tok,p_old:o.old,p_name:o.name,p_pin:o.pin})],sdel:['sdel',o=>({p_tok:o.tok,p_name:o.name})],setEdit:['set_edit',o=>({p_tok:o.tok,p_k:o.k,p_v:o.v})]};
+let GUEST=false,GM='';try{GUEST=sessionStorage.getItem('rihlaGuest')==='1'}catch(e){}
+function setGuest(v){GUEST=v;try{v?sessionStorage.setItem('rihlaGuest','1'):sessionStorage.removeItem('rihlaGuest')}catch(e){}}
+const enD=v=>String(v||'').trim().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
 let LOC={};try{LOC=JSON.parse(localStorage.getItem('surahMapEdits')||'{}')}catch(e){}
 let SH={},OV=Object.assign({},LOC),DB=null,OWN=null,curI=null;
 const S0=S.map(x=>({a:x.a,t:x.t})),X0=JSON.parse(JSON.stringify(X));
@@ -513,7 +533,10 @@ $('back').onclick=()=>{location.hash='level-2'};
 let lastView='';
 function route(){const h=location.hash;const mm=h.match(/^#mushaf(?:-(\d+))?(?:~(.+))?$/);
  document.body.classList.toggle('onmus',!!mm);$('trk').hidden=true;$('lv').hidden=true;$('lv1').hidden=true;$('lv3').hidden=true;$('lv4').hidden=true;document.body.classList.remove('onlv');
- if(h==='#tracker'){$('page').hidden=true;$('home').hidden=true;$('mus').hidden=true;$('trk').hidden=false;TSEL=null;renderTrk();scrollTo(0,0);return}
+ const G=API&&!SESS&&(!GUEST||h==='#tracker');$('gate').hidden=!G;document.body.classList.toggle('ongate',!!G);
+ if(G){setGuest(false);document.body.classList.remove('onmus');$('page').hidden=true;$('home').hidden=true;$('mus').hidden=true;GM='';renderGate();scrollTo(0,0);return}
+ $('tlink').textContent=SESS?(SESS.r==='t'?'لوحة المعلمة':'متابعتي'):'تسجيل الدخول';renderWho();
+ if(h==='#tracker'){if(OWN){MG=false;loadAll()}$('page').hidden=true;$('home').hidden=true;$('mus').hidden=true;$('trk').hidden=false;TSEL=null;renderTrk();scrollTo(0,0);return}
  if(mm){$('page').hidden=true;$('home').hidden=true;$('mus').hidden=false;const src='mushaf.html'+(mm[1]?'#page-'+mm[1]+(mm[2]?'&'+mm[2]:''):'');const f=$('mfr');if(f.dataset.src!==src){f.dataset.src=src;f.src=src}scrollTo(0,0);return}
  $('mus').hidden=true;lastView=h;
  const m=h.match(/^#surah-(\d+)$/);if(m&&+m[1]>=7&&+m[1]<=18){openPage(+m[1]-7)}else if(h==='#level-2'){$('page').hidden=true;$('home').hidden=false}else if(h==='#level-4'){$('page').hidden=true;$('home').hidden=true;$('lv4').hidden=false;document.body.classList.add('onlv');renderLv(4);scrollTo(0,0)}else if(h==='#level-3'){$('page').hidden=true;$('home').hidden=true;$('lv3').hidden=false;document.body.classList.add('onlv');renderLv(3);scrollTo(0,0)}else if(h==='#level-1'){$('page').hidden=true;$('home').hidden=true;$('lv1').hidden=false;document.body.classList.add('onlv');renderL1();scrollTo(0,0)}else{$('page').hidden=true;$('home').hidden=true;$('lv').hidden=false;document.body.classList.add('onlv');scrollTo(0,0)}}
@@ -671,18 +694,25 @@ function timeForm(d,n){const g=seg(n);const wb=d.querySelector('.wb');const k=d.
 let PR={},ME=null,UO=null,PREADY=false,PSAVING=false,PDIRTY=false,TSEL=null,STU=[],NAMES={};
 try{PR=JSON.parse(localStorage.getItem('myProgress')||'{}')}catch(e){PR={}}
 const F=[['w','قراءة الورد'],['t','قراءة التفسير'],['r','تكرار النصاب ٧ مرات'],['l','الاستماع']];
-const wdone=c=>c&&c.w&&c.t&&(c.r||0)>=7&&c.l;
+const wdone=c=>c&&c.w&&c.t&&(c.r||0)>=7&&c.l&&!c.n&&!c.m;
+const FL={n:'لم أحفظ',m:'فائت'};
+const flw=(c,f)=>WARDS.map(w=>w[0]).filter(n=>((c||{})[n]||{})[f]);
+const mFl=(a,b)=>{const s=(a.x||0)>=(b.x||0)?a:b;const o={};if(s.x)o.x=s.x;if(s.n)o.n=1;if(s.m)o.m=1;return o};
+let MG=false,SL=null,NEWS='';
+function needsHTML(){const box=(f,h,none)=>{const L=STU.map(x=>[x.id,flw(x.c,f)]).filter(x=>x[1].length);return `<section class="nb ${f==='m'?'lt':''}"><h3><span>${h}</span><span>${ar(L.length)}</span></h3>${L.length?L.map(x=>`<button class="nr srow0" data-id="${esc(x[0])}"><b>${esc(NAMES[x[0]]||'طالبة')}</b><span class="nw">${x[1].length===1?'الورد':'الأوراد'} ${x[1].map(n=>`<i>${ar(n)}</i>`).join('')}</span></button>`).join(''):`<p>${none}</p>`}</section>`};
+ return `<div class="needs">${box('n','لم يحفظن','لا توجد طالبة سجّلت «لم أحفظ».')}${box('m','عندهن فائت','لا توجد طالبة عندها فائت.')}</div>`}
 const wname=w=>{const nm=n=>(S[n-7]||{}).n||'';return `${nm(w[1])} ${ar(w[2])} – ${w[3]!==w[1]?nm(w[3])+' ':''}${ar(w[4])}`};
 function savePR(){try{localStorage.setItem('myProgress',JSON.stringify(PR))}catch(e){}
  if(!(DB&&ME&&PREADY))return;PDIRTY=true;if(PSAVING)return;
  const go=()=>{if(!PDIRTY){PSAVING=false;return}PDIRTY=false;PSAVING=true;
   api({a:'save',tok:SESS&&SESS.tok,c:PR}).then(j=>{if(!j.ok){PSAVING=false;toast(j.err||'تعذّر الحفظ');return}setTimeout(go,300)}).catch(()=>{PSAVING=false;toast('تعذّر حفظ المتابعة عند المعلمة، وحُفظت على جوالك')})};
  clearTimeout(savePR._t);savePR._t=setTimeout(go,500)}
-function setF(n,f,v){const before=doneSurahs(PR);const c=Object.assign({},PR[n]||{});c[f]=v;PR[n]=c;savePR();renderTrk();if(wdone(c))toast('أحسنتِ! أتممتِ الورد '+ar(n));const nw=doneSurahs(PR).filter(x=>!before.includes(x));if(nw.length)setTimeout(()=>showCard(nw[0],(SESS&&SESS.name)||''),400)}
-function doneListen(n){if(n==null||typeof n==='string')return;const c=PR[n]||{};if(!c.l){setF(n,'l',1);toast('تم تسجيل الاستماع للورد '+ar(n))}}
+function setF(n,f,v){const before=doneSurahs(PR);const c=Object.assign({},PR[n]||{});c[f]=v;if(f==='n'||f==='m')c.x=Date.now();PR[n]=c;savePR();renderTrk();if(wdone(c))toast('أحسنتِ! أتممتِ الورد '+ar(n));const nw=doneSurahs(PR).filter(x=>!before.includes(x));if(nw.length)setTimeout(()=>showCard(nw[0],(SESS&&SESS.name)||''),400)}
+function doneListen(n){if(n==null||typeof n==='string'||(API&&!(SESS&&SESS.r==='s')))return;const c=PR[n]||{};if(!c.l){setF(n,'l',1);toast('تم تسجيل الاستماع للورد '+ar(n))}}
 function rowHTML(w,c,ro){c=c||{};const n=w[0];const cell=(f,l)=>`<button class="tk${c[f]?' ok':''}" ${ro?'disabled':''} data-w="${n}" data-f="${f}" aria-pressed="${c[f]?'true':'false'}"><small>${l}</small><b>${c[f]?'تم ✓':'—'}</b></button>`;
+ const flc=(f,k)=>`<button class="tk${c[f]?' '+k:''}" ${ro?'disabled':''} data-w="${n}" data-f="${f}" aria-pressed="${c[f]?'true':'false'}"><small>${ro&&f==='n'?'لم تحفظ':FL[f]}</small><b>${c[f]?'نعم':'—'}</b></button>`;
  const r=c.r||0;
- return `<div class="trow${wdone(c)?' all':''}"><div class="tw"><span class="tn">${ar(n)}</span><span>${wname(w)}</span></div><div class="tc">${cell('w','قراءة الورد')}${cell('t','قراءة التفسير')}<div class="tk rep${r>=7?' ok':''}"><small>تكرار النصاب</small><b>${r>=7?'تم ✓':ar(r)+' / ٧'}</b>${ro?'':`<span class="rb"><button class="rm" data-w="${n}" aria-label="إنقاص التكرار">−</button><button class="rp" data-w="${n}" aria-label="زيادة التكرار">+</button></span>`}</div>${cell('l','الاستماع')}</div></div>`}
+ return `<div class="trow${wdone(c)?' all':''}"><div class="tw"><span class="tn">${ar(n)}</span><span>${wname(w)}</span></div><div class="tc">${cell('w','قراءة الورد')}${cell('t','قراءة التفسير')}<div class="tk rep${r>=7?' ok':''}"><small>تكرار النصاب</small><b>${r>=7?'تم ✓':ar(r)+' / ٧'}</b>${ro?'':`<span class="rb"><button class="rm" data-w="${n}" aria-label="إنقاص التكرار">−</button><button class="rp" data-w="${n}" aria-label="زيادة التكرار">+</button></span>`}</div>${cell('l','الاستماع')}${flc('n','no')}${flc('m','lt')}</div></div>`}
 
 const CMSG=['بارك الله فيكِ وفي همّتكِ، أتممتِ أوراد السورة كاملة!','ما شاء الله تبارك الله! خطوة مباركة في رحلتك مع كتاب الله.','أحسنتِ أحسن الله إليكِ، ثباتكِ يسرّ القلب، فواصلي.','هنيئًا لكِ هذا الإنجاز، جعله الله نورًا لكِ في الدنيا والآخرة.'];
 const STK=[['🌟','نجمة الإتقان'],['🏅','وسام المثابرة'],['📖','رفيقة القرآن'],['💎','جوهرة الفصل'],['🌸','زهرة الهمّة'],['🏆','بطلة التلاوة']];
@@ -707,35 +737,54 @@ function tlHTML(sn,c){const ws=WARDS.map(RG).filter(w=>w[1]===sn);if(!ws.length)
  const cur=ws.findIndex(w=>st(w)!==2);const pos=n>1?(cur<0?n-1:Math.max(0,cur-0.5+(d&&cur>0?0.5:0))):0;
  const fill=n>1?Math.min(100,(cur<0?100:Math.max(0,(cur)/(n-1)*100))):(d?100:0);
  return `<div class="tl" role="img" aria-label="الشريط الزمني لسورة ${S[sn-7].n}: ${ar(d)} من ${ar(n)} أوراد مكتملة"><div class="tlh"><span>رحلة سورة ${S[sn-7].n}</span><b>${ar(d)} / ${ar(n)} ${d===n?'— اكتملت 🎉':''}</b></div>
- <div class="tlr"><span class="tlf" style="width:calc((100% - 32px) * ${fill/100})"></span>${ws.map((w,i)=>`<span class="tln ${st(w)===2?'ok':st(w)===1?'half':''}${i===cur?' now':''}" title="الورد ${ar(w[0])}">${st(w)===2?'✓':ar(w[0])}</span>`).join('')}</div></div>`}
+ <div class="tlr"><span class="tlf" style="width:calc((100% - 32px) * ${fill/100})"></span>${ws.map((w,i)=>`<span class="tln ${st(w)===2?'ok':st(w)===1?'half':''}${i===cur?' now':''}${(c[w[0]]||{}).n||(c[w[0]]||{}).m?' bad':''}" title="الورد ${ar(w[0])}${(c[w[0]]||{}).n?'، لم تحفظ':''}${(c[w[0]]||{}).m?'، فائت':''}">${st(w)===2?'✓':ar(w[0])}</span>`).join('')}</div></div>`}
 function summary(c){let d=0;WARDS.forEach(w=>{if(wdone((c||{})[w[0]]))d++});return d}
-function loginHTML(t){return t?`<h2 class="th">دخول المعلمة</h2><div class="lg"><label>رمز المعلمة<input id="lp" type="password" inputmode="numeric" autocomplete="current-password"></label><button class="s" id="lgo">دخول</button><button class="lnk" id="lsw">دخول الطالبة</button><p class="lerr" id="lerr" role="alert"></p></div>`
- :`<h2 class="th">دخول الطالبة</h2><div class="lg"><label>اسمك<select id="ln"><option value="">جارٍ تحميل الأسماء…</option></select></label><label>رمزك<input id="lp" type="password" inputmode="numeric" autocomplete="current-password"></label><button class="s" id="lgo">دخول</button><button class="lnk" id="lsw">دخول المعلمة</button><p class="lerr" id="lerr" role="alert"></p></div>`}
-let LT=false;
-function showLogin(b){b.innerHTML=loginHTML(LT);$('lsw').onclick=()=>{LT=!LT;showLogin(b)};
- if(!LT)api({a:'names'}).then(j=>{if(j.ok)$('ln').innerHTML='<option value="">اختاري اسمك</option>'+j.names.map(n=>`<option>${esc(n)}</option>`).join('')}).catch(e=>{$('ln').innerHTML='<option value="">تعذّر الاتصال، أعيدي فتح الصفحة</option>';console.error(e);if(/[?&]diag/.test(location.search))$('lerr').textContent=String(e&&e.message||e)});
- $('lgo').onclick=async()=>{const pin=$('lp').value.trim(),e=$('lerr');e.textContent='';
-  if(!LT&&!$('ln').value){e.textContent='اختاري اسمك';return}if(!pin){e.textContent='اكتبي الرمز';return}
-  $('lgo').disabled=true;try{const j=await api(LT?{a:'tlogin',pin}:{a:'login',name:$('ln').value,pin});
-   if(!j.ok){e.textContent=j.err;$('lgo').disabled=false;return}
-   setSess(LT?{r:'t',tok:j.tok}:{r:'s',tok:j.tok,name:j.name});if(!LT){try{localStorage.removeItem('myProgress')}catch(x){}PR={}}
-   chime();await startSess();if(j.first)toast('أهلًا بك، غيّري رمزك من زر «تغيير الرمز» أعلى الصفحة')}catch(x){e.textContent='تعذّر الاتصال، حاولي مرة أخرى';$('lgo').disabled=false}}}
+function renderWho(){const w=$('whob');w.hidden=!API;w.innerHTML=SESS?`<span>${SESS.r==='t'?'أهلًا أ. نهى':'مرحبًا '+esc(SESS.name)}</span><a class="lnk" href="#tracker">${SESS.r==='t'?'لوحة المعلمة':'متابعتي'}</a><button class="lnk" id="wout">خروج</button>`:'<span>أنتِ داخلة كزائرة</span><a class="lnk" href="#tracker">تسجيل الدخول</a>';const o=$('wout');if(o)o.onclick=doOut}
+function doOut(){setSess(null);PR={};try{localStorage.removeItem('myProgress')}catch(e){}TSEL=null;MG=false;SL=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);startSess();route()}
+function renderGate(){const g=$('gate');
+ if(!GM){g.innerHTML=`<h2>أهلًا بكِ</h2><p>اختاري طريقة الدخول</p>
+  <button class="gb" data-g="s"><span aria-hidden="true">📖</span><b>دخول كطالبة</b><small>باسمك ورمزك، لتسجيل حفظك ومتابعتك</small></button>
+  <button class="gb" data-g="t"><span aria-hidden="true">📝</span><b>دخول كمعلمة</b><small>لمتابعة الطالبات وإضافتهن وتعديلهن</small></button>
+  <button class="gb" data-g="g"><span aria-hidden="true">🌙</span><b>دخول كزائرة</b><small>لتصفح المستويات والمصحف دون تسجيل</small></button>`;
+  g.querySelectorAll('.gb').forEach(b=>b.onclick=()=>{tick();if(b.dataset.g==='g'){setGuest(true);PR={};if(location.hash==='#tracker')history.replaceState(null,'',location.pathname+location.search);route();return}GM=b.dataset.g;renderGate()});return}
+ const T=GM==='t';
+ g.innerHTML=`<button class="back" id="gback" style="margin-top:0">→ رجوع</button><h2>${T?'دخول المعلمة':'دخول الطالبة'}</h2><form class="lg" id="gf">${T?'':'<label>اسمك<select id="ln"><option value="">جارٍ تحميل الأسماء…</option></select></label>'}<label>${T?'رمز المعلمة':'رمزك'}<input id="lp" type="password" inputmode="numeric" autocomplete="current-password"></label><button class="s" id="lgo">دخول</button><p class="lerr" id="lerr" role="alert"></p></form>`;
+ $('gback').onclick=()=>{GM='';renderGate()};
+ if(!T)api({a:'names'}).then(j=>{if(!j.ok)throw 0;const s=$('ln');if(s)s.innerHTML='<option value="">اختاري اسمك</option>'+j.names.map(n=>`<option>${esc(n)}</option>`).join('')}).catch(()=>{const s=$('ln');if(s)s.innerHTML='<option value="">تعذّر الاتصال، أعيدي فتح الصفحة</option>'});
+ $('gf').onsubmit=async ev=>{ev.preventDefault();const pin=enD($('lp').value),e=$('lerr'),go=$('lgo');e.textContent='';
+  if(!T&&!$('ln').value){e.textContent='اختاري اسمك';return}if(!pin){e.textContent='اكتبي الرمز';return}
+  go.disabled=true;try{const j=await api(T?{a:'tlogin',pin}:{a:'login',name:$('ln').value,pin});
+   if(!j.ok){e.textContent=j.err;go.disabled=false;return}
+   setSess(T?{r:'t',tok:j.tok}:{r:'s',tok:j.tok,name:j.name});if(!T){try{localStorage.removeItem('myProgress')}catch(x){}PR={}}
+   chime();startSess();if(T&&location.hash!=='#tracker')location.hash='tracker';else route();if(j.first)toast('أهلًا بك، ويمكنك تغيير رمزك من صفحة «متابعتي»')}catch(x){e.textContent='تعذّر الاتصال، حاولي مرة أخرى';go.disabled=false}}}
+function mgHTML(){return `<section class="addb"><h3>إضافة طالبة</h3><form class="lg" id="af"><label>اسم الطالبة<input id="an" autocomplete="off" maxlength="60"></label><label>الرمز (٤ إلى ٨ أرقام)<input id="ap" inputmode="numeric" autocomplete="off" placeholder="اتركيه فارغًا ليُختار رمز تلقائيًا"></label><button class="s">إضافة</button><p class="lerr" id="ae" role="alert"></p></form>${NEWS?`<p style="font-weight:700;color:light-dark(#15803d,#86efac)" role="status">${NEWS}</p>`:''}</section>
+ <h3 class="tsh">الطالبات${SL&&SL.length?' ('+ar(SL.length)+')':''}</h3>`+(!SL?'<p class="soon">جارٍ التحميل…</p>':typeof SL==='string'?`<p class="pend">${esc(SL)}</p>`:SL.map((x,i)=>`<details class="sm" data-i="${i}"><summary><span>${esc(x.n)}</span><small>${x.p?'الرمز '+ar(x.p):'غيّرت رمزها'}</small></summary><form class="lg"><label>الاسم<input class="en" maxlength="60" value="${esc(x.n)}"></label><label>رمز جديد<input class="ep" inputmode="numeric" autocomplete="off" placeholder="اتركيه فارغًا ليبقى رمزها كما هو"></label><button class="s">حفظ التعديل</button><button type="button" class="del">حذف الطالبة</button><p class="lerr" role="alert"></p></form></details>`).join(''))}
+async function loadSL(){try{const j=await api({a:'slist',tok:SESS.tok});SL=j.ok?j.list:j.err}catch(e){SL='تعذّر الاتصال'}if(MG)renderTrk()}
+async function mgDo(o,er,msg){er.textContent='';try{const j=await api(Object.assign({tok:SESS.tok},o));if(!j.ok){er.textContent=j.err;return}chime();NEWS=msg(j);await loadSL();loadAll()}catch(e){er.textContent='تعذّر الاتصال، حاولي مرة أخرى'}}
+$('tbody').addEventListener('submit',e=>{e.preventDefault();if(!OWN)return;const f=e.target;
+ if(f.id==='af'){mgDo({a:'sadd',name:$('an').value,pin:enD($('ap').value)},$('ae'),j=>`أُضيفت ${esc(j.n)}، ورمزها ${ar(j.p)}`);return}
+ const x=SL[+f.closest('.sm').dataset.i];mgDo({a:'sedit',old:x.n,name:f.querySelector('.en').value,pin:enD(f.querySelector('.ep').value)},f.querySelector('.lerr'),()=>'حُفظ التعديل')});
+$('tbody').addEventListener('click',e=>{const t=e.target.closest('[data-mg],.del');if(!t||!OWN)return;e.stopImmediatePropagation();
+ if(t.dataset.mg){MG=t.dataset.mg==='1';NEWS='';TSEL=null;renderTrk();if(MG)loadSL();else loadAll();return}
+ const x=SL[+t.closest('.sm').dataset.i];if(!t.classList.contains('sure')){t.classList.add('sure');t.textContent='تأكيد: حذف '+x.n+' وكل إنجازها نهائيًا';return}
+ mgDo({a:'sdel',name:x.n},t.closest('form').querySelector('.lerr'),()=>'حُذفت '+esc(x.n))});
 function acctHTML(){return SESS?`<div class="acct"><span>${SESS.r==='t'?'أنتِ داخلة بحساب المعلمة':'مرحبًا '+esc(SESS.name)}</span>${SESS.r==='s'?'<button class="lnk" id="cpin">تغيير الرمز</button>':''}<button class="lnk" id="lout">خروج</button></div>`:''}
-function bindAcct(){const o=$('lout');if(o)o.onclick=()=>{setSess(null);PR={};try{localStorage.removeItem('myProgress')}catch(e){}TSEL=null;startSess()};
+function bindAcct(){const o=$('lout');if(o)o.onclick=doOut;
  const c=$('cpin');if(c)c.onclick=()=>{const b=$('cpbox');b.hidden=!b.hidden};const g=$('cpgo');if(g)g.onclick=async()=>{const e=$('cperr');e.textContent='';
-  try{const j=await api({a:'chpin',tok:SESS.tok,old:$('cpo').value.trim(),neu:$('cpn').value.trim()});if(!j.ok){e.textContent=j.err;return}$('cpbox').hidden=true;toast('تم تغيير رمزك')}catch(x){e.textContent='تعذّر الاتصال'}}}
+  try{const j=await api({a:'chpin',tok:SESS.tok,old:enD($('cpo').value),neu:enD($('cpn').value)});if(!j.ok){e.textContent=j.err;return}$('cpbox').hidden=true;toast('تم تغيير رمزك')}catch(x){e.textContent='تعذّر الاتصال'}}}
 const CPBOX='<div class="lg" id="cpbox" hidden><label>الرمز الحالي<input id="cpo" type="password" inputmode="numeric" autocomplete="current-password"></label><label>الرمز الجديد (٤ إلى ٨ أرقام)<input id="cpn" type="password" inputmode="numeric" autocomplete="new-password"></label><button class="s" id="cpgo">حفظ الرمز</button><p class="lerr" id="cperr" role="alert"></p></div>';
 function renderTrk(){_renderTrk();const b=$('tbody');if(b&&SESS&&!$('trk').hidden&&!b.querySelector('.acct')){b.insertAdjacentHTML('afterbegin',acctHTML()+(SESS.r==='s'?CPBOX:''));bindAcct()}}
 function _renderTrk(){const b=$('tbody');if(!b||$('trk').hidden)return;
- if(!SESS&&API){showLogin(b);return}
- if(OWN&&!TSEL){$('tlink').textContent='متابعة الطالبات';
+ if(!SESS&&API)return;
+ if(OWN&&!TSEL){const tb=`<div class="mt2"><button data-mg="0" class="${MG?'':'on'}">المتابعة</button><button data-mg="1" class="${MG?'on':''}">إدارة الطالبات</button></div>`;
+  if(MG){b.innerHTML='<h2 class="th">إدارة الطالبات</h2>'+tb+mgHTML();return}
   if(!DB){b.innerHTML='<h2 class="th">متابعة الطالبات</h2><p class="soon">تعذّر الوصول إلى بيانات المتابعة.</p>';return}
-  b.innerHTML=`<h2 class="th">متابعة الطالبات</h2><p class="mhint">تظهر هنا كل الطالبات وإنجازهن. اضغطي على اسمها لرؤية تفاصيل أورادها.</p>`+(STU.length?`<div class="slist">${STU.map(x=>{const d=summary(x.c);return `<button class="srow" data-id="${esc(x.id)}"><b>${esc(NAMES[x.id]||'طالبة')}</b><span class="bar"><i style="width:${Math.round(d/60*100)}%"></i></span><span>${ar(d)} / ٦٠ وردًا</span><small>${x.u?new Date(x.u).toLocaleDateString('ar-SA'):''}</small></button>`}).join('')}</div>`:'<p class="soon">لم تسجّل أي طالبة إنجازًا بعد.</p>');return}
+  b.innerHTML=`<h2 class="th">متابعة الطالبات</h2>${tb}<p class="mhint">تظهر هنا كل الطالبات وإنجازهن. اضغطي على اسمها لرؤية تفاصيل أورادها.</p>`+(STU.length?needsHTML()+`<div class="slist">${STU.map(x=>{const d=summary(x.c);return `<button class="srow" data-id="${esc(x.id)}"><b>${esc(NAMES[x.id]||'طالبة')}</b><span class="bar"><i style="width:${Math.round(d/60*100)}%"></i></span><span>${ar(d)} / ٦٠ وردًا</span><small>${x.u?new Date(x.u).toLocaleDateString('ar-SA'):''}</small>${flw(x.c,'n').length?`<span class="fl2">لم تحفظ: ${flw(x.c,'n').map(ar).join('، ')}</span>`:''}${flw(x.c,'m').length?`<span class="fl2">فائت: ${flw(x.c,'m').map(ar).join('، ')}</span>`:''}</button>`}).join('')}</div>`:'<p class="soon">لم تسجّل أي طالبة إنجازًا بعد.</p>');return}
  const ro=!!TSEL;const c=ro?((STU.find(x=>x.id===TSEL)||{}).c||{}):PR;const d=summary(c);
  const who=ro?esc(NAMES[TSEL]||'طالبة'):'صفحتي';
  b.innerHTML=`<h2 class="th">${ro?'متابعة: '+who:'صفحة متابعتي'}</h2>${cardsHTML(c,ro?(NAMES[TSEL]||''):((SESS&&SESS.name)||''))}<div class="tsum"><span class="bar big"><i style="width:${Math.round(d/60*100)}%"></i></span><b>${ar(d)} من ٦٠ وردًا مكتملة</b></div>${!ro&&!(DB&&ME)?'<p class="mhint">تُحفظ متابعتك على هذا الجوال، فلا تمسحي بيانات المتصفح.</p>':''}${!ro&&DB&&ME&&!PREADY?'<p class="mhint">جارٍ تحميل متابعتك…</p>':''}`+
   S.map((su,i)=>{const ws=WARDS.map(RG).filter(w=>w[1]===7+i);if(!ws.length)return '';return `<h3 class="tsh">سورة ${su.n}</h3>`+tlHTML(7+i,c)+ws.map(w=>rowHTML(w,c[w[0]],ro||(DB&&ME&&!PREADY))).join('')}).join('')}
-$('tbody').addEventListener('click',e=>{const sr=e.target.closest('.srow');if(sr){TSEL=sr.dataset.id;renderTrk();scrollTo(0,0);return}
+$('tbody').addEventListener('click',e=>{const sr=e.target.closest('.srow,.srow0');if(sr){TSEL=sr.dataset.id;renderTrk();scrollTo(0,0);return}
  const t=e.target.closest('button');if(!t||t.disabled||TSEL)return;const n=+t.dataset.w;if(!n)return;const c=PR[n]||{};
  if(t.classList.contains('rp')){setF(n,'r',Math.min(7,(c.r||0)+1));return}
  if(t.classList.contains('rm')){setF(n,'r',Math.max(0,(c.r||0)-1));return}
@@ -765,18 +814,18 @@ function infoForm(i){const s=S[i];const xs=(X[s.n]||[]).map(e=>e[0]+' '+(e[1]===
 function refresh(){const a=document.activeElement;if(a&&/TEXTAREA|INPUT|SELECT/.test(a.tagName))return;
  if(!$('page').hidden&&curI!=null){const op=[...document.querySelectorAll('.wd[open]')].map(d=>d.dataset.w);show(curI,true);$('wards').innerHTML=wardsHTML(curI);op.forEach(w=>{const d=document.querySelector('.wd[data-w="'+w+'"]');if(d)d.open=true})}}
 applyInfo();
-async function api(o){if(!API)throw new Error('noapi');const m=RPC[o.a];const r=await fetch(API.url+'/rest/v1/rpc/rihla_'+m[0],{method:'POST',headers:{apikey:API.key,Authorization:'Bearer '+API.key,'Content-Type':'application/json'},body:JSON.stringify(m[1](o))});let j=await r.json();if(o.a==='names')j=Array.isArray(j)?{ok:true,names:j}:{ok:false};else if(!r.ok||!j||typeof j!=='object'||!('ok' in j))j={ok:false,err:'تعذّر الاتصال'};if(!j.ok&&j.relog){SESS=null;try{localStorage.removeItem('rihlaSess')}catch(e){}}return j}
+async function api(o){if(!API)throw new Error('noapi');const m=RPC[o.a];const r=await fetch(API.url+'/rest/v1/rpc/rihla_'+m[0],{method:'POST',headers:{apikey:API.key,Authorization:'Bearer '+API.key,'Content-Type':'application/json'},body:JSON.stringify(m[1](o))});let j=await r.json();if(r.status===404)return{ok:false,err:'هذا القسم يحتاج تشغيل أمر قاعدة البيانات مرة واحدة'};if(o.a==='names')j=Array.isArray(j)?{ok:true,names:j}:{ok:false};else if(!r.ok||!j||typeof j!=='object'||!('ok' in j))j={ok:false,err:'تعذّر الاتصال'};if(!j.ok&&j.relog){SESS=null;try{localStorage.removeItem('rihlaSess')}catch(e){}toast(j.err);setTimeout(()=>{startSess();route()},0)}return j}
 function setSess(x){SESS=x;try{x?localStorage.setItem('rihlaSess',JSON.stringify(x)):localStorage.removeItem('rihlaSess')}catch(e){}}
 async function loadEdits(){if(!API)return;try{const j=await api({a:'edits'});if(j.ok){SH=j.edits||{};OV=Object.assign({},LOC,SH);applyInfo();refresh()}}catch(e){}}
-async function startSess(){if(!API){OWN=null;ME=null;DB=null;renderTrk();return}OWN=null;ME=null;DB=null;PREADY=false;document.body.classList.remove('own');$('tlink').textContent='متابعتي';
+async function startSess(){if(!API){OWN=null;ME=null;DB=null;renderTrk();return}OWN=null;ME=null;DB=null;PREADY=false;document.body.classList.remove('own');
  if(!SESS){renderTrk();return}
- if(SESS.r==='t'){OWN=true;DB=1;document.body.classList.add('own');$('tlink').textContent='متابعة الطالبات';await loadAll();return}
+ if(SESS.r==='t'){OWN=true;DB=1;document.body.classList.add('own');await loadAll();return}
  ME=SESS.name;DB=1;renderTrk();
- try{const j=await api({a:'get',tok:SESS.tok});if(!j.ok){if(j.relog){ME=null;DB=null;toast(j.err)}renderTrk();return}
+ try{const j=await api({a:'get',tok:SESS.tok});if(!j.ok){if(j.relog){ME=null;DB=null}renderTrk();return}if(j.name&&SESS&&j.name!==SESS.name){setSess(Object.assign({},SESS,{name:j.name}));ME=j.name;renderWho()}
   const srv=j.c||{},loc=PR,m=Object.assign({},srv);let ch=false;
-  for(const k in loc){const x0=loc[k]||{},y=srv[k]||{};const x={w:x0.w||y.w?1:0,t:x0.t||y.t?1:0,r:Math.max(x0.r||0,y.r||0),l:x0.l||y.l?1:0};if(JSON.stringify(x)!==JSON.stringify(Object.assign({w:0,t:0,r:0,l:0},y)))ch=true;m[k]=x}
+  for(const k in loc){const x0=loc[k]||{},y=srv[k]||{};const x={w:x0.w||y.w?1:0,t:x0.t||y.t?1:0,r:Math.max(x0.r||0,y.r||0),l:x0.l||y.l?1:0};Object.assign(x,mFl(x0,y));if(JSON.stringify(x)!==JSON.stringify(Object.assign({w:0,t:0,r:0,l:0},y)))ch=true;m[k]=x}
   PR=m;PREADY=true;if(ch)savePR();else try{localStorage.setItem('myProgress',JSON.stringify(PR))}catch(e){}renderTrk()}catch(e){PREADY=true;toast('تعذّر الاتصال، وتُحفظ متابعتك على جوالك');renderTrk()}}
-async function loadAll(){try{const j=await api({a:'all',tok:SESS.tok});if(!j.ok){toast(j.err);if(j.relog)startSess();return}
+async function loadAll(){try{const j=await api({a:'all',tok:SESS.tok});if(!j.ok){if(!j.relog)toast(j.err);return}
  const by={};j.rows.forEach(x=>by[x.id]=x);STU=j.names.map(n=>by[n]||{id:n,c:{},u:0});STU.forEach(x=>NAMES[x.id]=x.id);renderTrk()}catch(e){toast('تعذّر الاتصال');renderTrk()}}
 loadEdits();startSess();
 }
