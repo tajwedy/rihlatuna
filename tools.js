@@ -1,4 +1,4 @@
-/* أدوات مصحف «رحلتي في حفظ كتاب الله» */
+/* أدوات مصحف «رحلتي مع بناء في حفظ كتاب الله» */
 (()=>{
 'use strict';
 const css=`
@@ -144,7 +144,7 @@ const who=()=>SE?(SE.r==='t'?'معلمة':SE.name):'زائرة';
 const isT=()=>!!(SE&&SE.r==='t');
 const lg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const ls=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const byId=(a,b)=>{const m={};(a||[]).concat(b||[]).forEach(x=>{if(!m[x.i]||x.x)m[x.i]=x});return Object.values(m).sort((x,y)=>x.t-y.t)};
+const byId=(a,b)=>{const m={};(a||[]).concat(b||[]).forEach(x=>{if(!m[x.i]||x.x||(x.u||0)>(m[x.i].u||0))m[x.i]=x});return Object.values(m).sort((x,y)=>x.t-y.t)};
 function merge(a,b){b=Object.assign(blank(),b||{});const o=blank();o.err=byId(a.err,b.err).slice(-1500);
  ['bm','am','ses'].forEach(k=>o[k]=(b[k].t||0)>(a[k].t||0)?b[k]:a[k]);
  [['srs','u'],['quiz','t']].forEach(([k,t])=>{o[k]=Object.assign({},b[k]);for(const i in a[k])if(!o[k][i]||(a[k][i][t]||0)>=(o[k][i][t]||0))o[k][i]=a[k][i]});return o}
@@ -158,7 +158,7 @@ async function user(force){const s=lg('rihlaSess',null),k=s?s.r+(s.name||''):'';
   else{const j=await rpc('mall',{p_tok:SE.tok});if(j.ok){TN=j.names;j.rows.forEach(x=>{TD[x.id]=x.d||{};const L=TE[x.id]||{l:[],s:[]},E=x.e||{};TE[x.id]={l:byId(L.l,E.l),s:byId(L.s,E.s)}});ls('mushafEvals',TE)}}
  }catch(e){if(isT())try{const j=await rpc('all',{p_tok:SE.tok});if(j.ok)TN=j.names}catch(x){}}
  deco()}
-function saveEv(n){ls('mushafEvals',TE);if(!NOSQL&&isT())rpc('meval',{p_tok:SE.tok,p_name:n,p_e:TE[n]}).then(j=>{if(!j.ok)toast(j.err||'تعذّر الحفظ')}).catch(()=>{if(!NOSQL)toast('تعذّر الاتصال، والتقييم محفوظ على هذا الجهاز')})}
+function saveEv(n){const o0=(lg('mushafEvals',{})||{})[n];if(o0)TE[n]={l:byId(o0.l,(TE[n]||{}).l),s:byId(o0.s,(TE[n]||{}).s)};ls('mushafEvals',TE);if(!NOSQL&&isT())rpc('meval',{p_tok:SE.tok,p_name:n,p_e:TE[n]}).then(j=>{if(!j.ok)toast(j.err||'تعذّر الحفظ')}).catch(()=>{if(!NOSQL)toast('تعذّر الاتصال، والتقييم محفوظ على هذا الجهاز')})}
 const liv=a=>(a||[]).filter(x=>!x.x);
 const myErr=()=>liv(D.err).concat(liv(EV.l));
 function stuErr(n){return liv((TD[n]||{}).err).concat(liv((TE[n]||{}).l))}
@@ -378,15 +378,15 @@ function recEnd(quiet){const r=RCT;if(!r)return;RCT=null;if(r.rec)try{r.rec.onen
 /* ───────── ٧) تقييم الطالبات ───────── */
 let ev=null,evW=null,evN='';
 const sqlNote=()=>NOSQL?'<div class="note">لم يُشغَّل أمر جدول المصحف في Supabase بعد، فيُحفظ التقييم على هذا الجهاز ولا يظهر عند الطالبات.</div>':'';
-P.evl=async b=>{if(!isT()){b.innerHTML='<p>هذه الأداة للمعلمة. ادخلي برمز المعلمة من صفحة «متابعتي» في موقع الطالبات، ثم عودي إلى المصحف.</p>';return}
+P.evl=async b=>{const pre=lg('rihlaEvN','');if(pre){evN=pre;mapWho=pre;try{localStorage.removeItem('rihlaEvN')}catch(e){}}if(!isT()){b.innerHTML='<p>هذه الأداة للمعلمة. ادخلي برمز المعلمة من صفحة «متابعتي» في موقع الطالبات، ثم عودي إلى المصحف.</p>';return}
  const n=evN,E=n?(TE[n]||{l:[],s:[]}):null,w=evW?await wordAt(evW):null;if(cur!=='evl')return;
- const cl=E?liv(E.l).filter(e=>!E.s.some(s=>s.t>=e.t)):[];let L='';for(const e of cl.slice().reverse()){const x=await wordAt(e.k);L+=`<div class="rw"><button type="button" class="it" style="margin:0" data-go="${e.k}"><span class="g qw">${esc(x.t)}</span><small>${cname(e.c)}<br>${refA(x.s,x.a)}</small></button><button type="button" class="b dn" style="flex:0 0 46px" data-ex="${e.i}" aria-label="حذف الخطأ">✕</button></div>`}
+ const cl=E?liv(E.l).filter(e=>!liv(E.s).some(s=>s.t>=e.t)):[];let L='';for(const e of cl.slice().reverse()){const x=await wordAt(e.k);L+=`<div class="rw"><button type="button" class="it" style="margin:0" data-go="${e.k}"><span class="g qw">${esc(x.t)}</span><small>${cname(e.c)}<br>${refA(x.s,x.a)}</small></button><button type="button" class="b dn" style="flex:0 0 46px" data-ex="${e.i}" aria-label="حذف الخطأ">✕</button></div>`}
  if(cur!=='evl')return;
  b.innerHTML=sqlNote()+`<label class="f">الطالبة<select id="evn"><option value="">اختاري الطالبة</option>${TN.map(x=>`<option${x===n?' selected':''}>${esc(x)}</option>`).join('')}</select></label>${n?`${w?`<div class="big">${wh(w)}</div><p style="text-align:center" class="mu">${refA(w.s,w.a)}</p><div class="rw">${Object.entries(ET).map(([k,l])=>`<button type="button" class="b dn" data-ea="${k}">${l}</button>`).join('')}</div><p class="mu">خطأ في حكم:</p><div class="rw">${[...w.r].filter(r=>R[r]&&!/^w[mqjst]$|^t[fkd]$/.test(r)).map(r=>`<button type="button" class="b" data-ea="${r}">${R[r][1]}</button>`).join('')||'<span class="mu">لا أحكام معلّمة في هذه الكلمة.</span>'}</div>`:'<div class="note">اضغطي في المصحف على الكلمة التي أخطأت فيها الطالبة، ثم اختاري نوع الخطأ.</div>'}
  <h3>أخطاء هذا التسميع (${ar(cl.length)})</h3>${L||'<p class="mu">لا أخطاء.</p>'}<div class="g2"><label class="f">المقطع<input id="evr" maxlength="60" value="${esc(ev||'')}" placeholder="مثل: الأعراف ١ – ٢٦"></label><label class="f">الدرجة<input id="evg" maxlength="8" placeholder="اختياري"></label></div><label class="f">ملاحظة للطالبة<input id="evm" maxlength="200"></label><button type="button" class="b pr" data-a="evs">حفظ التقييم</button>
  <h3>تقييمات سابقة</h3>${liv(E.s).slice().reverse().slice(0,15).map(evBox).join('')||'<p class="mu">لا تقييمات سابقة.</p>'}`:''}`};
 const evBox=s=>`<div class="note"><b>${esc(s.r||'تسميع')}</b>${s.g?' · الدرجة '+esc(s.g):''} · الأخطاء ${ar(s.e)}<br><small>${new Date(s.t).toLocaleDateString('ar-SA')}</small>${s.n?'<br>'+esc(s.n):''}</div>`;
-A.evs=()=>{const E=TE[evN]=TE[evN]||{l:[],s:[]},t=Date.now(),e=liv(E.l).filter(x=>!E.s.some(s=>s.t>=x.t)).length;E.s.push({i:uid(),t,r:$('evr').value.trim(),g:$('evg').value.trim(),n:$('evm').value.trim(),e});ev='';evW=null;flash=null;saveEv(evN);deco();body();toast(NOSQL?'حُفظ على هذا الجهاز':'حُفظ التقييم')};
+A.evs=()=>{const E=TE[evN]=TE[evN]||{l:[],s:[]},t=Date.now(),e=liv(E.l).filter(x=>!liv(E.s).some(s=>s.t>=x.t)).length;E.s.push({i:uid(),t,r:$('evr').value.trim(),g:$('evg').value.trim(),n:$('evm').value.trim(),e});ev='';evW=null;flash=null;saveEv(evN);deco();body();toast(NOSQL?'حُفظ على هذا الجهاز':'حُفظ التقييم')};
 const oldMap=P.lrn;P.lrn=async b=>{await oldMap(b);if(cur==='lrn'&&sub.lrn==='map'&&!isT()&&EV.s.length&&$('tbd')){$('tbd').insertAdjacentHTML('beforeend','<h3>تقييمات معلمتي</h3>'+liv(EV.s).slice().reverse().slice(0,15).map(evBox).join(''))}};
 
 /* ───────── الأحداث ───────── */
