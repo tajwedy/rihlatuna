@@ -50,7 +50,7 @@ const css=`
 .ln span.tsel{background:rgb(59 91 170/.16)}
 .ln span.tqz{outline:2.5px solid #5b3fb5;outline-offset:1px;background:rgb(91 63 181/.15)}
 .ln span.trl{box-shadow:inset 0 -.13em 0 var(--rc)}
-.ln span.thd::after{content:"";position:absolute;inset:-26% 1px;background:#e9e1cb;border-radius:6px;border-bottom:2px solid #c9a45a}
+.ln span.thd::after{content:"";position:absolute;inset:-40% -2px -32%;background:#e9e1cb;border-radius:6px;border-bottom:2px solid #c9a45a}
 .ln span.tnow::after{background:#cfdcf5;border-color:#0b1f4b}
 .ln span[data-n]{position:relative;cursor:pointer}
 .ln span[data-n] i.st{position:absolute;top:-2px;inset-inline-start:-4px;font:normal 13px/16px Thm;width:16px;height:16px;border-radius:50%;background:#c9a45a;color:#fff;text-align:center}
