@@ -155,10 +155,11 @@ let UK=null;
 async function user(force){const s=lg('rihlaSess',null),k=s?s.r+(s.name||''):'';if(!force&&UK===k)return;UK=k;SE=s;D=Object.assign(blank(),lg('mushafData|'+who(),{}));EV={l:[],s:[]};TE=lg('mushafEvals',{});badge();
  if(!SE||!window.RIHLA_API)return;
  try{if(SE.r==='s'){const j=await rpc('mget',{p_tok:SE.tok});if(j.ok){D=merge(D,j.d);EV=Object.assign({l:[],s:[]},j.e||{});seed();save()}}
-  else{const j=await rpc('mall',{p_tok:SE.tok});if(j.ok){TN=j.names;j.rows.forEach(x=>{TD[x.id]=x.d||{};const L=TE[x.id]||{l:[],s:[]},E=x.e||{};TE[x.id]={l:byId(L.l,E.l),s:byId(L.s,E.s)}});ls('mushafEvals',TE)}}
+  else{const j=await rpc('mall',{p_tok:SE.tok});if(j.ok){TN=j.names;j.rows.forEach(x=>{TD[x.id]=x.d||{};const L=TE[x.id]||{l:[],s:[]},E=x.e||{};TE[x.id]=Object.assign({},E,L,{l:byId(L.l,E.l),s:byId(L.s,E.s),p:pz(E.p,L.p),h:pz(E.h,L.h)})});ls('mushafEvals',TE)}}
  }catch(e){if(isT())try{const j=await rpc('all',{p_tok:SE.tok});if(j.ok)TN=j.names}catch(x){}}
  deco()}
-function saveEv(n){const o0=(lg('mushafEvals',{})||{})[n];if(o0)TE[n]={l:byId(o0.l,(TE[n]||{}).l),s:byId(o0.s,(TE[n]||{}).s)};ls('mushafEvals',TE);if(!NOSQL&&isT())rpc('meval',{p_tok:SE.tok,p_name:n,p_e:TE[n]}).then(j=>{if(!j.ok)toast(j.err||'تعذّر الحفظ')}).catch(()=>{if(!NOSQL)toast('تعذّر الاتصال، والتقييم محفوظ على هذا الجهاز')})}
+const pz=(a,b)=>{const o=Object.assign({},a);for(const k in b||{})if(!o[k]||(b[k].z||0)>(o[k].z||0))o[k]=b[k];return o};
+function saveEv(n){const o0=(lg('mushafEvals',{})||{})[n];if(o0)TE[n]=Object.assign({},TE[n],o0,{l:byId(o0.l,(TE[n]||{}).l),s:byId(o0.s,(TE[n]||{}).s),p:pz((TE[n]||{}).p,o0.p),h:pz((TE[n]||{}).h,o0.h)});ls('mushafEvals',TE);if(!NOSQL&&isT())rpc('meval',{p_tok:SE.tok,p_name:n,p_e:TE[n]}).then(j=>{if(!j.ok)toast(j.err||'تعذّر الحفظ')}).catch(()=>{if(!NOSQL)toast('تعذّر الاتصال، والتقييم محفوظ على هذا الجهاز')})}
 const liv=a=>(a||[]).filter(x=>!x.x);
 const myErr=()=>liv(D.err).concat(liv(EV.l));
 function stuErr(n){return liv((TD[n]||{}).err).concat(liv((TE[n]||{}).l))}
