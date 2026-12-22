@@ -192,6 +192,7 @@ body.onlv .legend,body.onlv #hsub,body.onlv .htools{display:none}
 .slist{display:grid;gap:8px}.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:start;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card,light-dark(#fff,#13203a));color:inherit;font:inherit;cursor:pointer;min-height:56px}.srow small{color:var(--mut)}
 .mhint{font-size:14px;color:var(--mut);margin:4px 2px 0}
 #meas2{position:fixed;visibility:hidden;white-space:nowrap;font-family:'Amiri Quran',serif;right:0;top:-9999px;pointer-events:none}
+body.onmus{overflow:hidden}body.onmus>header,body.onmus header{display:none}body.onmus #mus{position:fixed;inset:0;z-index:60;width:auto;max-width:none;margin:0;padding:0;display:flex;flex-direction:column;background:#0b1f4b}body.onmus #mback{margin:0;border-radius:0;box-shadow:none;background:transparent;color:#fff;align-self:flex-start;min-height:44px;padding:4px 16px}body.onmus #mfr{flex:1;height:auto;min-height:0;border-radius:0;box-shadow:none}
 #mfr{display:block;width:100%;height:calc(100vh - 90px);min-height:520px;border:0;border-radius:18px;background:#f4efe3;box-shadow:0 10px 30px #06122a33}
 .mlink{text-decoration:none;display:inline-flex;align-items:center}
 .mp{background:light-dark(#fffdf6,#0e1a30);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;border-radius:6px;padding:14px 14px 8px;margin:10px 4px 18px}.pn{text-align:center;font-family:'Amiri Quran',serif;color:var(--n3);font-size:18px;margin-top:4px}
@@ -226,7 +227,7 @@ img,svg,video{max-width:100%}
 </style>
 </div>
 <section id="trk" class="wrap" hidden><button class="back" id="tback">→ العودة</button><div id="tbody"></div></section>
-<section id="mus" class="wrap" hidden><button class="back" id="mback">→ العودة</button><iframe id="mfr" title="المصحف الملوّن بأحكام التجويد"></iframe></section>
+<section id="mus" class="wrap" hidden><button class="back" id="mback">→ العودة</button><iframe id="mfr" allow="microphone; autoplay" title="المصحف الملوّن بأحكام التجويد"></iframe></section>
 <section id="page" class="wrap" hidden><button class="back" id="back">→ العودة إلى الخريطة</button><article id="card" aria-live="polite"></article><h2 class="wt" id="wt"></h2><div id="wards"></div>
 <p class="note" style="margin-bottom:30px">المادة من تفسير السعدي (تيسير الكريم الرحمن)، ويمكن للمعلمة تعديل كل قسم وحدود كل ورد وبيانات كل سورة، فيظهر التعديل للطالبات. التصنيف المكي والمدني والآيات المستثناة بحسب ما في مصحف المدينة النبوية، وفي بعضها خلاف بين أهل العلم.</p>
 </section>
@@ -499,7 +500,7 @@ $('wards').addEventListener('toggle',e=>{if(e.target.open)tick()},true);
 $('back').onclick=()=>{location.hash='level-2'};
 let lastView='';
 function route(){const h=location.hash;const mm=h.match(/^#mushaf(?:-(\d+))?(?:~(.+))?$/);
- $('trk').hidden=true;$('lv').hidden=true;$('lv1').hidden=true;$('lv3').hidden=true;$('lv4').hidden=true;document.body.classList.remove('onlv');
+ document.body.classList.toggle('onmus',!!mm);$('trk').hidden=true;$('lv').hidden=true;$('lv1').hidden=true;$('lv3').hidden=true;$('lv4').hidden=true;document.body.classList.remove('onlv');
  if(h==='#tracker'){$('page').hidden=true;$('home').hidden=true;$('mus').hidden=true;$('trk').hidden=false;TSEL=null;renderTrk();scrollTo(0,0);return}
  if(mm){$('page').hidden=true;$('home').hidden=true;$('mus').hidden=false;const src='mushaf.html'+(mm[1]?'#page-'+mm[1]+(mm[2]?'&'+mm[2]:''):'');const f=$('mfr');if(f.dataset.src!==src){f.dataset.src=src;f.src=src}scrollTo(0,0);return}
  $('mus').hidden=true;lastView=h;
