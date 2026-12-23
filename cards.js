@@ -1273,9 +1273,30 @@ async function pdf(L,o,cb){await fonts();const im=await img(o.logo),W=1654,H=233
  for(let p=0;p<N;p++){if(cb)cb(p+1,N);k.setTransform(1,0,0,1,0,0);k.fillStyle='#fff';k.fillRect(0,0,W,H);const s=.82,cw=900*s,ch=600*s,gx=(W-2*cw)/3,gy=(H-4*ch)/5;
   L.slice(p*per,p*per+per).forEach((x,i)=>{k.setTransform(s,0,0,s,i%2?gx:gx*2+cw,gy+Math.floor(i/2)*(ch+gy));draw(k,x,o,im)});
   const u=c.toDataURL('image/jpeg',.93).split(',')[1];J.push(Uint8Array.from(atob(u),z=>z.charCodeAt(0)));await new Promise(r=>setTimeout(r))}
+ return mkPdf(J,W,H)}
+function mkPdf(J,W,H){const N=J.length;
  const E=new TextEncoder(),P=[];let len=0;const off=[];const w=d=>{const b=typeof d==='string'?E.encode(d):d;P.push(b);len+=b.length};const ob=(i,d)=>{off[i]=len;w(i+' 0 obj\n'+d+'\nendobj\n')};
  w('%PDF-1.4\n');ob(1,'<</Type/Catalog/Pages 2 0 R>>');ob(2,`<</Type/Pages/Count ${N}/Kids[${J.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
  J.forEach((j,i)=>{const a=3+i*3;ob(a,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${a+2} 0 R>>>>/Contents ${a+1} 0 R>>`);const t='q 595.28 0 0 841.89 0 0 cm /I Do Q';ob(a+1,`<</Length ${t.length}>>\nstream\n${t}\nendstream`);off[a+2]=len;w(`${a+2} 0 obj\n<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`);w(j);w('\nendstream\nendobj\n')});
  const x=len,n=3+N*3;w(`xref\n0 ${n}\n0000000000 65535 f \n`+Array.from({length:n-1},(_,i)=>String(off[i+1]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${n}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(P,{type:'application/pdf'})}
-window.RCARDS={card,pdf,link};
+/* التقارير: صفحات A4 */
+function tk(c,x,y){c.strokeStyle='#1c8a49';c.lineWidth=4;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x-9,y);c.lineTo(x-2,y+7);c.lineTo(x+10,y-8);c.stroke()}
+async function report(L,o,cb){await fonts();const im=await img(o.logo),W=1240,H=1754,M=55,J=[],cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const shot=()=>{const u=cv.toDataURL('image/jpeg',.9).split(',')[1];J.push(Uint8Array.from(atob(u),z=>z.charCodeAt(0)))};
+ for(let d=0;d<L.length;d++){const R=L[d];if(cb&&L.length>1)cb(d+1,L.length);let y=0,pg=0;
+  const foot=()=>{c.fillStyle=o.g;c.fillRect(M,H-78,W-2*M,2);txt(c,o.fn+'، '+o.t1+' '+o.t2,W-M,H-40,22,'400',o.p,800);txt(c,'صفحة '+AR(pg),M,H-40,22,'400',o.k,200,'left')};
+  const head=()=>{pg++;c.fillStyle='#fff';c.fillRect(0,0,W,H);const g=c.createLinearGradient(W,0,0,0);g.addColorStop(0,o.s1);g.addColorStop(1,o.s2);c.fillStyle=g;const h=pg===1?150:96;c.fillRect(0,0,W,h);c.fillStyle=o.g;c.fillRect(0,h,W,5);
+   let x=W-M;if(im){const m=pg===1?112:68,k=Math.min(m/im.width,m/im.height);c.drawImage(im,x-im.width*k,(h-im.height*k)/2,im.width*k,im.height*k);x-=m+22}
+   if(pg===1){txt(c,o.t1,x,70,40,'700',o.p,360);txt(c,o.t2,x,120,25,'400',o.p2,360);txt(c,R.title,M,72,36,'700',o.p,600,'left');txt(c,R.sub,M,116,23,'400',o.k,600,'left')}else txt(c,R.title,x,60,28,'700',o.p,760);y=h+34};
+  const next=()=>{foot();shot();head()};head();
+  const n=R.stats.length,gw=14,bw=(W-2*M-gw*(n-1))/n;R.stats.forEach((s,i)=>{const x=W-M-(i+1)*bw-i*gw;rr(c,x,y,bw,112,18);c.fillStyle=o.s2;c.fill();c.lineWidth=2;c.strokeStyle=o.s1;c.stroke();txt(c,s[0],x+bw/2,y+54,38,'700',o.p,bw-16,'center');txt(c,s[1],x+bw/2,y+92,22,'400',o.k,bw-16,'center')});y+=112+30;
+  for(const T of R.tables){const sum=T.cols.reduce((a,q)=>a+q[1],0),k=(W-2*M)/sum,av=H-104-y-94,rh=T.rows.length*44>av&&T.rows.length*37<=av?av/T.rows.length:44;
+   const th=()=>{rr(c,M,y,W-2*M,48,12);c.fillStyle=o.p;c.fill();let x=W-M;T.cols.forEach(q=>{const w=q[1]*k;txt(c,q[0],x-w/2,y+32,21,'700','#fff',w-10,'center');x-=w});y+=52};
+   txt(c,T.t,W-M,y+22,28,'700',o.p,800);y+=42;th();
+   if(!T.rows.length){txt(c,'لا توجد أوراد في هذه المدة.',W/2,y+40,24,'400',o.k,900,'center');y+=70}
+   T.rows.forEach((r,i)=>{if(y+rh>H-100){next();th()}if(i%2){c.fillStyle=o.s2;c.fillRect(M,y,W-2*M,rh)}let x=W-M;r.forEach((v,j)=>{const w=T.cols[j][1]*k,nm=T.cols[j][1]>200;if(v===true)tk(c,x-w/2,y+rh/2);else txt(c,v===false?'—':String(v),nm?x-10:x-w/2,y+30,22,nm?'700':'400',o.k,w-14,nm?'right':'center');x-=w});c.fillStyle=o.s1;c.fillRect(M,y+rh-1,W-2*M,1);y+=rh});y+=26}
+  if(R.notes&&R.notes.length){if(y+90>H-100)next();txt(c,'ملاحظات المعلمة',W-M,y+22,28,'700',o.p,800);y+=50;for(const s of R.notes){c.font='400 23px Thm, Tahoma, sans-serif';let l='';const O=[];s.split(/\s+/).forEach(z=>{if(c.measureText(l+' '+z).width>W-2*M-30&&l){O.push(l);l=z}else l=l?l+' '+z:z});O.push(l);O.forEach((q,i)=>{if(y+36>H-100)next();if(!i){c.fillStyle=o.g;c.beginPath();c.arc(W-M-7,y+12,5,0,7);c.fill()}txt(c,q,W-M-26,y+20,23,'400',o.k,W-2*M-26);y+=36})}}
+  foot();shot();await new Promise(r=>setTimeout(r))}
+ return mkPdf(J,W,H)}
+window.RCARDS={card,pdf,link,report};
 })();
