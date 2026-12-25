@@ -1247,8 +1247,7 @@ module.exports = QRCode;
 };
 const QRCode=require("index");
 const Q=(t)=>{const q=new QRCode(-1,0);q.addData(t);q.make();return q};
-const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const link=(x,o)=>o.url+'#k='+b64(JSON.stringify([x.n,x.p||'']));
+const link=(x,o)=>o.url;
 const AR=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const img=u=>u?new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u}):Promise.resolve(null);
 const fonts=()=>Promise.all(['400 40px Thm','700 40px Thm'].map(f=>document.fonts.load(f,'رحلتي')));
@@ -1261,7 +1260,7 @@ function draw(c,x,o,im){c.save();rr(c,4,4,892,592,40);c.fillStyle='#fff';c.fill(
  txt(c,o.t1,tx,72,48,'700',o.p,tx-40);txt(c,o.t2,tx,134,30,'400',o.p2,tx-40);
  const q=Q(link(x,o)),n=q.getModuleCount(),S=332,m=S/(n+8);rr(c,40,196,S,S,20);c.fillStyle='#fff';c.fill();c.fillStyle='#0a1a33';
  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect(40+(k+4)*m,196+(r+4)*m,m+.35,m+.35);
- txt(c,'امسحيه بالكاميرا للدخول',206,562,25,'400',o.k,340,'center');
+ txt(c,'امسحيه لفتح الموقع',206,562,25,'400',o.k,340,'center');
  txt(c,'اسم الطالبة',850,232,27,'400',o.k,440);txt(c,x.n,850,292,50,'700',o.p,450);
  txt(c,'رمز الدخول',850,362,27,'400',o.k,440);
  if(x.p){rr(c,560,384,290,92,22);c.fillStyle=o.p;c.fill();txt(c,AR(x.p),705,449,54,'700','#fff',270,'center')}
