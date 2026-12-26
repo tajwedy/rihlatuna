@@ -1257,7 +1257,7 @@ function txt(c,s,x,y,sz,wt,col,mw,al){c.fillStyle=col;c.direction='rtl';c.textAl
 function draw(c,x,o,im){c.save();rr(c,4,4,892,592,40);c.fillStyle='#fff';c.fill();c.save();c.clip();
  const g=c.createLinearGradient(900,0,0,170);g.addColorStop(0,o.s1);g.addColorStop(1,o.s2);c.fillStyle=g;c.fillRect(0,0,900,158);c.fillStyle=o.g;c.fillRect(0,158,900,7);
  let tx=850;if(im){const k=Math.min(124/im.width,124/im.height),w=im.width*k,h=im.height*k;c.drawImage(im,788-w/2,79-h/2,w,h);tx=700}
- txt(c,o.t1,tx,72,48,'700',o.p,tx-40);txt(c,o.t2,tx,134,30,'400',o.p2,tx-40);
+ if(o.t2){txt(c,o.t1,tx,72,48,'700',o.p,tx-40);txt(c,o.t2,tx,134,30,'400',o.p2,tx-40)}else txt(c,o.t1,tx,100,62,'700',o.p,tx-40);
  const q=Q(link(x,o)),n=q.getModuleCount(),S=332,m=S/(n+8);rr(c,40,196,S,S,20);c.fillStyle='#fff';c.fill();c.fillStyle='#0a1a33';
  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect(40+(k+4)*m,196+(r+4)*m,m+.35,m+.35);
  txt(c,'امسحيه وادخلي، ثم اختاري رياض القرآن',206,562,25,'400',o.k,340,'center');
@@ -1283,10 +1283,10 @@ function tk(c,x,y){c.strokeStyle='#1c8a49';c.lineWidth=4;c.lineCap='round';c.lin
 async function report(L,o,cb){await fonts();const im=await img(o.logo),W=1240,H=1754,M=55,J=[],cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
  const shot=()=>{const u=cv.toDataURL('image/jpeg',.9).split(',')[1];J.push(Uint8Array.from(atob(u),z=>z.charCodeAt(0)))};
  for(let d=0;d<L.length;d++){const R=L[d];if(cb&&L.length>1)cb(d+1,L.length);let y=0,pg=0;
-  const foot=()=>{c.fillStyle=o.g;c.fillRect(M,H-78,W-2*M,2);txt(c,o.fn+'، '+o.t1+' '+o.t2,W-M,H-40,22,'400',o.p,800);txt(c,'صفحة '+AR(pg),M,H-40,22,'400',o.k,200,'left')};
+  const foot=()=>{c.fillStyle=o.g;c.fillRect(M,H-78,W-2*M,2);txt(c,o.fn+'، '+(o.t1+' '+o.t2).trim(),W-M,H-40,22,'400',o.p,800);txt(c,'صفحة '+AR(pg),M,H-40,22,'400',o.k,200,'left')};
   const head=()=>{pg++;c.fillStyle='#fff';c.fillRect(0,0,W,H);const g=c.createLinearGradient(W,0,0,0);g.addColorStop(0,o.s1);g.addColorStop(1,o.s2);c.fillStyle=g;const h=pg===1?150:96;c.fillRect(0,0,W,h);c.fillStyle=o.g;c.fillRect(0,h,W,5);
    let x=W-M;if(im){const m=pg===1?112:68,k=Math.min(m/im.width,m/im.height);c.drawImage(im,x-im.width*k,(h-im.height*k)/2,im.width*k,im.height*k);x-=m+22}
-   if(pg===1){txt(c,o.t1,x,70,40,'700',o.p,360);txt(c,o.t2,x,120,25,'400',o.p2,360);txt(c,R.title,M,72,36,'700',o.p,600,'left');txt(c,R.sub,M,116,23,'400',o.k,600,'left')}else txt(c,R.title,x,60,28,'700',o.p,760);y=h+34};
+   if(pg===1){if(o.t2){txt(c,o.t1,x,70,40,'700',o.p,360);txt(c,o.t2,x,120,25,'400',o.p2,360)}else txt(c,o.t1,x,90,48,'700',o.p,360);txt(c,R.title,M,72,36,'700',o.p,600,'left');txt(c,R.sub,M,116,23,'400',o.k,600,'left')}else txt(c,R.title,x,60,28,'700',o.p,760);y=h+34};
   const next=()=>{foot();shot();head()};head();
   const n=R.stats.length,gw=14,bw=(W-2*M-gw*(n-1))/n;R.stats.forEach((s,i)=>{const x=W-M-(i+1)*bw-i*gw;rr(c,x,y,bw,112,18);c.fillStyle=o.s2;c.fill();c.lineWidth=2;c.strokeStyle=o.s1;c.stroke();txt(c,s[0],x+bw/2,y+54,38,'700',o.p,bw-16,'center');txt(c,s[1],x+bw/2,y+92,22,'400',o.k,bw-16,'center')});y+=112+30;
   for(const T of R.tables){const sum=T.cols.reduce((a,q)=>a+q[1],0),k=(W-2*M)/sum,av=H-104-y-94,rh=T.rows.length*44>av&&T.rows.length*37<=av?av/T.rows.length:44;
