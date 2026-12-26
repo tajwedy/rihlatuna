@@ -1254,7 +1254,7 @@ const fonts=()=>Promise.all(['400 40px Thm','700 40px Thm'].map(f=>document.font
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function txt(c,s,x,y,sz,wt,col,mw,al){c.fillStyle=col;c.direction='rtl';c.textAlign=al||'right';c.textBaseline='alphabetic';do{c.font=wt+' '+sz+'px Thm, Tahoma, sans-serif'}while(c.measureText(s).width>mw&&(sz-=1)>10);c.fillText(s,x,y)}
 /* البطاقة ٩٠٠×٦٠٠ وحدة */
-function draw(c,x,o,im){c.save();rr(c,4,4,892,592,40);c.fillStyle='#fff';c.fill();c.save();c.clip();
+function draw(c,x,o,im){c.save();rr(c,4,4,892,592,0);c.fillStyle='#fff';c.fill();c.save();c.clip();
  const g=c.createLinearGradient(900,0,0,170);g.addColorStop(0,o.s1);g.addColorStop(1,o.s2);c.fillStyle=g;c.fillRect(0,0,900,158);c.fillStyle=o.g;c.fillRect(0,158,900,7);
  let tx=850;if(im){const k=Math.min(124/im.width,124/im.height),w=im.width*k,h=im.height*k;c.drawImage(im,788-w/2,79-h/2,w,h);tx=700}
  if(o.t2){txt(c,o.t1,tx,72,48,'700',o.p,tx-40);txt(c,o.t2,tx,134,30,'400',o.p2,tx-40)}else txt(c,o.t1,tx,100,62,'700',o.p,tx-40);
@@ -1267,7 +1267,7 @@ function draw(c,x,o,im){c.save();rr(c,4,4,892,592,40);c.fillStyle='#fff';c.fill(
  if(x.p){ci(R-11);c.fillStyle=o.p;c.fill();txt(c,AR(x.p),cx,cy+20,64,'700','#fff',164,'center')}
  else{txt(c,'الرمز',cx,cy-4,36,'700',o.k,170,'center');txt(c,'الذي اخترتِه',cx,cy+38,30,'700',o.k,176,'center')}
  txt(c,o.fn,850,510,28,'700',o.p,220);
- c.fillStyle=o.s1;c.fillRect(0,538,900,62);txt(c,'أول مرة: ادخلي رياض التجويد برمزكِ المعتاد، ثم رياض القرآن بهذا الرمز',450,577,28,'700',o.p,840,'center');c.restore();rr(c,4,4,892,592,40);c.lineWidth=3;c.strokeStyle=o.p;c.stroke();c.restore()}
+ c.fillStyle=o.s1;c.fillRect(0,538,900,62);txt(c,'أول مرة: ادخلي رياض التجويد برمزكِ المعتاد، ثم رياض القرآن بهذا الرمز',450,577,28,'700',o.p,840,'center');c.restore();rr(c,4,4,892,592,0);c.lineWidth=3;c.strokeStyle=o.p;c.stroke();c.restore()}
 async function card(x,o){await fonts();const im=await img(o.logo),c=document.createElement('canvas');c.width=1350;c.height=900;const k=c.getContext('2d');k.scale(1.5,1.5);draw(k,x,o,im);return c}
 /* ملف PDF: صفحات A4، ثماني بطاقات في الصفحة */
 async function pdf(L,o,cb){await fonts();const im=await img(o.logo),W=1654,H=2339,per=8,N=Math.ceil(L.length/per),J=[];const c=document.createElement('canvas');c.width=W;c.height=H;const k=c.getContext('2d');
