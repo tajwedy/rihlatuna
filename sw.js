@@ -1,4 +1,4 @@
-/* العمل دون إنترنت: رحلتي مع بناء */
+/* العمل دون إنترنت: رياض القرآن */
 const C='rihla-v1',F='rihla-fonts',B=new URL('./',self.location).pathname,p2=n=>String(n).padStart(2,'0');
 const CORE=['','config.js','tools.js','mushaf.html','quran.json','manifest.webmanifest','logo.svg','icon-180.png','icon-192.png','c/mt.json','c/1.json','c/3.json','c/4.json'];
 const REST=[...Array(31)].flatMap((_,i)=>['g/'+p2(i+1)+'.json','m/'+p2(i+1)+'.json']).concat('cards.js');
