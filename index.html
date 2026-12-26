@@ -1343,7 +1343,7 @@ function ryUni(n,pin,old){if(!API||!pin||pin.length<4)return;const h=ryH(),m=ryU
  if(old)for(const k in m)if(m[k].n===n){rySet(k,m[k].u,ryHash(m[k].u,old),ryHash(m[k].u,pin),n);return}}
 
 /* شريط صغير أسفل الشاشة: التحديثات وطريقة التثبيت */
-const VER='7f89ce9300',lsg=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const VER='9b330d22cf',lsg=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let UPBT=0;
 function upBar(k,t,b,go,ms){const o=$('upb');if(o&&o.dataset.k==='v'&&k!=='v')return;if(o)o.remove();clearTimeout(UPBT);const d=document.createElement('div');d.id='upb';d.dataset.k=k;d.setAttribute('role','status');d.innerHTML=`${k==='i'?IC('home'):'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7M10 20.500h4"/></svg>'}<span>${t}</span><button type="button" class="ug">${b}</button>${k==='v'?'':`<button type="button" class="ux" aria-label="إغلاق">${IC('x')}</button>`}`;document.body.appendChild(d);d.querySelector('.ug').onclick=()=>{if(k!=='v')d.remove();go&&go(d)};const x=d.querySelector('.ux');if(x)x.onclick=()=>{d.remove();if(k==='i')lss('rihlaIns','1')};if(ms)UPBT=setTimeout(()=>d.remove(),ms)}
 const shSig=o=>{o=Object.assign({},o);delete o.c1;delete o.c2;try{const c=JSON.parse(o.cfg||'{}')||{};delete c.an;o.cfg=JSON.stringify(Object.keys(c).sort().map(k=>[k,c[k]]))}catch(e){}if(o.cfg==='[]')delete o.cfg;return JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]))};

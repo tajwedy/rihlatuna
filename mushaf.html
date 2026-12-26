@@ -113,7 +113,7 @@ body.zm #zb{display:flex}body.zm .pgn{position:fixed;inset:auto 0 0;z-index:30;m
 .top select,.top input{border:1px solid var(--line)!important;background:var(--pg)!important;color:var(--ink)!important;font-family:inherit}
 @media(max-width:820px){header h1{display:none!important}header .inf{font-size:16px!important;font-weight:700;opacity:1;flex:1}.top label{font-size:0;gap:0}.top #hz,.top #more{padding:0 9px!important;font-size:14px!important;gap:4px}.top #sp{width:52px!important}}
 </style><div id="meas" aria-hidden="true"></div>
-<footer>نص المصحف وخطه وتلوينه بأحكام التجويد من مصحف المدينة النبوية بخط عثمان طه (مجمع الملك فهد، خط QPC V4)، وتوزيع الأسطر على تخطيط صفحات مصحف المدينة (QUL). للصفحة التالية مرّري بإصبعك من اليسار إلى اليمين كما تقلّبين المصحف، أو اضغطي «التالية».</footer>
+<footer>نص المصحف وخطه وتلوينه بأحكام التجويد من مصحف المدينة النبوية بخط عثمان طه (مجمع الملك فهد، خط QPC V4)، وتوزيع الأسطر على تخطيط صفحات مصحف المدينة (QUL). للصفحة التالية مرّري بإصبعك من اليسار إلى اليمين كما تقلّبين المصحف، أو اضغطي «التالية». وللاستماع من آية معيّنة اضغطي عليها، واضغطيها مرة أخرى للإيقاف.</footer>
 <script src="config.js"></script>
 <script>{const b=document.getElementById('mode'),R=document.documentElement,f=d=>{if(d)R.dataset.mode='dark';else delete R.dataset.mode;b.innerHTML='<svg class="i" aria-hidden="true"><use href="#i-'+(d?'sun':'moon')+'"/></svg>';b.setAttribute('aria-label',d?'التحويل إلى الوضع الفاتح':'التحويل إلى الوضع الليلي')};f(R.dataset.mode==='dark');b.onclick=()=>{const d=R.dataset.mode!=='dark';f(d);try{localStorage.setItem('rihlaMode',d?'dark':'light')}catch(e){}};addEventListener('storage',e=>{if(e.key==='rihlaMode')f(e.newValue==='dark')})}</script><script src="tools.js"></script>
 <script>
@@ -213,12 +213,14 @@ function hzData(s,rc){rc=rc||RC;const key=rc+s;if(HZ.ld[key])return HZ.ld[key];c
 function hzSpd(){let v=1;try{v=+localStorage.getItem('recSpeed')||1}catch(e){}return v}
 function hzBtn(){const b=$('hz');b.classList.toggle('on',HZ.on);b.setAttribute('aria-pressed',String(HZ.on));b.innerHTML='<svg class="i" aria-hidden="true"><use href="#i-head"/></svg> '+(HZ.on?'إيقاف':HZ.pend?'استمعي للورد':'استمعي')}
 function hzClear(){document.querySelectorAll('.page [data-k].hl').forEach(x=>x.classList.remove('hl'))}
-function hzStop(){HZ.on=false;HZ.to=null;HZ.next=null;HZ.w=null;if(HZ.a)HZ.a.pause();hzClear();hzBtn()}
+function hzStop(){HZ.tk=(HZ.tk||0)+1;HZ.on=false;HZ.to=null;HZ.next=null;HZ.w=null;if(HZ.a)HZ.a.pause();hzClear();hzBtn();if(window.MT&&MT.off)MT.off()}
 function hzAudio(){if(!HZ.a){HZ.a=new Audio();HZ.a.preload='auto';HZ.a.addEventListener('ended',hzEnded)}return HZ.a}
 function hzSet(url,sec){const a=hzAudio();const go=()=>{try{a.currentTime=sec}catch(e){}a.playbackRate=hzSpd();a.play().catch(()=>hzStop())};if(a.src!==url){a.src=url;a.addEventListener('loadedmetadata',go,{once:true})}else go()}
-async function hzStart(s,ay){const d=await hzData(s);HZ.s=s;HZ.ay=ay;HZ.d=d;HZ.k=null;HZ.on=true;hzBtn();
+const SIL='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
+function hzOpen(){const a=hzAudio();if(HZ.ul)return;HZ.ul=1;if(!a.src){a.src=SIL;const q=a.play();if(q)q.catch(()=>{})}}
+async function hzStart(s,ay){const tk=HZ.tk=(HZ.tk||0)+1,d=await hzData(s);if(tk!==HZ.tk)return false;HZ.s=s;HZ.ay=ay;HZ.d=d;HZ.k=null;HZ.on=true;hzBtn();
  if(d.t==='s')hzSet(d.url,(d.v[ay]||0)/1000);else{const x=d.ay[ay];if(!x)throw 0;HZ.f=x.f;hzSet(x.url,0)}
- requestAnimationFrame(hzTick)}
+ cancelAnimationFrame(HZ.rf);HZ.rf=requestAnimationFrame(hzTick)}
 const pageAt=(s,a)=>{let p=1;for(let i=0;i<604;i++){const q=PS[i];if(q[0]<s||(q[0]===s&&q[1]<=a))p=i+1;else break}return p};
 const hzPast=(s,a)=>HZ.to&&(s>HZ.to[0]||(s===HZ.to[0]&&a>HZ.to[1]));
 function hzFinish(){if(HZ.next){const q=HZ.next();if(q){if(HZ.a)HZ.a.pause();const nx=HZ.next,w=HZ.w;HZ.on=false;hzClear();HZ.on=true;HZ.to=q.t;HZ.wait=false;const pp=pageAt(q.f[0],q.f[1]);if(pp!==cur&&HZ.fol!==false){HZ.auto=true;show(pp,true)}setTimeout(()=>{if(HZ.next!==nx||!HZ.on)return;hzStart(q.f[0],q.f[1]).then(()=>{HZ.to=q.t;HZ.w=w;HZ.next=nx}).catch(()=>hzStop())},250);return}}const w=HZ.w;hzStop();if(w!=null)try{parent.postMessage({rihla:'done',w},'*')}catch(e){}}
@@ -227,11 +229,11 @@ function hzTick(){if(!HZ.on)return;const a=HZ.a,d=HZ.d,f=d&&(d.t==='s'?d.f:HZ.f)
   if(d.t==='s'&&HZ.to&&HZ.to[0]===HZ.s&&d.e[HZ.to[1]]&&t>=d.e[HZ.to[1]]-60){hzFinish();return}
   let lo=0,hi=f.length-1,i=-1;while(lo<=hi){const m=(lo+hi)>>1;if(f[m][0]<=t){i=m;lo=m+1}else hi=m-1}
   if(i>=0&&t<=f[i][1]+400){const k=f[i][2];if(k!==HZ.k){if(window.MT)MT.ayah(k);const el=document.querySelector('.page [data-k="'+k+'"]');if(el){hzClear();if(HZ.wh!==false)el.classList.add('hl');HZ.k=k;HZ.wait=false;const r=el.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight-40)el.scrollIntoView({block:'center',behavior:'smooth'})}else if(!HZ.wait&&cur<604&&HZ.fol!==false){const ks=[...document.querySelectorAll('.page [data-k]')].map(x=>x.dataset.k);const last=ks[ks.length-1];if(last){const c=(x,y)=>{const A=x.split(':').map(Number),B=y.split(':').map(Number);for(let q=0;q<3;q++)if(A[q]!==B[q])return A[q]-B[q];return 0};if(c(k,last)>0){HZ.wait=true;HZ.auto=true;show(cur+1,true)}}}}}}
- requestAnimationFrame(hzTick)}
+ cancelAnimationFrame(HZ.rf);HZ.rf=requestAnimationFrame(hzTick)}
 $('rc').innerHTML=Object.entries(RCS).map(([k,r])=>`<option value="${k}"${k===RC?' selected':''}>${r.n}</option>`).join('');
 $('rc').onchange=()=>{RC=$('rc').value;try{localStorage.setItem('reciter',RC)}catch(e){}if(HZ.on)hzStop()};
 const hzPend=()=>{const m=location.hash.match(/&f=(\d+):(\d+)&t=(\d+):(\d+)(?:&w=([\w-]+))?/);if(m)HZ.pend={f:[+m[1],+m[2]],t:[+m[3],+m[4]],w:m[5]||null};hzBtn()};hzPend();
-$('hz').onclick=async()=>{if(HZ.on){hzStop();return}
+$('hz').onclick=async()=>{if(HZ.on||HZ.bz){HZ.bz=0;hzStop();return}hzOpen();
  let s,a;if(HZ.pend){[s,a]=HZ.pend.f}else{const ks=[...document.querySelectorAll('.page [data-k]')].map(x=>x.dataset.k);if(!ks.length){alert('التلاوة تعمل مع خط مصحف المدينة فقط');return}const st=ks.find(k=>k.endsWith(':1'))||ks[0];[s,a]=st.split(':').map(Number)}
  const P=HZ.pend;$('hz').textContent='…';try{await hzStart(s,a);if(P){HZ.to=P.t;HZ.w=P.w}}catch(e){hzStop();alert('تعذّر تحميل التلاوة، تأكدي من الاتصال بالإنترنت')}};
 setG(GO);
@@ -246,7 +248,7 @@ try{if(localStorage.getItem('mushafPlain')){document.body.classList.add('plain')
 const fromHash=()=>{const m=location.hash.match(/^#page-(\d+)/);return m?+m[1]:null};
 addEventListener('hashchange',()=>{const p=fromHash();if(!p)return;if(HZ.on)hzStop();if(p!==cur)show(p,false);hzPend()});
 let start=fromHash();if(!start){try{start=+localStorage.getItem('mushafPage')||1}catch(e){start=1}}
-window.MU={SURA,PS,SP,AC,JZ,RULES,RCS,HZ,ar,esc,load,show,surOf,pageAt,hzData,hzStart,hzStop,hzBtn,hzSpd,word,setG,fit,get cur(){return cur},get rc(){return RC},set rc(v){RC=v;$('rc').value=v;try{localStorage.setItem('reciter',v)}catch(e){}}};
+window.MU={SURA,PS,SP,AC,JZ,RULES,RCS,HZ,ar,esc,load,show,surOf,pageAt,hzData,hzStart,hzStop,hzOpen,hzBtn,hzSpd,word,setG,fit,get cur(){return cur},get rc(){return RC},set rc(v){RC=v;$('rc').value=v;try{localStorage.setItem('reciter',v)}catch(e){}}};
 if(window.MT)MT.init();
 show(start);
 }
