@@ -1262,9 +1262,10 @@ function draw(c,x,o,im){c.save();rr(c,4,4,892,592,40);c.fillStyle='#fff';c.fill(
  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect(40+(k+4)*m,196+(r+4)*m,m+.35,m+.35);
  txt(c,'امسحيه وادخلي، ثم اختاري رياض القرآن',206,562,25,'400',o.k,340,'center');
  txt(c,'اسم الطالبة',850,232,27,'400',o.k,440);txt(c,x.n,850,292,50,'700',o.p,450);
- txt(c,'رمزكِ في رياض القرآن',850,362,27,'400',o.k,440);
- if(x.p){rr(c,560,384,290,92,22);c.fillStyle=o.p;c.fill();txt(c,AR(x.p),705,449,54,'700','#fff',270,'center')}
- else{rr(c,470,384,380,92,22);c.lineWidth=3;c.strokeStyle=o.g;c.stroke();txt(c,'الرمز الذي اخترتِه',660,441,34,'700',o.k,350,'center')}
+ txt(c,'رمزكِ',850,398,38,'700',o.p,220);txt(c,'في رياض القرآن',850,440,27,'400',o.k,220);
+ const cx=536,cy=446,R=112,ci=(r)=>{c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.closePath()};ci(R);c.fillStyle='#fff';c.fill();c.lineWidth=5;c.strokeStyle=o.g;c.stroke();
+ if(x.p){ci(R-11);c.fillStyle=o.p;c.fill();txt(c,AR(x.p),cx,cy+20,64,'700','#fff',164,'center')}
+ else{txt(c,'الرمز',cx,cy-4,36,'700',o.k,170,'center');txt(c,'الذي اخترتِه',cx,cy+38,30,'700',o.k,176,'center')}
  txt(c,o.fn,850,556,28,'700',o.p,440);c.restore();rr(c,4,4,892,592,40);c.lineWidth=3;c.strokeStyle=o.p;c.stroke();c.restore()}
 async function card(x,o){await fonts();const im=await img(o.logo),c=document.createElement('canvas');c.width=1350;c.height=900;const k=c.getContext('2d');k.scale(1.5,1.5);draw(k,x,o,im);return c}
 /* ملف PDF: صفحات A4، ثماني بطاقات في الصفحة */

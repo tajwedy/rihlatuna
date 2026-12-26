@@ -1165,7 +1165,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullT()});
 /* ===== الباركود ===== */
 /* الباركود يفتح الرابط العام (رياض التجويد) فقط، والبطاقات القديمة كذلك */
 if(/^#k=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
-let QL=null;const qrLib=()=>QL||(QL=new Promise((ok,no)=>{const s=document.createElement('script');s.src='cards.js?v=8';s.onload=()=>ok(window.RCARDS);s.onerror=()=>{QL=null;no()};document.head.appendChild(s)}));
+let QL=null;const qrLib=()=>QL||(QL=new Promise((ok,no)=>{const s=document.createElement('script');s.src='cards.js?v=9';s.onload=()=>ok(window.RCARDS);s.onerror=()=>{QL=null;no()};document.head.appendChild(s)}));
 const qrOpt=()=>{const o=safeCl(CFG.c);return {p:o.p,p2:mix(o.p,'#ffffff',.12),s1:CFG.c?mix(o.p,'#ffffff',.84):'#dbe8f8',s2:CFG.c?mix(o.p,'#ffffff',.95):'#f4f8fd',g:o.g,k:o.k,t1:cv(CFG,'t1'),t2:cv(CFG,'t2'),fn:cv(CFG,'fn'),url:location.origin+'/',logo:CFG.lg==='none'?'':IMGU.test(CFG.lg||'')?CFG.lg:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LG0.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1245" height="890" ').replace(/var\(--lg-(\w+),(#\w+)\)/g,(m,v,d)=>CFG.c?lgPal(o)[v]||d:d))}};
 async function qrOne(id){const b=$('qrb');if(!b)return;const x=(Array.isArray(SL)?SL:[]).find(y=>y.n===id);if(!x){b.innerHTML='<p class="lerr">تعذّر تحميل البيانات، حاولي مرة أخرى</p>';return}
  try{const R=await qrLib(),cn=await R.card(x,qrOpt()),bl=await new Promise(r=>cn.toBlob(r,'image/png')),u=URL.createObjectURL(bl),fn='بطاقة دخول '+id+'.png';if(!$('qrb'))return;$('qrb').innerHTML=`<img src="${u}" alt="بطاقة دخول ${esc(id)}"><a class="bx p" style="width:100%;box-sizing:border-box" href="${u}" download="${esc(fn)}">حفظ الصورة</a><button type="button" class="bx" style="width:100%" id="qsh">إرسالها للطالبة</button><small>في البطاقة رمز دخول الطالبة، فأرسليها لها وحدها.</small>`;
@@ -1343,7 +1343,7 @@ function ryUni(n,pin,old){if(!API||!pin||pin.length<4)return;const h=ryH(),m=ryU
  if(old)for(const k in m)if(m[k].n===n){rySet(k,m[k].u,ryHash(m[k].u,old),ryHash(m[k].u,pin),n);return}}
 
 /* شريط صغير أسفل الشاشة: التحديثات وطريقة التثبيت */
-const VER='2795652b1c',lsg=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const VER='2862428cee',lsg=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let UPBT=0;
 function upBar(k,t,b,go,ms){const o=$('upb');if(o&&o.dataset.k==='v'&&k!=='v')return;if(o)o.remove();clearTimeout(UPBT);const d=document.createElement('div');d.id='upb';d.dataset.k=k;d.setAttribute('role','status');d.innerHTML=`${k==='i'?IC('home'):'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7M10 20.500h4"/></svg>'}<span>${t}</span><button type="button" class="ug">${b}</button>${k==='v'?'':`<button type="button" class="ux" aria-label="إغلاق">${IC('x')}</button>`}`;document.body.appendChild(d);d.querySelector('.ug').onclick=()=>{if(k!=='v')d.remove();go&&go(d)};const x=d.querySelector('.ux');if(x)x.onclick=()=>{d.remove();if(k==='i')lss('rihlaIns','1')};if(ms)UPBT=setTimeout(()=>d.remove(),ms)}
 const shSig=o=>{o=Object.assign({},o);delete o.c1;delete o.c2;try{const c=JSON.parse(o.cfg||'{}')||{};delete c.an;o.cfg=JSON.stringify(Object.keys(c).sort().map(k=>[k,c[k]]))}catch(e){}if(o.cfg==='[]')delete o.cfg;return JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]))};
