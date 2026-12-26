@@ -779,7 +779,7 @@ let lastView='';
 function route(){route0();uiAfter()}
 function route0(){const h=location.hash;const mm=h.match(/^#mushaf(?:-(\d+))?(?:~(.+))?$/);
  document.body.classList.toggle('onmus',!!mm);$('trk').hidden=true;$('lv').hidden=true;$('lv1').hidden=true;$('lv2').hidden=true;$('lv3').hidden=true;$('lv4').hidden=true;document.body.classList.remove('onlv');
- const G=API&&!SESS&&(!GUEST||h==='#tracker'||h==='#tasmee'||h==='#settings'||h==='#missed');$('gate').hidden=!G;document.body.classList.toggle('ongate',!!G);
+ const EN=API&&h==='#enter';if(EN&&!$('gate').hidden&&$('gate').firstChild)return;const G=EN||API&&!SESS&&(!GUEST||h==='#tracker'||h==='#tasmee'||h==='#settings'||h==='#missed');$('gate').hidden=!G;document.body.classList.toggle('ongate',!!G);
  if(G){setGuest(false);document.body.classList.remove('onmus');$('page').hidden=true;$('home').hidden=true;$('mus').hidden=true;GM='';renderGate();scrollTo(0,0);return}
  $('tlink').textContent=SESS?(SESS.r==='t'?'لوحة المعلمة':'متابعتي'):'تسجيل الدخول';renderWho();
  if($('ub'))$('ub').hidden=true;const s0=SETV;SETV=h==='#settings'&&isT();if(s0&&!SETV)applyCfg(CFG);SF=null;BF='';VW=h==='#missed'?'missed':isT()&&/^#(rank|reports|backup|announce|lesson|attend)$/.test(h)?h.slice(1):'';TSV=h==='#tasmee'&&isT();if(TSV){lastView=h;tEvals()}if(h==='#tracker'||h==='#tasmee'||h==='#settings'||VW){if(OWN){MG=false;loadAll()}$('page').hidden=true;$('home').hidden=true;$('mus').hidden=true;$('trk').hidden=false;TSEL=null;renderTrk();scrollTo(0,0);return}
@@ -904,7 +904,7 @@ function uiAfter(){const h=location.hash;let v='home',k=null,cr=[];const m=h.mat
  else if(!$('page').hidden){const s=curSN||(curI!=null?7+curI:null);k=s?(curSN?(lvsOf(s).includes(CURL)?CURL:lvsOf(s).slice(-1)[0]):2):2;v='sura';cr=[[LNM[k],'level-'+k],['سورة '+QNM[s-1]]]}
  else if(/^#mushaf/.test(h))v='mus';else if(h==='#tasmee'&&isT()){v='trk';cr=[['لوحة المعلمة','tracker'],['التسميع اليومي']]}else if(h==='#settings'&&isT()){v='trk';cr=[['لوحة المعلمة','tracker'],['إعدادات الموقع']]}else if(VW){v='trk';cr=[[isT()?'لوحة المعلمة':'متابعتي','tracker'],[VWT[VW]]]}else if(h==='#tracker'||h==='#tasmee'||h==='#settings'){v='trk';cr=[[isT()?'لوحة المعلمة':'متابعتي']]}
  if(k){CURL=k;try{localStorage.setItem('rihlaLv',k)}catch(e){}}
- const c=$('crumbs');c.hidden=g||!cr.length;if(cr.length)c.innerHTML=`<a class="bk" href="#${cr.length>1?cr[cr.length-2][1]:''}" aria-label="رجوع">${IC('prev')}</a><a href="#">الرئيسية</a>`+cr.map(x=>IC('next')+(x[1]?`<a href="#${x[1]}">${x[0]}</a>`:`<b>${x[0]}</b>`)).join('');
+ const c=$('crumbs'),en=API&&v==='home'&&!g;c.hidden=g||(!cr.length&&!en);if(en&&!cr.length)c.innerHTML=`<a class="bk" href="#enter" aria-label="العودة إلى صفحة الدخول">${IC('prev')}</a><a href="#enter">صفحة الدخول</a>`;if(cr.length)c.innerHTML=`<a class="bk" href="#${cr.length>1?cr[cr.length-2][1]:''}" aria-label="رجوع">${IC('prev')}</a><a href="#">الرئيسية</a>`+cr.map(x=>IC('next')+(x[1]?`<a href="#${x[1]}">${x[0]}</a>`:`<b>${x[0]}</b>`)).join('');
  const nv=$('nav');nv.querySelector('[data-v=plan]').href='#plan-'+CURL;nv.querySelector('[data-v=map]').href='#level-'+CURL;nv.querySelectorAll('[data-v]').forEach(a=>{const o=a.dataset.v===v||(v==='sura'&&a.dataset.v==='plan');a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  $('nvt').textContent=isT()?'الطالبات':'متابعتي';$('foot').hidden=v==='mus';$('sheet').hidden=true;
  const f=$('fold');$('card').classList.remove('fd');f.classList.add('on');f.querySelector('span').textContent='طيّ معلومات السورة';
@@ -1334,7 +1334,7 @@ function ryUni(n,pin,old){if(!API||!pin||pin.length<4)return;const h=ryH(),m=ryU
  if(old)for(const k in m)if(m[k].n===n){rySet(k,m[k].u,ryHash(m[k].u,old),ryHash(m[k].u,pin),n);return}}
 
 /* شريط صغير أسفل الشاشة: التحديثات وطريقة التثبيت */
-const VER='3ec26c899f',lsg=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const VER='3e7c3aa515',lsg=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let UPBT=0;
 function upBar(k,t,b,go,ms){const o=$('upb');if(o&&o.dataset.k==='v'&&k!=='v')return;if(o)o.remove();clearTimeout(UPBT);const d=document.createElement('div');d.id='upb';d.dataset.k=k;d.setAttribute('role','status');d.innerHTML=`${k==='i'?IC('home'):'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7M10 20.500h4"/></svg>'}<span>${t}</span><button type="button" class="ug">${b}</button>${k==='v'?'':`<button type="button" class="ux" aria-label="إغلاق">${IC('x')}</button>`}`;document.body.appendChild(d);d.querySelector('.ug').onclick=()=>{if(k!=='v')d.remove();go&&go(d)};const x=d.querySelector('.ux');if(x)x.onclick=()=>{d.remove();if(k==='i')lss('rihlaIns','1')};if(ms)UPBT=setTimeout(()=>d.remove(),ms)}
 const shSig=o=>{o=Object.assign({},o);delete o.c1;delete o.c2;try{const c=JSON.parse(o.cfg||'{}')||{};delete c.an;o.cfg=JSON.stringify(Object.keys(c).sort().map(k=>[k,c[k]]))}catch(e){}if(o.cfg==='[]')delete o.cfg;return JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]))};
@@ -1662,12 +1662,14 @@ function tlHTML(sn,c){const ws=WARDS.map(RG).filter(w=>w[1]===sn);if(!ws.length)
 function summary(c){let d=0;WARDS.forEach(w=>{if(wdone((c||{})[w[0]]))d++});return d}
 function renderWho(){const w=$('whob');w.hidden=!API;w.innerHTML=SESS?`<span>${SESS.r==='t'?'أهلًا أ. نهى':'مرحبًا '+esc(SESS.name)}</span><a class="lnk" href="#tracker">${SESS.r==='t'?'لوحة المعلمة':'متابعتي'}</a><button class="lnk" id="wout">خروج</button>`:'<span>أنتِ داخلة كزائرة</span><a class="lnk" href="#tracker">تسجيل الدخول</a>';const o=$('wout');if(o)o.onclick=doOut}
 function doOut(){setSess(null);try{localStorage.removeItem('rihlaAll')}catch(e){}PR={};try{localStorage.removeItem('myProgress')}catch(e){}TSEL=null;MG=false;SL=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);startSess();route()}
+function enOff(){if(location.hash==='#enter')history.replaceState(null,'',location.pathname+location.search)}
+function enWipe(){try{localStorage.removeItem('rihlaAll');localStorage.removeItem('myProgress')}catch(e){}PR={};TSEL=null;MG=false;SL=null}
 function renderGate(){const g=$('gate');
  if(!GM){g.innerHTML=`<h2>أهلًا بكِ</h2><p>اختاري طريقة الدخول</p>
-  <button class="gb" data-g="s"><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></span><b>دخول كطالبة</b><small>باسمك ورمزك، لتسجيل حفظك ومتابعتك</small></button>
+  ${SESS?`<button class="gb" data-g="c"><span>${IC('home')}</span><b>متابعة بحسابي</b><small>${SESS.r==='t'?'لوحة المعلمة':esc(SESS.name)}</small></button>`:''}  <button class="gb" data-g="s"><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></span><b>دخول كطالبة</b><small>باسمك ورمزك، لتسجيل حفظك ومتابعتك</small></button>
   <button class="gb" data-g="t"><span><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg></span><b>دخول كمعلمة</b><small>لمتابعة الطالبات وإضافتهن وتعديلهن</small></button>
   <button class="gb" data-g="g"><span><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></span><b>دخول كزائرة</b><small>لتصفح المستويات والمصحف دون تسجيل</small></button>`;
-  g.querySelectorAll('.gb').forEach(b=>b.onclick=()=>{tick();if(b.dataset.g==='g'){setGuest(true);PR={};if(location.hash==='#tracker')history.replaceState(null,'',location.pathname+location.search);route();return}GM=b.dataset.g;renderGate()});return}
+  g.querySelectorAll('.gb').forEach(b=>b.onclick=()=>{tick();if(b.dataset.g==='c'){enOff();route();return}if(b.dataset.g==='g'){enOff();if(SESS){setSess(null);enWipe();startSess()}setGuest(true);PR={};if(location.hash==='#tracker')history.replaceState(null,'',location.pathname+location.search);route();return}GM=b.dataset.g;renderGate()});return}
  const T=GM==='t';
  g.innerHTML=`<button class="back" id="gback" style="margin-top:0">→ رجوع</button><h2>${T?'دخول المعلمة':'دخول الطالبة'}</h2><form class="lg" id="gf">${T?'':'<label>اسمك<input id="ln" autocomplete="username" maxlength="60" placeholder="اكتبي اسمكِ كما سجّلته المعلمة"></label>'}<label>${T?'رمز المعلمة':'رمزك'}<input id="lp" type="password" inputmode="numeric" autocomplete="current-password"></label><button class="s" id="lgo">دخول</button><p class="lerr" id="lerr" role="alert"></p></form>`;
  $('gback').onclick=()=>{GM='';renderGate()};
@@ -1675,7 +1677,7 @@ function renderGate(){const g=$('gate');
   if(!T&&!$('ln').value.trim()){e.textContent='اكتبي اسمك';return}if(!pin){e.textContent='اكتبي الرمز';return}
   go.disabled=true;try{const j=await (T?api({a:'tlogin',pin}):loginS($('ln').value,pin));
    if(!j.ok){e.textContent=j.err;go.disabled=false;return}
-   setSess(T?{r:'t',tok:j.tok}:{r:'s',tok:j.tok,name:j.name});if(!T){try{localStorage.removeItem('myProgress')}catch(x){}PR={}}
+   if(SESS)enWipe();enOff();setSess(T?{r:'t',tok:j.tok}:{r:'s',tok:j.tok,name:j.name});if(!T){try{localStorage.removeItem('myProgress')}catch(x){}PR={}}
    if(!T)ryUni(j.name,pin);chime();startSess();if(T&&location.hash!=='#tracker')location.hash='tracker';else route();if(j.first)toast('أهلًا بك، ويمكنك تغيير رمزك من صفحة «متابعتي»')}catch(x){e.textContent='تعذّر الاتصال، حاولي مرة أخرى';go.disabled=false}}}
 function mgHTML(){return `<section class="addb"><h3>إضافة طالبة</h3><form class="lg" id="af"><label>اسم الطالبة<input id="an" autocomplete="off" maxlength="60"></label><label>الرمز (٤ إلى ٨ أرقام)<input id="ap" inputmode="numeric" autocomplete="off" placeholder="اتركيه فارغًا ليُختار رمز تلقائيًا"></label><button class="s">إضافة</button><p class="lerr" id="ae" role="alert"></p></form>${NEWS?`<p style="font-weight:700;color:light-dark(#15803d,#86efac)" role="status">${NEWS}</p>`:''}</section>
  <h3 class="tsh">الطالبات${SL&&SL.length?' ('+ar(SL.length)+')':''}</h3>`+(!SL?'<p class="soon">جارٍ التحميل…</p>':typeof SL==='string'?`<p class="pend">${esc(SL)}</p>`:SL.map((x,i)=>`<details class="sm" data-i="${i}"><summary><span>${esc(x.n)}</span><small>${x.p?'الرمز '+ar(x.p):'غيّرت رمزها'}</small></summary><form class="lg"><label>الاسم<input class="en" maxlength="60" value="${esc(x.n)}"></label><label>رمز جديد<input class="ep" inputmode="numeric" autocomplete="off" placeholder="اتركيه فارغًا ليبقى رمزها كما هو"></label><button class="s">حفظ التعديل</button><button type="button" class="del">حذف الطالبة</button><p class="lerr" role="alert"></p></form></details>`).join(''))}
