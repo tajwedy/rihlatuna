@@ -1123,7 +1123,7 @@ $('tbody').addEventListener('click',async e=>{const t=e.target.closest('button')
  if(st){e.stopImmediatePropagation();tick();
   if(st==='pr'){const x=PRS[+t.dataset.i];if(+t.dataset.i===0)delete DR.c;else DR.c={p:x[1],g:x[2],b:x[3],k:mix(x[1],'#000000',.6)};stSync()}
   else if(st==='lg0'){delete DR.lg;stSync()}else if(st==='lgx'){DR.lg='none';stSync()}else if(st==='mv'){if(DR.mv===0)delete DR.mv;else DR.mv=0;stSync()}
-  else if(st==='pv')showCard(7,'اسم الطالبة',DR);else if(st==='pw')showWk(0,'اسم الطالبة',DR);else if(st==='at'){const k=t.dataset.k;attShow({k,d:k==='a'?atL(DR)+1:k==='b'?2*atL(DR)+1:10,i:0},'اسم الطالبة',DR)}
+  else if(st==='pv')showCard(7,'اسم الطالبة',DR);else if(st==='pw')showWk(0,'اسم الطالبة',DR);else if(st==='at'){const k=t.dataset.k;attShow({k,d:k==='a'?atL(DR)+1:k==='b'?2*atL(DR)+1:2,i:0},'اسم الطالبة',DR)}
   else if(st==='rs'){if(sure(t,'تأكيد')){DR=CFG.an?{an:CFG.an}:{};setOV('cfg',CFG.an?JSON.stringify(DR):null);cfgSync();settings();scrollTo(0,0)}}
   else if(st==='sv'){if(DR.c)DR.c=safeCl(DR.c);setOV('cfg',Object.keys(DR).length?JSON.stringify(DR):null);cfgSync();chime();stSync()}return}
  if(t.dataset.go2){e.stopImmediatePropagation();tick();if(t.dataset.go2==='qrall')qrAll(t);else location.hash=t.dataset.go2;return}
@@ -1332,7 +1332,7 @@ function ryUni(n,pin,old){if(!API||!pin||pin.length<4)return;const h=ryH(),m=ryU
  if(old)for(const k in m)if(m[k].n===n){rySet(k,m[k].u,ryHash(m[k].u,old),ryHash(m[k].u,pin),n);return}}
 
 /* شريط صغير أسفل الشاشة: التحديثات وطريقة التثبيت */
-const VER='0f1277b8d4',lsg=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const VER='da7ca1c4a5',lsg=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let UPBT=0;
 function upBar(k,t,b,go,ms){const o=$('upb');if(o&&o.dataset.k==='v'&&k!=='v')return;if(o)o.remove();clearTimeout(UPBT);const d=document.createElement('div');d.id='upb';d.dataset.k=k;d.setAttribute('role','status');d.innerHTML=`${k==='i'?IC('home'):'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7M10 20.500h4"/></svg>'}<span>${t}</span><button type="button" class="ug">${b}</button>${k==='v'?'':`<button type="button" class="ux" aria-label="إغلاق">${IC('x')}</button>`}`;document.body.appendChild(d);d.querySelector('.ug').onclick=()=>{if(k!=='v')d.remove();go&&go(d)};const x=d.querySelector('.ux');if(x)x.onclick=()=>{d.remove();if(k==='i')lss('rihlaIns','1')};if(ms)UPBT=setTimeout(()=>d.remove(),ms)}
 const shSig=o=>{o=Object.assign({},o);delete o.c1;delete o.c2;try{const c=JSON.parse(o.cfg||'{}')||{};delete c.an;o.cfg=JSON.stringify(Object.keys(c).sort().map(k=>[k,c[k]]))}catch(e){}if(o.cfg==='[]')delete o.cfg;return JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]))};
@@ -1447,16 +1447,19 @@ const DGP=`حضوركِ الدائم نور في الحلقة، بارك الل�
 صبرتِ وثبتِّ، فهنيئًا لكِ هذه الهمّة.
 ما أجمل أن يكون القرآن موعدًا لا تتخلّفين عنه.`.split('\n');
 Object.assign(DCF,{at:'اشتقنا إليكِ',bt:'عتاب محبة',pt:'وسام المواظبة'});
-const ATM=[5,10,15,20,30,40,50,60],atL=c=>Math.max(1,Math.min(30,+(c||CFG).ab||3)),dyN=n=>n===1?'يوم واحد':n===2?'يومان':ar(n)+(n<=10?' أيام':' يومًا'),dySq=n=>n===1?'يومًا واحدًا':n===2?'يومين متتاليين':n<=10?ar(n)+' أيام متتالية':ar(n)+' يومًا متتاليًا';
+const AWK=(()=>{const W=[];P2.forEach(r=>{if(r[0]==='w')W.push([]);else if(typeof r[3]==='number'&&W.length)W[W.length-1].push(r[3])});return W.filter(x=>x.length)})(),wkSq=n=>n===1?'أسبوعًا واحدًا':n===2?'أسبوعين متتاليين':n<=10?ar(n)+' أسابيع متتالية':ar(n)+' أسبوعًا متتاليًا';
+const atL=c=>Math.max(1,Math.min(30,+(c||CFG).ab||3)),dyN=n=>n===1?'يوم واحد':n===2?'يومان':ar(n)+(n<=10?' أيام':' يومًا'),dySq=n=>n===1?'يومًا واحدًا':n===2?'يومين متتاليين':n<=10?ar(n)+' أيام متتالية':ar(n)+' يومًا متتاليًا';
 /* ١ حاضرة، ٠ غائبة، فارغ لم يُسجّل. الأحدث بين كشف الحضور ونتيجة التسميع هو المعتمد */
 function attOf(E,n){E=E||{};const h=(E.h||{})['a'+n],s=(E.s||[]).filter(x=>!x.x&&x.w===n).slice(-1)[0];if(h&&h.v&&!(s&&(s.u||s.t||0)>h.z))return h.v===1?1:0;if(s)return s.k==='d'?0:1;return h&&h.v?(h.v===1?1:0):null}
 function attSt(E,c){const lim=atL(c),D=P2D().slice().sort((a,b)=>a.t-b.t).map(x=>({n:x.n,a:attOf(E,x.n)})).filter(x=>x.a!==null),R=[];D.forEach(x=>{const l=R[R.length-1];if(l&&l.a===x.a){l.k++;l.e=x.n}else R.push({a:x.a,k:1,s:x.n,e:x.n})});const r=R[R.length-1]||null;
  return {p:D.filter(x=>x.a).length,g:D.filter(x=>!x.a).length,r,ep:R.filter(x=>!x.a&&x.k>lim).length,pv:R[R.length-2]||null,best:Math.max(0,...R.filter(x=>x.a).map(x=>x.k)),lim}}
+/* أسابيع الحضور المتتالية: أسبوع مكتمل بلا غياب، من أسابيع الخطة */
+function attWk(E){let k=0,s=0;const V=AWK.map(W=>W.map(n=>attOf(E,n))),last=V.map(v=>v.some(x=>x!==null)).lastIndexOf(true);for(let i=0;i<=last;i++){const v=V[i];if(v.includes(0)||!v.includes(1)){k=0;continue}if(i===last&&v[v.length-1]===null)break;if(!k)s=i;k++}return {k,s}}
 /* أي بطاقة تستحقها الآن؟ */
 function attCard(E,c){const s=attSt(E,c),r=s.r;if(!r)return null;if(!r.a){if(r.k<=s.lim)return null;const again=s.ep>1||r.k>2*s.lim;return {k:again?'b':'a',id:(again?'b':'a')+r.s+':'+Math.floor((r.k-1)/s.lim),d:r.k,i:s.ep+Math.floor((r.k-1)/s.lim)-1}}
- const m=ATM.filter(x=>x<=r.k).pop();if(m)return {k:'p',id:'p'+r.s+':'+m,d:m,i:ATM.indexOf(m)};if(s.pv&&!s.pv.a&&s.pv.k>s.lim)return {k:'r',id:'r'+r.s,d:r.k,i:0};return null}
+ const w=attWk(E),m=w.k-w.k%2;if(m)return {k:'p',id:'q'+w.s+':'+m,d:m,i:m/2-1};if(s.pv&&!s.pv.a&&s.pv.k>s.lim&&r.k<=5)return {k:'r',id:'r'+r.s,d:r.k,i:0};return null}
 function attShow(x,who,cf,nx){const c=cf||CFG,L=x.k==='a'?clines(c,'ga',DGA):x.k==='b'?clines(c,'gb',DGB):clines(c,'gp',DGP),p=L[(x.i||0)%L.length];
- if(x.k==='p')return kard({h:cv(c,'pt'),who,p,q:`حضرتِ ${dySq(x.d)}<br>دون أي غياب`,t:[KST[x.i%5],KST[(x.i+1)%5]]},c,nx);
+ if(x.k==='p')return kard({h:cv(c,'pt'),who,p,q:`حضرتِ ${wkSq(x.d)}<br>دون أي غياب`,t:[KST[x.i%5],KST[(x.i+1)%5]]},c,nx);
  if(x.k==='r')return kard({h:'عودًا حميدًا',who,p:'سرّنا رجوعكِ إلى حلقتكِ، والبداية الجديدة قوة. ثبّتكِ الله وأعانكِ.',q:'نبدأ من ورد اليوم، ثم نستدرك ما فات بهدوء',t:['أهلًا بعودتكِ']},c,nx);
  kard({h:cv(c,x.k==='a'?'at':'bt'),who,p,q:`غبتِ ${dySq(x.d)}<br>وإن كان لكِ عذر فأخبري معلمتكِ، يسّر الله أمركِ`,t:[],b:'سأعود بإذن الله',s:1},c,nx)}
 /* عند الطالبة: تظهر البطاقة مرة واحدة لكل مناسبة */
@@ -1469,20 +1472,20 @@ const attBar=E=>{const s=E?attSt(E):null;return s&&(s.p||s.g)?`<div class="lsn a
 let ATN=null,ATD={};
 const atV=()=>STU.filter(x=>!tHid(x.id,ATN)),atGet=id=>id in ATD?ATD[id]:attOf(TEV[id],ATN);
 function attP(){if(ATN==null)ATN=lsDef();const n=ATN,T=tToday(),D=P2D().find(x=>x.n===n),w=lsW(n),V=atV(),nm=x=>tNm(x.id),sv=V.some(x=>attOf(TEV[x.id],n)!==null),dirty=Object.keys(ATD).length>0,val=x=>{const a=atGet(x.id);return a===null?1:a},A=V.filter(x=>!val(x));
- const S=STU.map(x=>({x,s:attSt(TEV[x.id]),c:attCard(TEV[x.id])})),B=S.filter(o=>o.c&&(o.c.k==='a'||o.c.k==='b')).sort((p,q)=>q.s.r.k-p.s.r.k),P=S.filter(o=>o.s.r&&o.s.r.a&&o.s.r.k>=ATM[0]).sort((p,q)=>q.s.r.k-p.s.r.k);
+ const S=STU.map(x=>({x,s:attSt(TEV[x.id]),c:attCard(TEV[x.id])})),B=S.filter(o=>o.c&&(o.c.k==='a'||o.c.k==='b')).sort((p,q)=>q.s.r.k-p.s.r.k),P=S.map(o=>Object.assign(o,{w:o.s.r&&o.s.r.a?attWk(TEV[o.x.id]).k:0})).filter(o=>o.w>=2).sort((p,q)=>q.w-p.w);
  $('tbody').innerHTML=`<div data-vw="attend${STU.length}" class="les"><h2 class="th">الحضور والغياب</h2><div class="tdw"><button type="button" data-at="pv" aria-label="اليوم السابق"${n<=1?' disabled':''}>${IC('prev')}</button><div><b>${D?D.w+' '+dH(D.h):'الورد '+ar(n)}${n===T.n&&T.now?'، اليوم':''}</b><small>الورد ${ar(n)}، ${wname(w)}</small></div><button type="button" data-at="nx" aria-label="اليوم التالي"${n>=60?' disabled':''}>${IC('next')}</button></div>
  <p class="mhint">الكل حاضرات. المسي اسم الغائبة فقط، ثم احفظي.</p><div class="lsn"><div><b>${ar(V.length-A.length)}</b>حاضرات</div><div><b>${ar(A.length)}</b>غائبات</div><div><b>${sv?IC('chk'):'—'}</b>${sv&&!dirty?'محفوظ':'لم يُحفظ'}</div></div>
  <div class="atl">${V.map(x=>`<button type="button" data-at="t" data-id="${esc(x.id)}" class="${val(x)?'':'g'}" aria-pressed="${!val(x)}"><span>${esc(nm(x))}</span><em>${val(x)?'حاضرة':'غائبة'}</em></button>`).join('')||'<p class="pend">لا توجد طالبات بعد.</p>'}</div>
  <div class="ats"><button type="button" class="bx p" data-at="sv"${sv&&!dirty?' disabled':''}>${sv&&!dirty?'الحضور محفوظ':'حفظ حضور الورد '+ar(n)}</button>${sv?`<button type="button" class="bx d" data-at="cl">مسح حضور هذا اليوم</button>`:''}</div>
  <h3 class="tsh">غياب يحتاج متابعة</h3>${B.length?B.map(o=>`<button type="button" class="mrw" data-at="see" data-id="${esc(o.x.id)}"><b>${esc(nm(o.x))}</b><em>${ar(o.s.r.k)}</em><p>غائبة ${dySq(o.s.r.k)}${o.s.ep>1?'، وتكرّر غيابها':''}. تصلها بطاقة «${esc(cv(CFG,o.c.k==='a'?'at':'bt'))}»</p></button>`).join(''):`<p class="pend">لا توجد طالبة غابت أكثر من ${dySq(atL())}.</p>`}
- <h3 class="tsh">المواظبات</h3>${P.length?P.map(o=>`<button type="button" class="mrw ok" data-at="see" data-id="${esc(o.x.id)}"><b>${esc(nm(o.x))}</b><em>${ar(o.s.r.k)}</em><p>حضور ${dySq(o.s.r.k)}</p></button>`).join(''):`<p class="pend">تظهر هنا من تحضر ${dySq(ATM[0])}.</p>`}
+ <h3 class="tsh">المواظبات</h3>${P.length?P.map(o=>`<button type="button" class="mrw ok" data-at="see" data-id="${esc(o.x.id)}"><b>${esc(nm(o.x))}</b><em>${ar(o.w)}</em><p>حضور ${wkSq(o.w)}</p></button>`).join(''):`<p class="pend">تظهر هنا من تحضر أسبوعين متتاليين دون غياب.</p>`}
  <h3 class="tsh">معاينة البطاقات</h3><div class="stt">${[['a','بطاقة الغياب'],['b','بطاقة العتاب'],['p','بطاقة المواظبة'],['r','بطاقة العودة']].map(x=>`<button type="button" class="bx" data-at="pr" data-k="${x[0]}">${x[1]}</button>`).join('')}</div><p class="mhint">تتغير العبارات وعدد أيام الغياب من <a href="#settings">إعدادات الموقع</a>.</p></div>`}
 $('tbody').addEventListener('click',async e=>{const t=e.target.closest('[data-at]');if(!t||!isT())return;e.stopImmediatePropagation();tick();const a=t.dataset.at,id=t.dataset.id;
  if(a==='open'){ATN=LSN&&VW==='lesson'?LSN:lsDef();ATD={};location.hash='attend';return}
  if(a==='pv'||a==='nx'){ATN=Math.max(1,Math.min(60,ATN+(a==='nx'?1:-1)));ATD={};attP();return}
  if(a==='t'){const v=atGet(id);ATD[id]=(v===null?1:v)?0:1;const y=scrollY;attP();scrollTo(0,y);return}
  if(a==='see'){const x=STU.find(y=>y.id===id),c=attCard(TEV[id]);if(c)attShow(c,tNm(id));return}
- if(a==='pr'){const k=t.dataset.k;attShow({k,d:k==='a'?atL()+1:k==='b'?2*atL()+1:10,i:0},'اسم الطالبة');return}
+ if(a==='pr'){const k=t.dataset.k;attShow({k,d:k==='a'?atL()+1:k==='b'?2*atL()+1:2,i:0},'اسم الطالبة');return}
  if(a==='sv'||a==='cl'){if(a==='cl'&&!sure(t,'تأكيد المسح'))return;const n=ATN,z=Date.now(),V=atV();t.disabled=true;t.textContent='جارٍ الحفظ…';const M=V.map(x=>[x.id,a==='cl'?0:(v=>v===null||v?1:2)(atGet(x.id))]);
   M.forEach(([i,v])=>{const E=TEV[i]=TEV[i]||{l:[],s:[]};E.h=Object.assign({},E.h,{['a'+n]:{v,z}})});for(let i=0;i<M.length;i+=5)await Promise.all(M.slice(i,i+5).map(m=>tSave(m[0])));ATD={};if(VW==='attend')attP();if(!M.some(m=>TQ.has(m[0])))toast(a==='cl'?'مُسح حضور هذا اليوم':'حُفظ حضور الورد '+ar(n))}},true);
 const atBtn=()=>{const n=lsDef(),V=STU.filter(x=>!tHid(x.id,n)),d=V.some(x=>attOf(TEV[x.id],n)!==null),B=STU.filter(x=>{const c=attCard(TEV[x.id]);return c&&(c.k==='a'||c.k==='b')}).length;return `<button type="button" class="tsb lsb" data-at="open">${IC('user')}<span><b>الحضور والغياب</b><small>${B?'غياب متكرر: '+ar(B):d?'حُفظ حضور الورد '+ar(n):'سجّلي حضور الورد '+ar(n)}</small></span><em class="w">${d?'تم':'تسجيل'}</em></button>`};
