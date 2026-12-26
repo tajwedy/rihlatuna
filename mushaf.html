@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>(function(){var P=function(k,m){try{parent!==window&&parent.postMessage({rihla:k,m:m},"*")}catch(e){}};window.RST=function(m){P("st",m)};addEventListener("error",function(e){P("err",e.message?e.message+" @"+String(e.filename||"").split("/").pop().slice(0,14)+":"+e.lineno:"load "+((e.target&&(e.target.src||e.target.href))||"").split("/").pop())},true);addEventListener("unhandledrejection",function(e){P("err","rej "+(e.reason&&e.reason.message||e.reason))});P("st","html")})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مصحف التجويد الملون</title>
 <meta name="claude:search" content="مصحف كامل بصفحاته الستمئة وأربع، كل صفحة بأسطرها الخمسة عشر كما في مصحف المدينة، ملوّن بأحكام التجويد من غنة وإخفاء وإدغام وقلقلة ومدود وحروف لا تُلفظ. يتنقل القارئ بين الصفحات والسور والأجزاء، ويُظهر دليل الألوان أو يخفيه. يشبه مصاحف التجويد المطبوعة.">
@@ -178,12 +178,12 @@ let LT=5000;async function show(p,push){const was=cur;clearTimeout(WT);WT=setTim
  if(push!==false&&location.hash!=='#page-'+p)history.replaceState(null,'','#page-'+p);
  try{localStorage.setItem('mushafPage',p)}catch(e){}
  const pg=$('pg');
- try{const c=await load(p);if(cur!==p)return;data=c[p];GL=null;
+ try{RST('load '+p);const c=await wait(load(p),15000);if(c==='late')throw new Error('slow');RST('data');if(cur!==p)return;data=c[p];GL=null;
   let late=false;if(GM){try{const all=Promise.all([qglyph(p),qfont(p),qbasm()]).then(r=>[r[0],r[1]],()=>[{},false]),z=await wait(all,LT);LT=3500;if(cur!==p)return;if(z==='late'){late=true;all.then(([g,ok])=>{if(ok&&g[p]&&cur===p&&!HZ.on)show(p,false)})}else if(z[1]&&z[0][p]){GL=z[0][p];GP=p}}catch(e){}}
   KY=pageKeys(p,data);pg.classList.toggle('qg',!!GL);{let n=$('fnote');if(!n){n=document.createElement('p');n.id='fnote';n.style.cssText='text-align:center;color:#b45309;font-size:14px;margin:4px 12px';document.querySelector('.pgn').after(n)}n.textContent=late?'يصل خط مصحف المدينة بعد لحظات…':GM&&!GL?'تعذّر تحميل خط مصحف المدينة على هذا الجهاز، فظهر الخط البديل ('+(SVGF?'نسخة الآيباد والآيفون':'نسخة كروم')+').':''}$('tj').hidden=!!GL;
   pg.innerHTML=data.map((L,i)=>GL?glineHTML(L,i):lineHTML(L)).join('')+`<div class="pn">${ar(p)}</div>`;data.forEach((L,i)=>{if(L[0]==='a')[...pg.children[i].children].forEach((e,j)=>{const k=KY[i][j];if(!k)return;if(k[0]==='#')e.dataset.n=k.slice(1);else e.dataset.k=k})});fit();if(window.MT)MT.page();
   clearTimeout(WT);pg.classList.remove('wt');if(p!==was){const m=document.querySelector('main');m.scrollTop=0;m.scrollLeft=0}$('nx2').disabled=p>=604;$('pv2').disabled=p<=1;try{parent!==window&&parent.postMessage({rihla:'open'},'*')}catch(e){}load(Math.min(604,p+20)).catch(()=>{});if(GL){qfont(Math.min(604,p+1));qfont(Math.max(1,p-1))}}
- catch(e){clearTimeout(WT);pg.classList.remove('wt');pg.innerHTML='<div class="ld">تعذّر تحميل الصفحة. تأكدي من الإنترنت.<br><button type="button" id="rty" style="margin-top:14px;min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--n1);color:#fff;font:inherit;font-weight:700">إعادة المحاولة</button></div>';$('rty').onclick=()=>show(p,false);try{parent!==window&&parent.postMessage({rihla:'open'},'*')}catch(x){}}}
+ catch(e){try{parent.postMessage({rihla:'err',m:'show '+(e&&e.message)},'*')}catch(x){}clearTimeout(WT);pg.classList.remove('wt');pg.innerHTML='<div class="ld">تعذّر تحميل الصفحة. تأكدي من الإنترنت.<br><button type="button" id="rty" style="margin-top:14px;min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--n1);color:#fff;font:inherit;font-weight:700">إعادة المحاولة</button></div>';$('rty').onclick=()=>show(p,false);try{parent!==window&&parent.postMessage({rihla:'open'},'*')}catch(x){}}}
 $('nx').onclick=$('nx2').onclick=()=>show(cur+1);$('pv').onclick=$('pv2').onclick=()=>show(cur-1);$('more').onclick=()=>{const o=document.body.classList.toggle('tools');$('more').setAttribute('aria-expanded',String(o));fit()};
 $('sp').onchange=()=>show(+$('sp').value);
 $('ss').onchange=()=>show(SP[+$('ss').value]);
