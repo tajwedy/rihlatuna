@@ -16,7 +16,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Thm,system-ui,sans-serif;overflow-x:clip}
 button,select,input{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.ln span.vx{-webkit-text-fill-color:transparent}.gv{display:inline-block;width:0;height:0;position:relative;vertical-align:baseline}.gv svg{position:absolute;bottom:0;left:0;width:1em;height:1em;overflow:visible;pointer-events:none}</style>
 </head>
 <body>
 <style>
@@ -126,19 +126,38 @@ const $=i=>document.getElementById(i);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BASM='بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
 const cache={};
-const UA=navigator.userAgent,SVGF=/iP(hone|ad|od)/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)||(/Safari/.test(UA)&&!/Chrome|Chromium|CriOS|Edg|Android/.test(UA));
 const QFL={},QGC={};
 /* الخط الأسود الخفيف يظهر أولًا، ثم يحل الملوّن مكانه بالرسم نفسه */
 const QU='https://verses.quran.foundation/fonts/quran/hafs/',QS={},QCOL=()=>!document.body.classList.contains('plain')&&!/[?&]bw=1/.test(location.search);
 const ff=(n,u)=>{const go=x=>{const f=new FontFace(n,'url('+u+x+')',{display:'block'});return f.load().then(()=>{document.fonts.add(f);return true})};return new Promise(ok=>{let n=2,d=0,s=0;const yes=()=>{if(!d){d=1;ok(true)}},bad=()=>{if(--n<=0&&!d){d=1;ok(false)}},two=()=>{if(!s&&!d){s=1;go('?d=1').then(yes,bad)}};try{go('').then(yes,()=>{bad();two()})}catch(e){ok(false);return}setTimeout(two,9000)})};
 const qs=p=>QS[p]||(QS[p]=ff('qs'+p,QU+'v2/woff2/p'+p+'.woff2').then(k=>{if(!k)delete QS[p];return k}));
-const qc=p=>QFL[p]||(QFL[p]=ff('qp'+p,QU+'v4/'+(SVGF?'ot-svg/light':'colrv1')+'/woff2/p'+p+'.woff2').then(k=>{if(!k)delete QFL[p];else if(cur===p||p===1)requestAnimationFrame(()=>fit());return k}));
+const qc=p=>QFL[p]||(QFL[p]=ff('qp'+p,QU+'v4/'+'colrv1/woff2/p'+p+'.woff2').then(k=>{if(!k)delete QFL[p];else if(cur===p||p===1)requestAnimationFrame(()=>fit());vCheck(p,k);return k}));
 const qfam=p=>QCOL()?'qp'+p+',qs'+p:'qs'+p;
 const qfont=p=>{const L=[qs(p)];if(QCOL())L.push(qc(p));return new Promise(ok=>{let n=L.length;L.forEach(x=>x.then(k=>{if(k)ok(true);else if(!--n)ok(false)}))})};
 const wait=(x,ms)=>Promise.race([x,new Promise(r=>setTimeout(()=>r('late'),ms))]);
 const qglyph=p=>{const k=Math.floor((p-1)/20)+1;if(!QGC[k])QGC[k]=fetch('g/'+String(k).padStart(2,'0')+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete QGC[k];throw e});return QGC[k]};
 let QBS=null;const qbasm=async()=>{if(QBS)return QBS;const g=await qglyph(1);const ok=await qfont(1);QBS=ok?g['1'][1].slice(0,4):[];return QBS};
 
+/* تلوين احتياطي: إن لم يدعم الجهاز الخط الملوّن تُقرأ أشكال الحروف وألوانها من ملف الخط وتُرسم مباشرة */
+const VG={},VOK={},VF=/[?&]vg=1/.test(location.search);let VUSE=false;
+const vChars=(g,p)=>(g[p]||g[String(p)]||[]).flat().filter(Boolean).join('');
+function vCol(p,s){try{const c=document.createElement('canvas');c.width=1400;c.height=130;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#000';x.direction='rtl';x.textAlign='right';x.font='44px qp'+p;const a=[...s];x.fillText(a.slice(0,34).join(''),1390,55);x.fillText(a.slice(34,68).join(''),1390,115);const d=x.getImageData(0,0,1400,130).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>150&&Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])>60&&++n>12)return true;return false}catch(e){return null}}
+function vParse(b){const d=new DataView(b),u8=o=>d.getUint8(o),u=o=>d.getUint16(o),i16=o=>d.getInt16(o),T={};for(let i=0,n=u(4);i<n;i++){const o=12+i*16;T[String.fromCharCode(u8(o),u8(o+1),u8(o+2),u8(o+3))]=d.getUint32(o+8)}
+ const em=u(T.head+18),lf=u(T.head+50),nh=u(T.hhea+34),loc=g=>T.glyf+(lf?d.getUint32(T.loca+g*4):u(T.loca+g*2)*2),adv=g=>u(T.hmtx+Math.min(g,nh-1)*4);
+ const cm={};for(let i=0,n=u(T.cmap+2);i<n;i++){const s=T.cmap+d.getUint32(T.cmap+4+i*8+4),f=u(s);if(f===4){const k=u(s+6),e=s+14,st=e+k+2,dl=st+k,ro=dl+k;for(let j=0;j<k;j+=2)for(let c=u(st+j);c<=u(e+j)&&c<65535;c++){const r=u(ro+j),g=r?u(ro+j+r+(c-u(st+j))*2):c;if(g)cm[c]=(r?g+u(dl+j):c+u(dl+j))&65535}}else if(f===12)for(let j=0,m=d.getUint32(s+12);j<m;j++){const q=s+16+j*12,a=d.getUint32(q);for(let c=a;c<=d.getUint32(q+4);c++)cm[c]=d.getUint32(q+8)+c-a}}
+ const path=(g,M,dp)=>{const o0=loc(g);if(o0===loc(g+1)||dp>5)return '';const nc=i16(o0);let o=o0+10,out='';const X=(x,y)=>(M[0]*x+M[2]*y+M[4]).toFixed(0)+' '+(-(M[1]*x+M[3]*y+M[5])).toFixed(0);
+  if(nc<0){let f;do{f=u(o);const h=u(o+2);let e,q;o+=4;if(f&1){e=i16(o);q=i16(o+2);o+=4}else{e=d.getInt8(o);q=d.getInt8(o+1);o+=2}if(!(f&2))e=q=0;let a=1,b2=0,c=0,k=1;const F=()=>{const v=i16(o)/16384;o+=2;return v};if(f&8)a=k=F();else if(f&64){a=F();k=F()}else if(f&128){a=F();b2=F();c=F();k=F()}
+    out+=path(h,[M[0]*a+M[2]*b2,M[1]*a+M[3]*b2,M[0]*c+M[2]*k,M[1]*c+M[3]*k,M[0]*e+M[2]*q+M[4],M[1]*e+M[3]*q+M[5]],dp+1)}while(f&32);return out}
+  const E=[];for(let i=0;i<nc;i++){E.push(u(o));o+=2}o+=2+u(o);const n=E.length?E[E.length-1]+1:0,F=[];while(F.length<n){const f=u8(o++);F.push(f);if(f&8){let r=u8(o++);while(r--)F.push(f)}}
+  const rd=(s,m)=>{let v=0;return F.map(f=>{if(f&s){const k=u8(o++);v+=f&m?k:-k}else if(!(f&m)){v+=i16(o);o+=2}return v})},xs=rd(2,16),ys=rd(4,32);let s=0;
+  for(const e of E){const P=[];for(let i=s;i<=e;i++)P.push([xs[i],ys[i],F[i]&1]);s=e+1;if(P.length<2)continue;let a=P[0];if(!a[2]){const z=P[P.length-1];if(z[2]){P.unshift(P.pop());a=P[0]}else{a=[(a[0]+z[0])/2,(a[1]+z[1])/2,1];P.unshift(a)}}P.push(a);out+='M'+X(a[0],a[1]);let c=null;
+   for(let i=1;i<P.length;i++){const q=P[i];if(q[2]){out+=c?'Q'+X(c[0],c[1])+' '+X(q[0],q[1]):'L'+X(q[0],q[1]);c=null}else{if(c)out+='Q'+X(c[0],c[1])+' '+X((c[0]+q[0])/2,(c[1]+q[1])/2);c=q}}out+='Z'}return out};
+ const C=T.COLR,P=T.CPAL,B={},pal=i=>{if(i===65535)return '#000';const q=P+d.getUint32(P+8)+(u(P+12)+i)*4;return 'rgb('+u8(q+2)+','+u8(q+1)+','+u8(q)+')'};
+ if(C&&P){const bo=C+d.getUint32(C+4),lo=C+d.getUint32(C+8);for(let i=0,n=u(C+2);i<n;i++){const q=bo+i*6,f=u(q+2),m=u(q+4),L=[];for(let j=f;j<f+m;j++)L.push([u(lo+j*4),pal(u(lo+j*4+2))]);B[u(q)]=L}}
+ const K={};return {em,svg(s){let x=0,h='';for(const ch of [...s].reverse()){const g=cm[ch.codePointAt(0)];if(!g)continue;const k=K[g]||(K[g]=(B[g]||[[g,'#000']]).map(([l,c])=>`<path fill="${c}" d="${path(l,[1,0,0,1,0,0],0)}"/>`).join(''));h+=x?`<g transform="translate(${x} 0)">${k}</g>`:k;x+=adv(g)}return `<svg viewBox="0 ${-em} ${em} ${em}" aria-hidden="true">${h}</svg>`}}}
+const vLoad=p=>VG[p]||(VG[p]=(async()=>{for(const q of ['','?d=1'])try{const r=await fetch(QU+'v4/colrv1/ttf/p'+p+'.ttf'+q);if(r.ok)return vParse(await r.arrayBuffer())}catch(e){}delete VG[p];return null})());
+async function vCheck(p,k){if(!k&&!VF)return;if(VOK[p]===undefined){const g=await qglyph(p).catch(()=>({}));const v=VF?false:vCol(p,vChars(g,p));VOK[p]=v!==false}if(!VOK[p])VUSE=true;vPaint()}
+function vPaint(){if(!VUSE)return;document.querySelectorAll('#pg .ln.q').forEach(async l=>{const m=/^"?qp(\d+)/.exec(l.style.fontFamily);if(!m||l.dataset.v)return;l.dataset.v=1;const f=await vLoad(+m[1]);if(!f){delete l.dataset.v;return}[...l.children].forEach(s=>{if(s.querySelector('.gv'))return;const h=f.svg(s.textContent);if(!h.includes('<path'))return;s.classList.add('vx');s.insertAdjacentHTML('beforeend','<i class="gv">'+h+'</i>')})})}
 const chunk=p=>Math.floor((p-1)/20)+1;
 function load(p){const k=chunk(p);if(!cache[k])cache[k]=fetch('m/'+String(k).padStart(2,'0')+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[k];throw e});return cache[k]}
 const surOf=p=>{let s=1;for(let i=1;i<=114;i++)if(SP[i]<=p)s=i;return s};
@@ -173,7 +192,7 @@ $('rules').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){(RS[t.d
 $('rst').onclick=()=>{RS={};saveRS();applyRules();legend()};
 applyRules();legend();
 let WT=0,ZV=1,NXT=0;let cur=1,data=null,GL=null,GP=0;let GM=true;
-function fit(){const pg=$('pg');const W=pg.clientWidth-parseFloat(getComputedStyle(pg).paddingLeft)*2;if(!data||W<=0)return;
+function fit(){vPaint();const pg=$('pg');const W=pg.clientWidth-parseFloat(getComputedStyle(pg).paddingLeft)*2;if(!data||W<=0)return;
  const m=$('meas');const base=40;m.style.fontSize=base+'px';let r=99;
  m.style.fontFamily=GL?qfam(GP):'';data.forEach((L,i)=>{if(L[0]!=='a'||L[1])return;m.innerHTML=GL?GL[i].map(x=>'<span>'+x+'</span>').join(' '):L[2].map(word).join(' ');const w=m.scrollWidth;if(w>0)r=Math.min(r,W/w)});
  if(r===99)r=W/(base*14);const cs=getComputedStyle(pg),LH=(pg.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/15,fs=Math.max(8,Math.min(base*r*0.985,LH/(GL?1.25:1.55)));
@@ -185,7 +204,7 @@ let LT=3000;async function show(p,push){const was=cur;clearTimeout(WT);WT=setTim
  const pg=$('pg');
  try{RST('load '+p);const c=await wait(load(p),15000);if(c==='late')throw new Error('slow');RST('data');if(cur!==p)return;data=c[p];GL=null;
   let late=false;if(GM){try{const all=Promise.all([qglyph(p),qfont(p),data.some(L=>L[0]==='b')?qbasm():0]).then(r=>[r[0],r[1]],()=>[{},false]),z=await wait(all,LT);LT=2500;if(cur!==p)return;if(z==='late'){late=true;all.then(([g,ok])=>{if(ok&&g[p]&&cur===p&&!HZ.on)show(p,false)})}else if(z[1]&&z[0][p]){GL=z[0][p];GP=p}}catch(e){}}
-  KY=pageKeys(p,data);pg.classList.toggle('qg',!!GL);{let n=$('fnote');if(!n){n=document.createElement('p');n.id='fnote';n.style.cssText='text-align:center;color:#b45309;font-size:14px;margin:4px 12px';document.querySelector('.pgn').after(n)}n.textContent=late?'يصل خط مصحف المدينة بعد لحظات…':GM&&!GL?'تعذّر تحميل خط مصحف المدينة على هذا الجهاز، فظهر الخط البديل ('+(SVGF?'نسخة الآيباد والآيفون':'نسخة كروم')+').':''}
+  KY=pageKeys(p,data);pg.classList.toggle('qg',!!GL);{let n=$('fnote');if(!n){n=document.createElement('p');n.id='fnote';n.style.cssText='text-align:center;color:#b45309;font-size:14px;margin:4px 12px';document.querySelector('.pgn').after(n)}n.textContent=late?'يصل خط مصحف المدينة بعد لحظات…':GM&&!GL?'تعذّر تحميل خط مصحف المدينة على هذا الجهاز، فظهر الخط البديل .':''}
   pg.innerHTML=data.map((L,i)=>GL?glineHTML(L,i):lineHTML(L)).join('')+`<div class="pn">${ar(p)}</div>`;data.forEach((L,i)=>{if(L[0]==='a')[...pg.children[i].children].forEach((e,j)=>{const k=KY[i][j];if(!k)return;if(k[0]==='#')e.dataset.n=k.slice(1);else e.dataset.k=k})});fit();if(window.MT)MT.page();
   clearTimeout(WT);pg.classList.remove('wt');if(p!==was){const m=document.querySelector('main');m.scrollTop=0;m.scrollLeft=0}$('nx2').disabled=p>=604;$('pv2').disabled=p<=1;try{parent!==window&&parent.postMessage({rihla:'open'},'*')}catch(e){}clearTimeout(NXT);const sv=(navigator.connection||{}).saveData;if(!sv)NXT=setTimeout(async()=>{if(cur!==p)return;if(QCOL())await qc(p);if(cur!==p)return;const n=Math.min(604,p+1);await Promise.all([load(n).catch(()=>{}),qglyph(n).catch(()=>{}),qs(n)]);if(cur===p&&QCOL())qc(n)},900);}
  catch(e){try{parent.postMessage({rihla:'err',m:'show '+(e&&e.message)},'*')}catch(x){}clearTimeout(WT);pg.classList.remove('wt');pg.innerHTML='<div class="ld">تعذّر تحميل الصفحة. تأكدي من الإنترنت.<br><button type="button" id="rty" style="margin-top:14px;min-height:48px;padding:0 22px;border-radius:14px;border:0;background:var(--n1);color:#fff;font:inherit;font-weight:700">إعادة المحاولة</button></div>';$('rty').onclick=()=>show(p,false);try{parent!==window&&parent.postMessage({rihla:'open'},'*')}catch(x){}}}
