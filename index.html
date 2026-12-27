@@ -190,7 +190,8 @@ body.onlv .legend,body.onlv #hsub,body.onlv .htools{display:none}
 .th{font-size:24px;margin:6px 2px 10px}.tsh{font-size:18px;color:var(--gold);margin:18px 2px 6px}
 .trow{background:var(--card,light-dark(#fff,#13203a));border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0}.trow.all{border-color:#16a34a;box-shadow:0 0 0 2px #16a34a33}
 .tw{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:8px}.tn{background:var(--n1);color:#fff;border-radius:10px;min-width:38px;height:38px;display:grid;place-items:center}
-.tc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(min-width:700px){.tc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.trow .tc>:first-child{grid-column:1/-1;min-height:64px}.trow .tc>:last-child{grid-column:auto!important}}@media(min-width:700px){.tc{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;font:inherit;cursor:pointer;padding:6px}
 .tk small{font-size:13px;color:var(--mut)}.tk b{font-size:16px}.tk.ok{background:#16a34a1f;border-color:#16a34a}.tk.ok b{color:#15803d}
 .tk:disabled{cursor:default;opacity:.85}.rep{cursor:default}.rb{display:flex;gap:6px;margin-top:2px}.rb button{min-width:44px;min-height:36px;border:1.5px solid var(--line);border-radius:10px;background:light-dark(#fff,#0e1a30);color:inherit;font-size:20px;font-weight:700;cursor:pointer}
@@ -947,7 +948,7 @@ function tasmee(){const b=$('tbody'),T=tToday();if(TSW==null)TSW=T.n;const n=TSW
  const W=tWait(n),V=STU.filter(x=>!tHid(x.id,n)),H=STU.filter(x=>tHid(x.id,n)),Q=V.map(x=>[x,tSes(x.id,n)]).filter(x=>x[1]&&!/^[cd]$/.test(x[1].k)).sort((p,q)=>p[1].t-q[1].t),F=V.filter(x=>/^[cd]$/.test((tSes(x.id,n)||{}).k||'')),N=V.filter(x=>!wdone(x.c&&x.c[n])&&!tSes(x.id,n)),R1=W.slice(1);
  const nm=x=>esc(NAMES[x.id]||'طالبة'),pn=x=>TSP!==x.id?'':tPan(x.id,n);
  const row=(x,i,c,sm,bt)=>`<div class="tdr ${c}${TSP===x.id?' on':''}" data-id="${esc(x.id)}"><div class="tdh"><i>${i}</i><span><b>${nm(x)}</b><small>${sm}</small></span><button type="button" data-ts="st">${TSP===x.id?'إغلاق':bt}</button></div>${pn(x)}</div>`;
- const pr=c=>{c=c||{};if(c.m)return 'سجّلت: فائت';if(c.n)return 'سجّلت: لم أحفظ';const L=[];if(!c.w)L.push('القراءة');if(!c.t)L.push('التفسير');if((c.r||0)<7)L.push('التكرار'+(c.r?' ('+ar(c.r)+' من ٧)':''));if(!c.l)L.push('الاستماع');return L.length===4&&!c.r?'لم تبدأ بعد':'بقي عليها: '+L.join('، ')};
+ const pr=c=>{c=c||{};if(c.m)return 'سجّلت: فائت';if(c.n)return 'سجّلت: لم أحفظ';const L=[];if(!c.t)L.push('التفسير');if((c.r||0)<7)L.push('التكرار'+(c.r?' ('+ar(c.r)+' من ٧)':''));if(!c.l)L.push('الاستماع'+(hv(c)?' ('+ar(hv(c))+' من ٣)':''));return L.length===3&&!c.r&&!hv(c)?'لم تبدأ بعد':'بقي عليها: '+L.join('، ')};
  b.innerHTML=`<h2 class="th">التسميع اليومي</h2><div class="tdw"><button type="button" data-ts="pv" aria-label="الورد السابق"${n<=1?' disabled':''}>${IC('prev')}</button><div><b>الورد ${ar(n)}${n===T.n?(T.now?'، ورد اليوم':'، الورد القادم'):''}</b><small>${wname(w)}</small>${D?`<small>${D.w} ${dH(D.h)} الموافق ${dM(D.g)}</small>`:''}</div><button type="button" data-ts="nx" aria-label="الورد التالي"${n>=60?' disabled':''}>${IC('next')}</button></div>
  <div class="tdc" style="grid-template-columns:1fr 1fr"><div><b>${ar(Q.length)}</b>تم التسميع</div><div><b>${ar(W.length+F.length+N.length)}</b>لم تُسمّع</div></div>
  <div class="tdt">${n!==T.n?`<button type="button" data-ts="td">${IC('cal')}${T.now?'ورد اليوم':'الورد القادم'}</button>`:''}<button type="button" data-ts="rf">${IC('clock')}تحديث القائمة</button></div><div class="stt"><button type="button" class="bx p" data-ed="add">${IC('mic')}إضافة تسميع</button><button type="button" class="bx d" data-ed="wipe">${IC('x')}مسح نتائج الورد</button></div>${sForm()}
@@ -1096,10 +1097,10 @@ const pBest=(a,b)=>{const o=Object.assign({},a);for(const k in b||{})if(!o[k]||(
 const pEff=(c,p)=>{const o=Object.assign({},c);for(const n in p||{})if((p[n].z||0)>((o[n]||{}).z||0))o[n]=Object.assign({},p[n]);return o};
 function stFix(){STU.forEach(x=>{if(!x.c0||x.c!==x.cx)x.c0=x.c||{};x.c=x.cx=pEff(x.c0,(TEV[x.id]||{}).p)})}
 function tProg(id,patch,l){const x=STU.find(y=>y.id===id);if(!x)return;const z=Date.now(),old={},E=TEV[id]=TEV[id]||{l:[],s:[]};E.p=Object.assign({},E.p);
- for(const n in patch){old[n]=Object.assign({},(x.c||{})[n]);delete old[n].z;const v=Object.assign({w:0,t:0,r:0,l:0},patch[n],{z});if(wdone(v)){if(!v.d)v.d=z}else delete v.d;E.p[n]=v}
+ for(const n in patch){old[n]=Object.assign({},(x.c||{})[n]);delete old[n].z;const v=Object.assign({w:0,t:0,r:0,l:0},patch[n],{z});if(wdone(v)){v.w=1;if(!v.d)v.d=z}else delete v.d;E.p[n]=v}
  stFix();if(SITE())tSave(id);else if(DB&&DB.doc){delete E.p;DB.doc('progress/'+id).set({c:x.c,u:x.u||z}).catch(()=>toast('تعذّر الحفظ'))}else tKeep();
  renderTrk();if(l)undo(l,()=>tProg(id,old))}
-const FULL={w:1,t:1,r:7,l:1,b:1};
+const FULL={w:1,t:1,r:7,l:1,h:3,b:1};
 /* ===== نتائج التسميع ===== */
 const lDT=t=>{const d=new Date(t||Date.now());return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
 const wOpt=v=>WARDS.map(w=>`<option value="${w[0]}"${w[0]===v?' selected':''}>الورد ${ar(w[0])}: ${wname(RG(w))}</option>`).join('');
@@ -1154,7 +1155,7 @@ $('tbody').addEventListener('click',async e=>{const t=e.target.closest('button')
   else if(a==='unh'){tHide(t.dataset.id,TSW,0)}
   return}
  if(!TSEL)return;const n=+t.dataset.w;if(!n||t.disabled)return;e.stopImmediatePropagation();const x=STU.find(y=>y.id===id)||{c:{}},c=Object.assign({},(x.c||{})[n]);tick();
- if(t.classList.contains('rp'))c.r=Math.min(7,(c.r||0)+1);else if(t.classList.contains('rm'))c.r=Math.max(0,(c.r||0)-1);else if(t.dataset.f){const f=t.dataset.f;c[f]=c[f]?0:1;if(f==='n'||f==='m')c.x=Date.now()}else return;const sy=scrollY;tProg(id,{[n]:c},'عُدّل الورد '+ar(n));scrollTo(0,sy)},true);
+ if(t.dataset.c==='h')hSet(c,hv(c)+(t.classList.contains('rp')?1:-1));else if(t.classList.contains('rp'))c.r=Math.min(7,(c.r||0)+1);else if(t.classList.contains('rm'))c.r=Math.max(0,(c.r||0)-1);else if(t.dataset.f){const f=t.dataset.f;c[f]=c[f]?0:1;if(f==='n'||f==='m')c.x=Date.now()}else return;const sy=scrollY;tProg(id,{[n]:c},'عُدّل الورد '+ar(n));scrollTo(0,sy)},true);
 $('tbody').addEventListener('change',e=>{if(e.target.classList.contains('f3'))$('stf').querySelector('.f7').hidden=e.target.value!=='o'});
 const tBusy=()=>{const a=document.activeElement;return !!SF||!!TSP||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('tbody').contains(a))};
 const tHub=()=>`<div class="stt"><button type="button" class="bx" data-go2="rank">${IC('star')}ترتيب الطالبات</button><button type="button" class="bx" data-go2="missed">${IC('clock')}الفوائت (${ar(STU.filter(x=>missL(x.c).length).length)})</button><button type="button" class="bx" data-go2="settings">${IC('palette')}إعدادات الموقع</button>${SITE()?`<button type="button" class="bx" data-go2="qrall">${IC('qr')}بطاقات الباركود</button><button type="button" class="bx" data-go2="reports">${IC('doc')}التقارير</button><button type="button" class="bx" data-go2="backup">${IC('dl')}نسخة احتياطية</button>`:''}<button type="button" class="bx" data-go2="announce">${IC('mic')}إعلان للطالبات</button></div>`;
@@ -1192,30 +1193,30 @@ const DWS=`خمسة أوراد وتثبيتها، ثبّت الله ما حفظ�
 اكتملت الأوراد كلها، فتح الله عليكِ وثبّتكِ.`.split('\n');
 DCF.wt='إنجاز الأسبوع';
 let VW='',RKW=false;
-const PW=10,PT=5,hasT=n=>!!tath(n),bOK=(c,n)=>wdone((c||{})[n])&&(!hasT(n)||!!c[n].b);
+const PW=10,PT=5,hasT=()=>false,bOK=(c,n)=>wdone((c||{})[n])&&(!hasT(n)||!!c[n].b);
 const wkL=k=>WARDS.slice(k*5,k*5+5).map(w=>w[0]),wkN=Math.ceil(WARDS.length/5);
 const doneWk=c=>Array.from({length:wkN},(_,k)=>k).filter(k=>wkL(k).every(n=>bOK(c,n)));
-const wPt=(c,n)=>wdone((c||{})[n])?PW+(hasT(n)&&c[n].b?PT:0):0;
+const wPt=(c,n)=>wdone((c||{})[n])?PW+(c[n].b?PT:0):0;
 const pts=(c,from)=>WARDS.reduce((a,w)=>a+(from&&!(((c||{})[w[0]]||{}).d>=from)?0:wPt(c,w[0])),0);
 const wk0=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-d.getDay());return d.getTime()};
 const nPt=n=>n===1?'نقطة':n===2?'نقطتان':n>=3&&n<=10?'نقاط':'نقطة';
 const award=c=>({s:doneSurahs(c),w:doneWk(c)});
 function showNew(b,a,who){const q=a.s.filter(x=>!b.s.includes(x)).map(x=>()=>showCard(x,who,0,nx)).concat(a.w.filter(x=>!b.w.includes(x)).map(x=>()=>showWk(x,who,0,nx)));function nx(){const f=q.shift();if(f)f()}if(q.length)setTimeout(nx,450);return q.length}
-function setC(n,c){const b=award(PR),o=wdone(PR[n]);if(wdone(c)){if(!c.d)c.d=Date.now()}else delete c.d;PR[n]=c;savePR();const y=scrollY;renderTrk();scrollTo(0,y);greet();if(wdone(c)&&!o)toast('أحسنتِ! أتممتِ الورد '+ar(n)+'، ولكِ '+ar(PW)+' نقاط');showNew(b,award(PR),myName())}
+function setC(n,c){const b=award(PR),o=wdone(PR[n]);if(wdone(c)){c.w=1;if(!c.d)c.d=Date.now()}else delete c.d;PR[n]=c;savePR();const y=scrollY;renderTrk();scrollTo(0,y);greet();if(wdone(c)&&!o)toast('أحسنتِ! أتممتِ الورد '+ar(n)+'، ولكِ '+ar(PW)+' نقاط');showNew(b,award(PR),myName())}
 function setF(n,f,v){const c=Object.assign({},PR[n]||{});c[f]=v;if(f==='n'||f==='m')c.x=Date.now();setC(n,c)}
 function kard(o,c,nx){document.querySelectorAll('.cdov').forEach(x=>x.remove());const d=document.createElement('div');d.className='cdov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',o.h);
  d.innerHTML=`<div class="kd${o.s?' soft':''}"><div class="kt"></div><div class="kl">${lgHTML(c)||IC('star')}</div><div class="kb"><div class="ks">${IC('star').repeat(5)}</div><h3>${esc(o.h)}</h3>${o.who?`<div class="kn">${esc(o.who)}</div>`:''}<p>${esc(o.p)}</p><p class="kq">${o.q}</p><div class="kc">${o.t.map(x=>`<span>${IC('star')}${x}</span>`).join('')}</div><button type="button" class="cx">${o.b||'جزاكِ الله خيرًا'}</button><div class="kf">${esc(cv(c,'fn'))}، ${esc((cv(c,'t1')+' '+cv(c,'t2')).trim())}</div></div></div>`;
  document.body.appendChild(d);try{chime()}catch(e){}const f=document.activeElement,close=()=>{d.remove();if(f&&f.focus)f.focus({preventScroll:true});if(nx)nx()};d.querySelector('.cx').onclick=close;d.querySelector('.cx').focus({preventScroll:true});d.onclick=e=>{if(e.target===d)close()};d.onkeydown=e=>{if(e.key==='Escape')close()}}
 const KST=['نجمة الإتقان','وسام المثابرة','رفيقة القرآن','جوهرة الفصل','زهرة الهمّة'];
 function showCard(sn,who,cf,nx){const s=S[sn-7];if(!s)return;const c=cf||CFG,L=clines(c,'cs',DCS),W=swards(sn).length;kard({h:cv(c,'ct'),who,p:L[(sn-7)%L.length],q:`سورة ${s.n}، ${W===1?'ورد واحد':W===2?'وردان':ar(W)+(W>10?' وردًا':' أوراد')}<br>قراءةً وتفسيرًا وتكرارًا واستماعًا`,t:[KST[sn%5],KST[(sn+2)%5]]},c,nx)}
-function showWk(k,who,cf,nx){const c=cf||CFG,L=clines(c,'ws',DWS),W=wkL(k),p=W.reduce((a,n)=>a+PW+(hasT(n)?PT:0),0);kard({h:cv(c,'wt'),who,p:L[k%L.length],q:`الأوراد من ${ar(W[0])} إلى ${ar(W[W.length-1])}<br>حفظًا وتثبيتًا`,t:[ar(p)+' '+nPt(p),KST[(k+1)%5]]},c,nx)}
+function showWk(k,who,cf,nx){const c=cf||CFG,L=clines(c,'ws',DWS),W=wkL(k),p=W.reduce((a,n)=>a+PW+(hasT(n)?PT:0),0);kard({h:cv(c,'wt'),who,p:L[k%L.length],q:`الأوراد من ${ar(W[0])} إلى ${ar(W[W.length-1])}`,t:[ar(p)+' '+nPt(p),KST[(k+1)%5]]},c,nx)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(b){e.preventDefault();e.stopPropagation();tick();showWk(+b.dataset.wk,b.dataset.who)}},true);
 const curWk=c=>{for(let k=0;k<wkN;k++)if(!wkL(k).every(n=>bOK(c,n)))return k;return -1};
 const wkBar=c=>{const k=curWk(c);return k<0?'':`<div class="wks" aria-hidden="true">${wkL(k).map(n=>`<i class="${bOK(c,n)?'y':wdone((c||{})[n])?'h':''}"></i>`).join('')}</div>`};
 const wkTxt=c=>{const k=curWk(c);if(k<0)return 'اكتملت كل البطاقات';const W=wkL(k),d=W.filter(n=>bOK(c,n)).length;return ar(d)+' من '+ar(W.length)};
 function gStu(){const m=missL(PR).length,p=pts(PR);return `<div class="gpt"><span>${IC('star')}<span style="display:block;background:none;padding:0;min-height:0"><b>${ar(p)}</b>${nPt(p)}</span></span><span>${IC('cap')}<span style="display:block;background:none;padding:0;min-height:0"><b>${wkTxt(PR)}</b>بطاقة الأسبوع</span></span></div>${m?`<button type="button" class="grn" data-go="missed">${IC('clock')}<span>الفوائت: ${ar(m)}</span>${IC('next')}</button>`:''}`}
 function xTop(c,ro){if(!ro&&isT())return '';const who=ro?(NAMES[TSEL]||''):myName(),W=doneWk(c),p=pts(c),m=missL(c).length;
- return `${attBar(ro?TEV[TSEL]:myAtt())}${W.length?`<h3 class="cdh">بطاقات الأسابيع</h3><div class="wkc">${W.map(k=>`<button type="button" data-wk="${k}" data-who="${esc(who)}">${IC('star')}الأوراد ${ar(wkL(k)[0])} إلى ${ar(wkL(k).slice(-1)[0])}</button>`).join('')}</div>`:''}<div class="ptb"><div><b>${ar(p)}</b>${nPt(p)}</div><div><b>${wkTxt(c)}</b>بطاقة الأسبوع${wkBar(c)}</div></div><p class="mhint">لكل ورد مكتمل ${ar(PW)} نقاط، ولتثبيته ${ar(PT)}. وتظهر البطاقة بعد كل خمسة أوراد مع تثبيتها.</p>${ro?'':`<a class="bx p" href="#missed" style="margin:0 0 14px">${IC('clock')}الفوائت${m?' ('+ar(m)+')':''}</a>`}`}
+ return `${attBar(ro?TEV[TSEL]:myAtt())}${W.length?`<h3 class="cdh">بطاقات الأسابيع</h3><div class="wkc">${W.map(k=>`<button type="button" data-wk="${k}" data-who="${esc(who)}">${IC('star')}الأوراد ${ar(wkL(k)[0])} إلى ${ar(wkL(k).slice(-1)[0])}</button>`).join('')}</div>`:''}<div class="ptb"><div><b>${ar(p)}</b>${nPt(p)}</div><div><b>${wkTxt(c)}</b>بطاقة الأسبوع${wkBar(c)}</div></div><p class="mhint">لكل ورد مكتمل ${ar(PW)} نقاط. وتظهر البطاقة بعد كل خمسة أوراد.</p>${ro?'':`<a class="bx p" href="#missed" style="margin:0 0 14px">${IC('clock')}الفوائت${m?' ('+ar(m)+')':''}</a>`}`}
 /* ===== الفوائت ===== */
 const MSR={m:'فائت',n:'لم تحفظه',d:'مضى موعده'};
 function missL(c){const t=new Date();t.setHours(0,0,0,0);const D={};P2D().forEach(x=>D[x.n]=x);return WARDS.map(w=>w[0]).map(n=>{const x=(c||{})[n]||{};if(wdone(x))return 0;const r=x.m?'m':x.n?'n':D[n]&&D[n].t<t.getTime()?'d':'';return r?{n,r,d:D[n]}:0}).filter(Boolean)}
@@ -1229,7 +1230,7 @@ $('tbody').addEventListener('click',e=>{const t=e.target.closest('[data-ms]');if
 const tMs=c=>{const L=missL(c);return `<h3 class="tsh">الفوائت${L.length?' ('+ar(L.length)+')':''}</h3>${L.length?L.map(x=>`<div class="shs"><span><b>الورد ${ar(x.n)}: ${wname(RG(WARDS.find(w=>w[0]===x.n)))}</b><small>${x.r==='n'?'لم تحفظ':MSR[x.r]}${x.d?'، '+x.d.w+' '+dH(x.d.h):''}</small></span><button type="button" class="bx" data-ed="rf" data-n="${x.n}">إكمال</button></div>`).join(''):'<p class="pend">لا توجد فوائت.</p>'}`};
 /* ===== ترتيب الطالبات ===== */
 function rankP(){const f=RKW?wk0():0,L=STU.map(x=>({x,p:pts(x.c,f),d:WARDS.filter(w=>wdone((x.c||{})[w[0]])&&(!f||x.c[w[0]].d>=f)).length,k:doneWk(x.c).length})).sort((a,b)=>b.p-a.p||b.d-a.d||tNm(a.x.id).localeCompare(tNm(b.x.id),'ar')),A=L.filter(x=>x.p),Z=L.filter(x=>!x.p);let r=0,l=null;
- $('tbody').innerHTML=`<h2 class="th">ترتيب الطالبات</h2><div class="mt2"><button type="button" data-rk="0" class="${RKW?'':'on'}">الفصل كله</button><button type="button" data-rk="1" class="${RKW?'on':''}">هذا الأسبوع</button></div><p class="mhint">لكل ورد مكتمل ${ar(PW)} نقاط، ولتثبيته ${ar(PT)}. ومن تساوت نقاطهن فمرتبتهن واحدة.</p>${A.map(o=>{if(o.p!==l){r++;l=o.p}return `<button type="button" class="rkr r${r} srow0" data-id="${esc(o.x.id)}"><i>${ar(r)}</i><span><b>${esc(tNm(o.x.id))}</b><small>${nFt(o.d)}${!f&&o.k?'، '+(o.k===1?'بطاقة أسبوع':o.k===2?'بطاقتا أسبوع':ar(o.k)+' بطاقات أسبوع'):''}</small></span><em>${ar(o.p)}<small>${nPt(o.p)}</small></em></button>`}).join('')||'<p class="pend">لا توجد نقاط بعد، وتبدأ مع أول ورد مكتمل.</p>'}${A.length&&Z.length?`<h3 class="tsh">بلا نقاط ${f?'هذا الأسبوع':'بعد'}</h3><p class="mhint">${Z.map(o=>esc(tNm(o.x.id))).join('، ')}</p>`:''}`}
+ $('tbody').innerHTML=`<h2 class="th">ترتيب الطالبات</h2><div class="mt2"><button type="button" data-rk="0" class="${RKW?'':'on'}">الفصل كله</button><button type="button" data-rk="1" class="${RKW?'on':''}">هذا الأسبوع</button></div><p class="mhint">لكل ورد مكتمل ${ar(PW)} نقاط. ومن تساوت نقاطهن فمرتبتهن واحدة.</p>${A.map(o=>{if(o.p!==l){r++;l=o.p}return `<button type="button" class="rkr r${r} srow0" data-id="${esc(o.x.id)}"><i>${ar(r)}</i><span><b>${esc(tNm(o.x.id))}</b><small>${nFt(o.d)}${!f&&o.k?'، '+(o.k===1?'بطاقة أسبوع':o.k===2?'بطاقتا أسبوع':ar(o.k)+' بطاقات أسبوع'):''}</small></span><em>${ar(o.p)}<small>${nPt(o.p)}</small></em></button>`}).join('')||'<p class="pend">لا توجد نقاط بعد، وتبدأ مع أول ورد مكتمل.</p>'}${A.length&&Z.length?`<h3 class="tsh">بلا نقاط ${f?'هذا الأسبوع':'بعد'}</h3><p class="mhint">${Z.map(o=>esc(tNm(o.x.id))).join('، ')}</p>`:''}`}
 $('tbody').addEventListener('click',e=>{const t=e.target.closest('[data-rk]');if(!t)return;e.stopImmediatePropagation();tick();RKW=t.dataset.rk==='1';renderTrk()},true);
 
 
@@ -1246,7 +1247,7 @@ const annHTML=(a,x)=>`<div class="ann"><span class="ai">${IC('mic')}</span><div>
 function remHTML(){const t=day0(),L=P2D(),D=L.find(x=>x.t===t),R=P2.find(r=>r[3]==='x'&&(()=>{const [m,d]=r[2].split('/').map(Number);return new Date(m>8?2026:2027,m-1,d).getTime()===t})()),N=D||L.find(x=>x.t>t);
  const go=(x,l,s,c)=>`<button type="button" class="rem ${c||''}" data-an="go" data-n="${x.n}">${IC(c?'chk':'book')}<span><b>${l}</b><small>${s}</small></span>${IC('next')}</button>`,nm=x=>'الورد '+ar(x.n)+'، '+wname(RG(WARDS.find(w=>w[0]===x.n)));
  if(D){const c=PR[D.n]||{};if(wdone(c)&&!(hasT(D.n)&&!c.b))return go(D,'أتممتِ ورد اليوم، بارك الله فيكِ',nm(D),'ok');
-  const k=[!c.w&&'القراءة',!c.t&&'التفسير',(c.r||0)<7&&'التكرار',!c.l&&'الاستماع',hasT(D.n)&&!c.b&&'التثبيت'].filter(Boolean);return go(D,'ورد اليوم: '+nm(D),k.length>=(hasT(D.n)?5:4)?'لم تبدئي بعد':'بقي: '+k.join('، '))}
+  const k=[!c.t&&'التفسير',!c.l&&'الاستماع'+(hv(c)?' ('+ar(hv(c))+' من ٣)':''),(c.r||0)<7&&'التكرار'+(c.r?' ('+ar(c.r)+' من ٧)':''),hasT(D.n)&&!c.b&&'التثبيت'].filter(Boolean);return go(D,'ورد اليوم: '+nm(D),k.length>=(hasT(D.n)?4:3)&&!c.r&&!hv(c)?'لم تبدئي بعد':'بقي: '+k.join('، '))}
  return (R?`<div class="rem"><span><b>اليوم: ${esc(R[4])}</b></span></div>`:'')+(N?go(N,'لا ورد اليوم، والقادم '+N.w+' '+dH(N.h),nm(N)):'')}
 function topBar(){const e=$('anc');if(!e)return;const T=isT(),st=!T&&!!myName(),a=annOn();let h='',x='';if(!navigator.onLine)h+=`<div class="ofl" role="status">${IC('clock')}<span>${T?'أنتِ دون إنترنت. تُحفظ نتائج التسميع على هذا الجهاز وتُرسل عند عودة الاتصال.':'أنتِ دون إنترنت. يُحفظ إنجازكِ على جوالكِ ويُرسل عند عودة الاتصال.'}</span></div>`;
  try{x=localStorage.getItem('rihlaAnX')||''}catch(q){}if(st&&a&&String(a.i)!==x)h+=annHTML(a,1);if(st&&$('trk').hidden!==undefined)h+=remHTML();e.hidden=!h;if(e._x!==h){e._x=h;e.innerHTML=h}}
@@ -1261,11 +1262,11 @@ function rData(x,k){const f=rFrom(k),t=day0(),D={},c=x.c||{};P2D().forEach(q=>D[
  const W=WARDS.map(w=>w[0]).filter(n=>D[n]&&(D[n].t<=t&&D[n].t>=f||(f?wdone(c[n])&&c[n].d>=f:act(c[n]))||E.some(s=>s.w===n))),cn=q=>E.filter(s=>s.k===q).length;
  return {id:x.id,W,D,c,E,done:W.filter(n=>wdone(c[n])).length,th:W.filter(n=>hasT(n)&&(c[n]||{}).b).length,ms:missL(c).filter(m=>W.includes(m.n)).length,a:cn('a'),b:cn('b'),n:cn('c'),g:W.filter(n=>attOf(TEV[x.id],n)===0).length,e:E.reduce((q,s)=>q+(+s.e||0),0),p:W.reduce((q,n)=>q+wPt(c,n),0)}}
 const rSub=k=>RPK.find(x=>x[0]===k)[1]+'، حتى '+dParts()[1];
-function rStu(x,k){const r=rData(x,k),c=r.c;return {title:'تقرير الطالبة: '+tNm(x.id),sub:rSub(k),stats:[[ar(r.done)+' من '+ar(r.W.length),'أوراد مكتملة'],[ar(r.th),'أوراد مثبّتة'],[ar(r.ms),'فوائت'],[ar(r.e),'أخطاء التسميع'],[ar(r.g),'غياب'],[ar(r.p),'النقاط']],
- tables:[{t:'الأوراد',cols:[['الورد',74],['الموضع',270],['التاريخ',146],['القراءة',82],['التفسير',82],['التكرار',82],['الاستماع',86],['التثبيت',82],['التسميع',146],['الأخطاء',80]],rows:r.W.map(n=>{const q=c[n]||{},s=r.E.filter(z=>z.w===n).slice(-1)[0];return [ar(n),wname(RG(WARDS.find(w=>w[0]===n))),r.D[n].w+' '+dH(r.D[n].h),!!q.w,!!q.t,(q.r||0)>=7?true:q.r?ar(q.r)+' من ٧':false,!!q.l,hasT(n)?!!q.b:'',s?s.g||'':q.n?'لم تحفظ':q.m?'فائت':'',s?ar(s.e||0):'']})}],
+function rStu(x,k){const r=rData(x,k),c=r.c;return {title:'تقرير الطالبة: '+tNm(x.id),sub:rSub(k),stats:[[ar(r.done)+' من '+ar(r.W.length),'أوراد مكتملة'],[ar(r.ms),'فوائت'],[ar(r.e),'أخطاء التسميع'],[ar(r.g),'غياب'],[ar(r.p),'النقاط']],
+ tables:[{t:'الأوراد',cols:[['الورد',74],['الموضع',422],['التاريخ',146],['التفسير',82],['الاستماع',98],['التكرار',82],['التسميع',146],['الأخطاء',80]],rows:r.W.map(n=>{const q=c[n]||{},s=r.E.filter(z=>z.w===n).slice(-1)[0];return [ar(n),wname(RG(WARDS.find(w=>w[0]===n))),r.D[n].w+' '+dH(r.D[n].h),!!q.t,hv(q)>=3?true:hv(q)?ar(hv(q))+' من ٣':false,(q.r||0)>=7?true:q.r?ar(q.r)+' من ٧':false,s?s.g||'':q.n?'لم تحفظ':q.m?'فائت':'',s?ar(s.e||0):'']})}],
  notes:r.E.filter(s=>s.n).map(s=>(s.w?'الورد '+ar(s.w)+': ':'')+s.n)}}
 function rAll(k){const L=STU.map(x=>rData(x,k)).sort((a,b)=>b.p-a.p||tNm(a.id).localeCompare(tNm(b.id),'ar')),S0=q=>L.reduce((a,r)=>a+r[q],0);return {title:'تقرير الحلقة',sub:rSub(k),stats:[[ar(L.length),'الطالبات'],[ar(S0('done')),'أوراد مكتملة'],[ar(S0('a')+S0('b')+S0('n')),'مرات التسميع'],[ar(S0('ms')),'فوائت'],[ar(S0('g')),'غياب']],
- tables:[{t:'الطالبات بترتيب النقاط',cols:[['م',50],['الاسم',296],['مكتملة',88],['تثبيت',84],['فوائت',84],['متقنة',84],['مراجعة',88],['لم تحفظ',96],['غائبة',80],['أخطاء',84],['النقاط',96]],rows:L.map((r,i)=>[ar(i+1),tNm(r.id)].concat([r.done,r.th,r.ms,r.a,r.b,r.n,r.g,r.e,r.p].map(ar)))}],notes:[]}}
+ tables:[{t:'الطالبات بترتيب النقاط',cols:[['م',50],['الاسم',380],['مكتملة',88],['فوائت',84],['متقنة',84],['مراجعة',88],['لم تحفظ',96],['غائبة',80],['أخطاء',84],['النقاط',96]],rows:L.map((r,i)=>[ar(i+1),tNm(r.id)].concat([r.done,r.ms,r.a,r.b,r.n,r.g,r.e,r.p].map(ar)))}],notes:[]}}
 const repUI=id=>`<div class="mt2 m3">${RPK.map(x=>`<button type="button" data-v3="rp" data-k="${x[0]}" class="${RPP===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>${id?`<button type="button" class="bx p w1" data-v3="r1" data-id="${esc(id)}">${IC('dl')}تجهيز تقرير الطالبة</button>`:`<button type="button" class="bx p w1" data-v3="rg">${IC('dl')}تقرير الحلقة</button><button type="button" class="bx w1" data-v3="ra">${IC('dl')}تقارير كل الطالبات في ملف واحد</button><div class="tfm"><label>طالبة واحدة<select id="rps"><option value="">اختاري الطالبة</option>${STU.map(x=>`<option value="${esc(x.id)}"${x.id===RPS?' selected':''}>${esc(tNm(x.id))}</option>`).join('')}</select></label><button type="button" class="bx" data-v3="r1">${IC('dl')}تقرير هذه الطالبة</button></div>`}<div class="rpo" id="rpo" role="status"></div>`;
 const repP=()=>$('tbody').innerHTML=`<div data-vw="reports${STU.length}"><h2 class="th">التقارير</h2><p class="mhint">اختاري المدة ثم التقرير، وينزل ملف PDF جاهز للطباعة أو الإرسال.</p>${repUI('')}</div>`;
 function fOut(b,bl,fn,msg){const u=URL.createObjectURL(bl);b.innerHTML=`<p>${msg||'الملف جاهز.'}</p><a class="bx p w1" href="${u}" download="${esc(fn)}" target="_blank">${IC('dl')}حفظ الملف</a>`;const f=new File([bl],fn,{type:bl.type});if(navigator.canShare&&navigator.canShare({files:[f]})){const s=document.createElement('button');s.type='button';s.className='bx w1';s.textContent='إرسال الملف';s.onclick=()=>navigator.share({files:[f]}).catch(()=>{});b.appendChild(s)}b.querySelector('a').click()}
@@ -1278,11 +1279,11 @@ async function bkGet(){const o={a:'',tok:SESS.tok},g=async a=>{const j=await api
 const bkBlob=d=>new Blob([JSON.stringify(d)],{type:'application/json'}),bkNm=()=>{const d=new Date(),z=x=>String(x).padStart(2,'0');return `نسخة احتياطية ${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}-${z(d.getMinutes())}.json`};
 async function bkRead(f){const b=$('bko');BKF=null;try{const d=JSON.parse(await f.text());if(!d||d.app!=='rihlatuna'||d.v!==1||!Array.isArray(d.names)||typeof d.progress!=='object'||typeof d.evals!=='object'||typeof d.edits!=='object')throw 0;BKF=d;const n=d.names.filter(x=>!STU.some(y=>y.id===x));
   b.innerHTML=`<div class="stf"><h3>نسخة ${tWhen(d.at)}</h3><p class="mhint">فيها ${ar(d.names.length)} طالبة. ${n.length?'غير موجودات الآن: '+esc(n.join('، '))+'.':'كلهن موجودات الآن.'}</p><button type="button" class="bx p w1" data-v3="rm">إكمال الناقص فقط</button><p class="mhint">يعيد ما فُقد، ولا يمسح أي إنجاز جديد. وهذا هو المناسب غالبًا.</p><button type="button" class="bx d w1" data-v3="rf">الرجوع إلى النسخة كاملة</button><p class="mhint">يعيد كل شيء كما كان وقت النسخة، ويلغي ما تغيّر بعدها. وتُنزّل نسخة من الوضع الحالي أولًا. ولا تُحذف طالبة أُضيفت بعدها.</p></div>`}catch(e){b.innerHTML='<p class="lerr">هذا ليس ملف نسخة احتياطية من المنصة.</p>'}}
-const wSc=c=>c?(c.w?1:0)+(c.t?1:0)+Math.min(7,c.r||0)/7+(c.l?1:0)+(c.b?1:0):0;
+const wSc=c=>c?(c.t?1:0)+Math.min(7,c.r||0)/7+hv(c)/3+(c.b?1:0):0;
 async function bkRestore(full){const d=BKF,b=$('bko'),say=t=>b.innerHTML=`<p>${t}</p>`;if(!d)return;try{say('جارٍ التحقق من الوضع الحالي…');const cur=await bkGet();if(full)fOut(b,bkBlob(cur),bkNm());
   const bad=[];let i=0;for(const n of d.names){say(`جارٍ الاسترجاع: ${ar(++i)} من ${ar(d.names.length)}…`);if(!cur.names.includes(n)){const j=await api({a:'sadd',tok:SESS.tok,name:n,pin:d.pins&&d.pins[n]||''});if(!j.ok){bad.push(n);continue}}
    const B=d.evals[n]||{},E=JSON.parse(JSON.stringify(cur.evals[n]||{})),z=Date.now(),bp=pEff(d.progress[n]||{},B.p),cp=pEff(cur.progress[n]||{},E.p),P=Object.assign({},E.p);let ch=false;
-   const st=c=>JSON.stringify(['w','t','r','l','b','n','m'].map(k=>+(c||{})[k]||0));
+   const st=c=>JSON.stringify(['t','r','b','n','m'].map(k=>+(c||{})[k]||0).concat(hv(c)));
    for(const w of new Set(Object.keys(bp).concat(full?Object.keys(cp):[]))){const x=bp[w],y=cp[w];if(full?st(x)!==st(y):wSc(x)>wSc(y)){P[w]=Object.assign({w:0,t:0,r:0,l:0},x||{},{z});if(!wdone(P[w]))delete P[w].d;ch=true}}
    for(const k of ['s','l']){const H={};(E[k]||[]).forEach(x=>H[x.i]=x);const K={};(B[k]||[]).forEach(x=>{K[x.i]=1;const y=H[x.i];if(!y||full&&JSON.stringify(Object.assign({},y,{u:0}))!==JSON.stringify(Object.assign({},x,{u:0}))){H[x.i]=Object.assign({},x,{u:z});ch=true}});if(full)Object.values(H).forEach(y=>{if(!K[y.i]&&!y.x){H[y.i]=Object.assign({},y,{x:1,u:z});ch=true}});E[k]=Object.values(H).sort((p,q)=>p.t-q.t)}
    if(ch){E.p=P;const j=await api({a:'meval',tok:SESS.tok,name:n,e:E});if(!j.ok){bad.push(n);continue}TEV[n]=E}}
@@ -1343,7 +1344,7 @@ function ryUni(n,pin,old){if(!API||!pin||pin.length<4)return;const h=ryH(),m=ryU
  if(old)for(const k in m)if(m[k].n===n){rySet(k,m[k].u,ryHash(m[k].u,old),ryHash(m[k].u,pin),n);return}}
 
 /* شريط صغير أسفل الشاشة: التحديثات وطريقة التثبيت */
-const VER='8ccdb9e3c2',lsg=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const VER='bd6dc819f6',lsg=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let UPBT=0;
 function upBar(k,t,b,go,ms){const o=$('upb');if(o&&o.dataset.k==='v'&&k!=='v')return;if(o)o.remove();clearTimeout(UPBT);const d=document.createElement('div');d.id='upb';d.dataset.k=k;d.setAttribute('role','status');d.innerHTML=`${k==='i'?IC('home'):'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7M10 20.500h4"/></svg>'}<span>${t}</span><button type="button" class="ug">${b}</button>${k==='v'?'':`<button type="button" class="ux" aria-label="إغلاق">${IC('x')}</button>`}`;document.body.appendChild(d);d.querySelector('.ug').onclick=()=>{if(k!=='v')d.remove();go&&go(d)};const x=d.querySelector('.ux');if(x)x.onclick=()=>{d.remove();if(k==='i')lss('rihlaIns','1')};if(ms)UPBT=setTimeout(()=>d.remove(),ms)}
 const shSig=o=>{o=Object.assign({},o);delete o.c1;delete o.c2;try{const c=JSON.parse(o.cfg||'{}')||{};delete c.an;o.cfg=JSON.stringify(Object.keys(c).sort().map(k=>[k,c[k]]))}catch(e){}if(o.cfg==='[]')delete o.cfg;return JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]))};
@@ -1635,8 +1636,9 @@ function timeForm(d,n){const g=seg(n);const wb=d.querySelector('.wb');const k=d.
 
 let PR={},ME=null,UO=null,PREADY=false,PSAVING=false,PDIRTY=false,TSEL=null,STU=[],NAMES={};
 try{PR=JSON.parse(localStorage.getItem('myProgress')||'{}')}catch(e){PR={}}
-const F=[['w','قراءة الورد'],['t','قراءة التفسير'],['r','تكرار النصاب ٧ مرات'],['l','الاستماع']];
-const wdone=c=>c&&c.w&&c.t&&(c.r||0)>=7&&c.l&&!c.n&&!c.m;
+const F=[['t','قراءة التفسير'],['l','الاستماع ٣ مرات'],['r','تكرار النصاب ٧ مرات']];
+const hv=c=>c?(c.h!=null?+c.h||0:c.l?3:0):0,hSet=(c,v)=>{c.h=Math.max(0,Math.min(3,v));c.l=c.h>=3?1:0;return c};
+const wdone=c=>c&&c.t&&(c.r||0)>=7&&c.l&&!c.n&&!c.m;
 const FL={n:'لم أحفظ',m:'فائت'};
 const flw=(c,f)=>WARDS.map(w=>w[0]).filter(n=>((c||{})[n]||{})[f]);
 const mFl=(a,b)=>{const s=(a.x||0)>=(b.x||0)?a:b;const o={};if(s.x)o.x=s.x;if(s.n)o.n=1;if(s.m)o.m=1;const d=a.d&&b.d?Math.min(a.d,b.d):a.d||b.d;if(d)o.d=d;return o};
@@ -1649,11 +1651,11 @@ function savePR(){try{localStorage.setItem('myProgress',JSON.stringify(PR))}catc
  const go=()=>{if(!PDIRTY){PSAVING=false;return}PDIRTY=false;PSAVING=true;
   api({a:'save',tok:SESS&&SESS.tok,c:PR}).then(j=>{if(!j.ok){PSAVING=false;toast(j.err||'تعذّر الحفظ');return}setTimeout(go,300)}).catch(()=>{PSAVING=false;if(navigator.onLine)toast('تعذّر حفظ المتابعة عند المعلمة، وحُفظت على جوالك')})};
  clearTimeout(savePR._t);savePR._t=setTimeout(go,500)}
-function doneListen(n){if(n==null||typeof n==='string'||(API&&!(SESS&&SESS.r==='s')))return;const c=PR[n]||{};if(!c.l){setF(n,'l',1);toast('تم تسجيل الاستماع للورد '+ar(n))}}
+function doneListen(n){if(n==null||typeof n==='string'||(API&&!(SESS&&SESS.r==='s')))return;const c=PR[n]||{};const h=hv(c);if(h<3){setC(n,hSet(Object.assign({},c),h+1));toast(h===2?'أتممتِ الاستماع للورد '+ar(n)+' ثلاث مرات':'سُجّل الاستماع للورد '+ar(n)+': '+ar(h+1)+' من ٣')}}
 function rowHTML(w,c,ro){c=c||{};const n=w[0];const cell=(f,l)=>`<button class="tk${c[f]?' ok':''}" ${ro?'disabled':''} data-w="${n}" data-f="${f}" aria-pressed="${c[f]?'true':'false'}"><small>${l}</small><b>${c[f]?'تم ✓':'—'}</b></button>`;
  const flc=(f,k)=>`<button class="tk${c[f]?' '+k:''}" ${ro?'disabled':''} data-w="${n}" data-f="${f}" aria-pressed="${c[f]?'true':'false'}"><small>${ro&&f==='n'?'لم تحفظ':FL[f]}</small><b>${c[f]?'نعم':'—'}</b></button>`;
- const r=c.r||0;
- return `<div class="trow${wdone(c)?' all':''}"><div class="tw"><span class="tn">${ar(n)}</span><span>${wname(w)}${tthHTML(n)}</span></div><div class="tc">${cell('w','قراءة الورد')}${cell('t','قراءة التفسير')}<div class="tk rep${r>=7?' ok':''}"><small>تكرار النصاب</small><b>${r>=7?'تم ✓':ar(r)+' / ٧'}</b>${ro?'':`<span class="rb"><button class="rm" data-w="${n}" aria-label="إنقاص التكرار">−</button><button class="rp" data-w="${n}" aria-label="زيادة التكرار">+</button></span>`}</div>${cell('l','الاستماع')}${tath(n)?cell('b','التثبيت'):''}${flc('n','no')}${flc('m','lt')}</div></div>`}
+ const cnt=(l,v,m,k)=>`<div class="tk rep${v>=m?' ok':''}"><small>${l}</small><b>${v>=m?'تم ✓':ar(v)+' / '+ar(m)}</b>${ro?'':`<span class="rb"><button class="rm" data-c="${k}" data-w="${n}" aria-label="إنقاص ${l}">−</button><button class="rp" data-c="${k}" data-w="${n}" aria-label="زيادة ${l}">+</button></span>`}</div>`;
+ return `<div class="trow${wdone(c)?' all':''}"><div class="tw"><span class="tn">${ar(n)}</span><span>${wname(w)}${tthHTML(n)}</span></div><div class="tc">${cell('t','قراءة التفسير')}${cnt('الاستماع',hv(c),3,'h')}${cnt('تكرار النصاب',c.r||0,7,'r')}${flc('n','no')}${flc('m','lt')}</div></div>`}
 
 const swards=(sn)=>WARDS.map(RG).filter(w=>w[1]===sn);
 function surahDone(sn,c){const ws=swards(sn);return ws.length>0&&ws.every(w=>wdone((c||{})[w[0]]))}
@@ -1662,7 +1664,7 @@ function cardsHTML(c,who){const ds=doneSurahs(c);if(!ds.length)return '';return 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(b){e.preventDefault();e.stopPropagation();showCard(+b.dataset.card,b.dataset.who)}},true);
 
 function tlHTML(sn,c){const ws=WARDS.map(RG).filter(w=>w[1]===sn);if(!ws.length)return '';c=c||{};
- const st=w=>{const x=c[w[0]]||{};return wdone(x)?2:((x.w||x.t||x.l||(x.r||0)>0)?1:0)};
+ const st=w=>{const x=c[w[0]]||{};return wdone(x)?2:((x.t||hv(x)||(x.r||0)>0)?1:0)};
  const d=ws.filter(w=>st(w)===2).length,n=ws.length,pct=n>1?Math.round(d/(n)*100):(d?100:0);
  const cur=ws.findIndex(w=>st(w)!==2);const pos=n>1?(cur<0?n-1:Math.max(0,cur-0.5+(d&&cur>0?0.5:0))):0;
  const fill=n>1?Math.min(100,(cur<0?100:Math.max(0,(cur)/(n-1)*100))):(d?100:0);
@@ -1716,6 +1718,7 @@ function _renderTrk(){const b=$('tbody');if(!b||$('trk').hidden)return;
   S.map((su,i)=>{const ws=WARDS.map(RG).filter(w=>w[1]===7+i);if(!ws.length)return '';return `<h3 class="tsh">سورة ${su.n}</h3>`+tlHTML(7+i,c)+ws.map(w=>(ro&&isT()?rowHTML(w,c[w[0]],false).replace('لم أحفظ','لم تحفظ').replace(/<\/div>$/,rTls(w[0],c[w[0]])+'</div>'):rowHTML(w,c[w[0]],ro||(DB&&ME&&!PREADY)))).join('')}).join('')}
 $('tbody').addEventListener('click',e=>{const sr=e.target.closest('.srow,.srow0');if(sr){TSEL=sr.dataset.id;renderTrk();scrollTo(0,0);return}
  const t=e.target.closest('button');if(!t||t.disabled||TSEL)return;const n=+t.dataset.w;if(!n)return;const c=PR[n]||{};
+ if(t.dataset.c==='h'){setC(n,hSet(Object.assign({},c),hv(c)+(t.classList.contains('rp')?1:-1)));return}
  if(t.classList.contains('rp')){setF(n,'r',Math.min(7,(c.r||0)+1));return}
  if(t.classList.contains('rm')){setF(n,'r',Math.max(0,(c.r||0)-1));return}
  if(t.dataset.f)setF(n,t.dataset.f,c[t.dataset.f]?0:1)});
@@ -1753,7 +1756,7 @@ async function startSess(){if(!API){OWN=null;ME=null;DB=null;renderTrk();return}
  ME=SESS.name;DB=1;renderTrk();
  try{const j=await api({a:'get',tok:SESS.tok});if(!j.ok){if(j.relog){ME=null;DB=null}renderTrk();return}if(j.name&&SESS&&j.name!==SESS.name){setSess(Object.assign({},SESS,{name:j.name}));ME=j.name;renderWho()}
   const srv=j.c||{},loc=PR,m=Object.assign({},srv);let ch=false;
-  for(const k in loc){const x0=loc[k]||{},y=srv[k]||{};const x={w:x0.w||y.w?1:0,t:x0.t||y.t?1:0,r:Math.max(x0.r||0,y.r||0),l:x0.l||y.l?1:0};Object.assign(x,mFl(x0,y));if(x0.b||y.b)x.b=1;if((x0.z||0)!==(y.z||0)){for(const q in x)delete x[q];Object.assign(x,(x0.z||0)>(y.z||0)?x0:y)}else if(y.z)x.z=y.z;if(JSON.stringify(x)!==JSON.stringify(Object.assign({w:0,t:0,r:0,l:0},y)))ch=true;m[k]=x}
+  for(const k in loc){const x0=loc[k]||{},y=srv[k]||{};const x={w:x0.w||y.w?1:0,t:x0.t||y.t?1:0,r:Math.max(x0.r||0,y.r||0),l:x0.l||y.l?1:0};Object.assign(x,mFl(x0,y));{const H=Math.max(hv(x0),hv(y));if(H)hSet(x,H)}if(x0.b||y.b)x.b=1;if((x0.z||0)!==(y.z||0)){for(const q in x)delete x[q];Object.assign(x,(x0.z||0)>(y.z||0)?x0:y)}else if(y.z)x.z=y.z;if(JSON.stringify(x)!==JSON.stringify(Object.assign({w:0,t:0,r:0,l:0},y)))ch=true;m[k]=x}
   PR=m;PREADY=true;if(ch)savePR();else try{localStorage.setItem('myProgress',JSON.stringify(PR))}catch(e){}renderTrk();PLT=0;pullT()}catch(e){PREADY=true;if(navigator.onLine)toast('تعذّر الاتصال، وتُحفظ متابعتك على جوالك');renderTrk()}}
 async function loadAll(){try{const j=await api({a:'all',tok:SESS.tok});if(!j.ok){if(!j.relog)toast(j.err);return}
  try{localStorage.setItem('rihlaAll',JSON.stringify(j))}catch(e){}allSet(j);stFix();if(!SETV)renderTrk();tEvals()}catch(e){let c=null;try{c=JSON.parse(localStorage.getItem('rihlaAll')||'null')}catch(x){}if(c&&c.names){allSet(c);tLoc();stFix()}if(navigator.onLine)toast('تعذّر الاتصال');if(!SETV)renderTrk()}}
