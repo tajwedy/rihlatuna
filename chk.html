@@ -1,6 +1,0 @@
-<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>chk</title><pre id=o>run</pre><script>
-const o=document.getElementById('o');const J=async u=>(await fetch('https://api.quran.com/api/v4/'+u)).json();
-(async()=>{let out='';for(const [r,L] of [[6,'2:181 8:6 12:1 13:37 15:1 37:130 74:41 2:125 3:154 9:102 10:50'],[9,'2:181 3:28 5:36 8:6 10:1 13:37 14:1 15:1 15:22 37:130 46:14 81:21']])for(const k of L.split(' ')){const [s,a]=k.split(':');
-const f=(await J('recitations/'+r+'/by_ayah/'+k+'?fields=segments,url')).audio_files[0].segments;const c=(await J('chapter_recitations/'+r+'/'+s+'?segments=true')).audio_file.timestamps.find(t=>t.verse_key===k);const z=c.timestamp_from;
-out+=r+' '+k+'\n A '+f.map(x=>(x[1]-x[0]>1?x[0]+1+'-'+x[1]:x[1])+':'+(x[2]/1000).toFixed(1)+'+'+((x[3]-x[2])/1000).toFixed(1)).join(' ')+'\n C '+c.segments.map(x=>x[0]+':'+((x[1]-z)/1000).toFixed(1)+'+'+((x[2]-x[1])/1000).toFixed(1)).join(' ')+'\n'}
-o.textContent='DONE\n'+out})()</script>

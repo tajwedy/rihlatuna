@@ -224,17 +224,24 @@ $('lg').onclick=()=>{if(!GO&&window.MT)MT.close();setG(!GO)};
 const AC=[7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6],AG=[0];for(let i=0;i<114;i++)AG.push(AG[i]+AC[i]);
 const RCS={h:{n:'محمود خليل الحصري',t:'s',id:6},m:{n:'محمد صديق المنشاوي',t:'s',id:9},k:{n:'إبراهيم الأخضر',t:'a',hf:'ibrahim-al-akhdar'}};
 let RC='h';try{RC=localStorage.getItem('reciter')||'h'}catch(e){}if(!RCS[RC])RC='h';
+const HZX={'h12:1':[0,4.7,7.5,8.9,10.5,12.6],'h15:1':[.8,5.8,9.7,11.6,13.2,16.2,18.3],'h74:41':[0,.6,2.8],'m10:1':[.6,4.9,6.5,7.5,8.7,9.8],'m14:1':[0,4.7,6.7,8.8,9.6,10.7,12,12.4,13.8,14.2,15.5,16.3,17.4,18,19,20.1,21.2],'m15:1':[0,4.7,6.3,7.3,8.4,10.4,11.2],'m46:14':[.7,2.7,3.6,4.9,6,6.8,9.3,9.9,10.7,12.3],'m81:21':[.3,2.7,4.2,5.3]};
+const HZJ={'2:181':3,'8:6':4,'13:37':8};
+function hzFix(d,s){for(const k in HZJ){const [q,a]=k.split(':').map(Number),x=q===s&&d.ay[a];if(!x)continue;const j=HZJ[k],o=[];x.f.forEach(g=>{const i=+g[2].split(':')[2],K=n=>k+':'+n;if(i<j)o.push(g);else if(i>j)o.push([g[0],g[1],K(i+1)]);else{const m=(g[0]*.4+g[1]*.6);o.push([g[0],m,K(j)],[m,g[1],K(j+1)])}});x.f=o}
+ const y=s===37&&d.ay[130];if(y&&y.f.length===4){y.f[2][1]=y.f[3][1];y.f.pop()}return d}
+/* الآية التالية تُجلب مسبقًا حتى يتصل الصوت */
+const HB=new Map();function hzPre(u){if(!u||HB.has(u))return;HB.set(u,null);fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{HB.set(u,URL.createObjectURL(b));if(HB.size>8){const [k,v]=HB.entries().next().value;if(v&&!(HZ.a&&HZ.a.src===v))URL.revokeObjectURL(v);HB.delete(k)}}).catch(()=>HB.delete(u))}
+function hzNext(d,a){const x=d&&d.ay&&d.ay[a+1];if(x&&!hzPast(HZ.s,a+1))hzPre(x.url)}
 function hzData(s,rc){rc=rc||RC;const key=rc+s;if(HZ.ld[key])return HZ.ld[key];const R=RCS[rc];let p;
- if(R.t==='s')p=fetch('https://api.quran.com/api/v4/chapter_recitations/'+R.id+'/'+s+'?segments=true').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const af=j.audio_file,f=[],v={},e={};(af.timestamps||[]).forEach(t=>{const aa=+t.verse_key.split(':')[1];v[aa]=t.timestamp_from;e[aa]=t.timestamp_to;(t.segments||[]).forEach(g=>{if(g.length>=3&&g[2]>g[1])f.push([+g[1],+g[2],s+':'+aa+':'+g[0]])})});f.sort((x,y)=>x[0]-y[0]);return {t:'s',url:af.audio_url,f,v,e}});
+ if(R.t==='s')p=fetch('https://api.quran.com/api/v4/recitations/'+R.id+'/by_chapter/'+s+'?fields=segments,url&per_page=300').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const ay={};(j.audio_files||[]).forEach(x=>{const k=x.verse_key,B=HZX[rc+k],f=[];if(B)for(let i=1;i<B.length;i++)f.push([B[i-1]*1000,B[i]*1000,k+':'+i]);else(x.segments||[]).forEach(g=>{const n=g[1]-g[0],w=(g[3]-g[2])/n;for(let i=0;i<n;i++)f.push([g[2]+w*i,g[2]+w*(i+1),k+':'+(g[0]+1+i)])});ay[+k.split(':')[1]]={url:/^\/\//.test(x.url)?'https:'+x.url:/^https/.test(x.url)?x.url:'https://verses.quran.com/'+x.url,f}});if(!ay[1])throw 0;return {t:'a',ay}});
  else{const n=AC[s-1],q=[];for(let o=0;o<n;o+=100)q.push(fetch('https://datasets-server.huggingface.co/rows?dataset=quranlab/quran-audio&config='+R.hf+'&split=train&offset='+(AG[s-1]+o)+'&length='+Math.min(100,n-o)).then(r=>{if(!r.ok)throw 0;return r.json()}));
   p=Promise.all(q).then(js=>{const ay={};js.forEach(j=>(j.rows||[]).forEach(({row})=>{if(row.surah!==s)return;ay[row.ayah]={url:row.audio_url,f:(row.segments||[]).map(g=>[g.start_ms,g.end_ms,s+':'+row.ayah+':'+g.word_position])}}));if(!ay[1])throw 0;return {t:'a',ay}})}
- p=p.catch(e=>{delete HZ.ld[key];throw e});HZ.ld[key]=p;return p}
+ p=p.then(d=>hzFix(d,s)).catch(e=>{delete HZ.ld[key];throw e});HZ.ld[key]=p;return p}
 function hzSpd(){let v=1;try{v=+localStorage.getItem('recSpeed')||1}catch(e){}return v}
 function hzBtn(){const b=$('hz');b.classList.toggle('on',HZ.on);b.setAttribute('aria-pressed',String(HZ.on));b.innerHTML='<svg class="i" aria-hidden="true"><use href="#i-head"/></svg> '+(HZ.on?'إيقاف':HZ.pend?'استمعي للورد':'استمعي')}
 function hzClear(){document.querySelectorAll('.page [data-k].hl').forEach(x=>x.classList.remove('hl'))}
 function hzStop(){HZ.tk=(HZ.tk||0)+1;HZ.on=false;HZ.to=null;HZ.next=null;HZ.w=null;if(HZ.a)HZ.a.pause();hzClear();hzBtn();if(window.MT&&MT.off)MT.off()}
 function hzAudio(){if(!HZ.a){HZ.a=new Audio();HZ.a.preload='auto';HZ.a.addEventListener('ended',hzEnded)}return HZ.a}
-function hzSet(url,sec){const a=hzAudio();const go=()=>{try{a.currentTime=sec}catch(e){}a.playbackRate=hzSpd();a.play().catch(()=>hzStop())};if(a.src!==url){a.src=url;a.addEventListener('loadedmetadata',go,{once:true})}else go()}
+function hzSet(url,sec){const a=hzAudio();url=HB.get(url)||url;setTimeout(()=>{if(HZ.on)hzNext(HZ.d,HZ.ay)},900);const go=()=>{try{a.currentTime=sec}catch(e){}a.playbackRate=hzSpd();a.play().catch(()=>hzStop())};if(a.src!==url){a.src=url;a.addEventListener('loadedmetadata',go,{once:true})}else go()}
 const SIL='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
 function hzOpen(){const a=hzAudio();if(HZ.ul)return;HZ.ul=1;if(!a.src){a.src=SIL;const q=a.play();if(q)q.catch(()=>{})}}
 async function hzStart(s,ay){const tk=HZ.tk=(HZ.tk||0)+1,d=await hzData(s);if(tk!==HZ.tk)return false;HZ.s=s;HZ.ay=ay;HZ.d=d;HZ.k=null;HZ.on=true;hzBtn();

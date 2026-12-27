@@ -339,8 +339,20 @@ P.lrn=async b=>{const t=sub.lrn;const h=seg('lrn',[['map','خريطة الأخط
  (Object.keys(D.quiz).length?`<h3>مستوى إتقانك</h3>${Object.entries(D.quiz).sort((a,b)=>b[1].n-a[1].n).map(([r,z])=>`<div class="rw" style="border-bottom:1px solid var(--line);padding:4px 0"><span>${R[r]?R[r][1]:r}</span><span style="text-align:end" class="mu">${ar(z.k)} من ${ar(z.n)} · ${z.n>=5&&z.k/z.n>=.8?'متقنة':'قيد التعلّم'}</span></div>`).join('')}`:'')};
 A.qzn=()=>{Q=null;body()};
 let pwA=null;
-async function playWord(k,whole){const {s,a}=PK(k);try{const d=await M.hzData(s,'h');M.hzStop();const L=d.f.filter(x=>whole?x[2].startsWith(s+':'+a+':'):x[2]===k);if(!L.length)throw 0;const t0=L[0][0]/1000,t1=L[L.length-1][1]/1000;
- if(!pwA){pwA=new Audio();pwA.addEventListener('timeupdate',()=>{if(pwA.currentTime>=pwA._e)pwA.pause()})}pwA._e=t1+.05;const f=()=>{pwA.currentTime=Math.max(0,t0-.05);pwA.play().catch(()=>toast('اضغطي مرة أخرى للتشغيل'))};if(pwA._u!==d.url){pwA._u=d.url;pwA.src=d.url;pwA.addEventListener('loadedmetadata',f,{once:true});pwA.load()}else f()}catch(e){toast('تعذّر تحميل الصوت، تأكدي من الاتصال')}}
+/* صوت الكلمة: يُقتطع مقطعها من ملف الآية بعد فكّه، فلا يعتمد على القفز داخل الملف */
+const CB=new Map(),pwEl=()=>{if(!pwA){pwA=new Audio();pwA.preload='auto'}return pwA};
+const PSIL='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
+/* داخل اللمسة نفسها حتى يسمح الآيفون بالتشغيل بعد التحميل */
+const pwOpen=()=>{const A=pwEl();if(A._ul)return;A._ul=1;A.src=PSIL;const q=A.play();if(q)q.catch(()=>{A._ul=0})};
+function ayBuf(u){if(CB.has(u))return CB.get(u);const p=fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>{AX=AX||new (window.AudioContext||window.webkitAudioContext)();const q=AX.decodeAudioData(ab,ok,no);if(q&&q.catch)q.catch(no)}));p.catch(()=>CB.delete(u));CB.set(u,p);if(CB.size>3)CB.delete(CB.keys().next().value);return p}
+function wavOf(buf,a,z){const sr=buf.sampleRate,d=buf.getChannelData(0),i0=Math.max(0,Math.round(a*sr)),n=Math.max(1,Math.min(d.length,Math.round(z*sr))-i0),v=new DataView(new ArrayBuffer(44+n*2)),S=(o,x)=>{for(let i=0;i<x.length;i++)v.setUint8(o+i,x.charCodeAt(i))},fd=Math.min(n>>1,Math.round(sr*.012));
+ S(0,'RIFF');v.setUint32(4,36+n*2,true);S(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);S(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++){const g=Math.min(1,i/fd,(n-1-i)/fd);v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i0+i]*g))*32767,true)}return new Blob([v],{type:'audio/wav'})}
+/* a وz بالثواني، ودونهما تُشغّل الآية كلها */
+async function clip(u,a,z){const A=pwEl(),tk=A._tk=(A._tk||0)+1;A.pause();let src=u;if(a!=null){const m=Math.max(0,.3-(z-a))/2;src=URL.createObjectURL(wavOf(await ayBuf(u),a-.03-m,z+.05+m))}if(A._tk!==tk)return;
+ if(A._b)URL.revokeObjectURL(A._b);A._b=a!=null?src:null;A.src=src;return new Promise((ok,no)=>{const end=()=>{A.removeEventListener('ended',end);A.removeEventListener('pause',end);A.removeEventListener('error',bad);ok()},bad=()=>{end();no()};A.play().then(()=>{A.addEventListener('ended',end);A.addEventListener('pause',end);A.addEventListener('error',bad)}).catch(no)})}
+const wT=(x,k)=>x.f.find(q=>q[2]===k);
+async function playWord(k,whole){const {s,a}=PK(k);pwOpen();M.hzStop();try{const d=await M.hzData(s,'h'),x=d.ay[a],w=!whole&&wT(x,k);if(!whole&&!w)toast('توقيت هذه الكلمة غير متوفر، فهذه الآية كاملة');await(w?clip(x.url,w[0]/1000,w[1]/1000):clip(x.url))}catch(e){toast(navigator.onLine===false?'تعذّر تحميل الصوت، تأكدي من الاتصال':'تعذّر تشغيل الصوت، اضغطي مرة أخرى')}}
 
 /* ───────── ٣) الاستماع والتكرار ───────── */
 const LS=Object.assign({m:'page',r:1,e:1,v:1,f:true,w:true,s:0,a:1,b:1},lg('mushafListen',{}));
@@ -464,7 +476,7 @@ function segs(buf,H){const d=buf.getChannelData(0),sr=buf.sampleRate,st=Math.flo
  const h0=H[0][0],h1=H[H.length-1][1],f=(z-a)/Math.max(1,h1-h0),cut=[a];for(let i=1;i<H.length;i++){const c=a+((H[i-1][1]+H[i][0])/2-h0)*f,w=Math.max(4,Math.min(30,(H[i][1]-H[i-1][0])*f*.22));let b=Math.round(c),m=1e9;for(let j=Math.max(cut[i-1]+5,Math.round(c-w));j<=Math.min(z-5,c+w);j++){const v=((E[j-1]||0)+E[j]+(E[j+1]||0))/3+Math.abs(j-c)/w*mx*.04;if(v<m){m=v;b=j}}cut.push(Math.max(cut[i-1]+2,b))}cut.push(z);
  return {a:a/100,z:(z+1)/100,w:H.map((_,i)=>[cut[i]/100,cut[i+1]/100])}}
 async function recLoad(ay){const k=rKey(ay);if(RB&&RB.k===k&&!RB.re)return RB;const v=await idb('get',k),[s,a]=ay.split(':').map(Number),o={k,ay,v,W:await rangeWords(s,a,s,a)};
- try{const d=await M.hzData(s,'h'),m={};d.f.forEach(x=>{if(!x[2].startsWith(ay+':'))return;const q=m[x[2]];m[x[2]]=q?[Math.min(q[0],x[0]),Math.max(q[1],x[1])]:[x[0],x[1]]});o.H=o.W.map(x=>m[x.k]||null);o.url=d.url}catch(e){o.H=null}
+ try{const x=(await M.hzData(s,'h')).ay[a];o.H=o.W.map(q=>{const y=wT(x,q.k);return y?[y[0],y[1]]:null});o.url=x.url}catch(e){o.H=null}
  if(v)try{const X=AX||(AX=new (window.AudioContext||window.webkitAudioContext)()),ab=await v.b.arrayBuffer();o.buf=await new Promise((ok,no)=>{const p=X.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no)});if(o.H&&o.H.every(Boolean))o.S=segs(o.buf,o.H)}catch(e){o.bad=1}
  return RB=o}
 const ms=()=>MR&&MR.state==='recording'&&MR.ay;
@@ -485,11 +497,11 @@ A.mrec=()=>{if(MR&&MR.state==='recording'){MR.stop();return}ax();const ay=un(rcG
 A.mic=()=>{if(MR&&MR.state==='recording'){MR.stop();return}const nm='صفحة '+ar(M.cur);return mrStart(async b=>{const ty=b.type;RCL.unshift({u:URL.createObjectURL(b),n:nm,e:/mp4/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm'})})};
 A.mdel=async()=>{if(!A.mdel.a){A.mdel.a=1;toast('اضغطي مرة أخرى لحذف تسجيل الآية');setTimeout(()=>A.mdel.a=0,3000);return}A.mdel.a=0;await idb('del',RB.k);RB=null;recOut()};
 const mine=(a,z)=>new Promise(ok=>{const X=ax(),q=X.createBufferSource();q.buffer=RB.buf;q.connect(X.destination);q.onended=ok;cmpStop.s=q;q.start(0,a,Math.max(.05,z-a))});
-const hus=(a,z)=>new Promise((ok,no)=>{if(!pwA){pwA=new Audio();pwA.addEventListener('timeupdate',()=>{if(pwA.currentTime>=pwA._e)pwA.pause()})}const A0=pwA,e=z/1000+.04,me=CT;A0._e=e;let t=0;const end=()=>{clearInterval(t);A0.pause();ok()},f=()=>{A0.currentTime=Math.max(0,a/1000-.04);A0.play().then(()=>{t=setInterval(()=>{if(CT!==me||A0.currentTime>=e||A0.paused)end()},25)}).catch(no)};if(A0._u!==RB.url){A0._u=RB.url;A0.src=RB.url;A0.addEventListener('loadedmetadata',f,{once:true});A0.addEventListener('error',()=>{A0._u='';no()},{once:true});A0.load()}else f()});
+const hus=(a,z)=>a==null?clip(RB.url):clip(RB.url,a/1000,z/1000);
 async function play(f,i){M.hzStop();cmpStop();const me=CT;const row=n=>{qa('.rwr').forEach(x=>x.classList.toggle('on',+x.dataset.rwi===n))};try{if(i!=null)row(i);await f(()=>CT===me,row)}catch(e){toast('تعذّر تشغيل الصوت، تأكدي من الاتصال')}if(CT===me)row(-1)}
 A.rmine=()=>play(()=>RB.S?mine(RB.S.a,RB.S.z):mine(0,RB.buf.duration));
-A.rhus=()=>play(()=>{const H=RB.H.filter(Boolean);return hus(H[0][0],H[H.length-1][1])});
-A.ralt=()=>{const b=document.querySelector('[data-a=ralt]');if(b.classList.contains('on')){cmpStop();return}return play(async(go,row)=>{b.classList.add('on');b.textContent='⏹ إيقاف';for(let i=0;i<RB.W.length&&go();i++){row(i);const e=document.querySelector(`[data-rwi="${i}"]`);if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'});await hus(...RB.H[i]);if(!go())break;await new Promise(r=>setTimeout(r,120));await mine(...RB.S.w[i]);await new Promise(r=>setTimeout(r,260))}}).then(()=>{b.classList.remove('on');b.textContent='⇄ كلمةً بكلمة'})};
+A.rhus=()=>{pwOpen();return play(()=>hus())};
+A.ralt=()=>{const b=document.querySelector('[data-a=ralt]');if(b.classList.contains('on')){cmpStop();return}pwOpen();return play(async(go,row)=>{b.classList.add('on');b.textContent='⏹ إيقاف';for(let i=0;i<RB.W.length&&go();i++){row(i);const e=document.querySelector(`[data-rwi="${i}"]`);if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'});await hus(...RB.H[i]);if(!go())break;await new Promise(r=>setTimeout(r,120));await mine(...RB.S.w[i]);await new Promise(r=>setTimeout(r,260))}}).then(()=>{b.classList.remove('on');b.textContent='⇄ كلمةً بكلمة'})};
 /* المتشابهات اللفظية */
 let GR=null;
 async function grams(){if(GR)return GR;const W=await scopeWords('all'),m=new Map();W.forEach(x=>{const k=x.s+':'+x.a;if(!m.has(k))m.set(k,[]);m.get(k).push(x)});const g=new Map();m.forEach((v,k)=>{const b=v.map(x=>base(x.t));v.b=b;for(let i=0;i+4<=b.length;i++){const q=b.slice(i,i+4).join(' ');if(!g.has(q))g.set(q,[]);g.get(q).push([k,i])}});return GR={m,g}}
