@@ -652,7 +652,7 @@ const $=id=>document.getElementById(id);
 const API=window.RIHLA_API||'';
 let SESS=null;try{SESS=JSON.parse(localStorage.getItem('rihlaSess')||'null')}catch(e){}
 const RPC={names:['names',o=>({})],edits:['get_edits',o=>({})],login:['login',o=>({p_name:o.name,p_pin:o.pin})],tlogin:['tlogin',o=>({p_pin:o.pin})],get:['get',o=>({p_tok:o.tok})],save:['save',o=>({p_tok:o.tok,p_c:o.c})],chpin:['chpin',o=>({p_tok:o.tok,p_old:o.old,p_new:o.neu})],all:['all',o=>({p_tok:o.tok})],slist:['slist',o=>({p_tok:o.tok})],sadd:['sadd',o=>({p_tok:o.tok,p_name:o.name,p_pin:o.pin})],sedit:['sedit',o=>({p_tok:o.tok,p_old:o.old,p_name:o.name,p_pin:o.pin})],mget:['mget',o=>({p_tok:o.tok})],mall:['mall',o=>({p_tok:o.tok})],meval:['meval',o=>({p_tok:o.tok,p_name:o.name,p_e:o.e})],sdel:['sdel',o=>({p_tok:o.tok,p_name:o.name})],setEdit:['set_edit',o=>({p_tok:o.tok,p_k:o.k,p_v:o.v})]};
-let GUEST=false,GM='';try{GUEST=sessionStorage.getItem('rihlaGuest')==='1'}catch(e){}
+let GUEST=false,GM='';try{sessionStorage.removeItem('rihlaGuest')}catch(e){}
 function setGuest(v){GUEST=v;try{v?sessionStorage.setItem('rihlaGuest','1'):sessionStorage.removeItem('rihlaGuest')}catch(e){}}
 const enD=v=>String(v||'').trim().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
 let LOC={};try{LOC=JSON.parse(localStorage.getItem('surahMapEdits')||'{}')}catch(e){}
@@ -1343,7 +1343,7 @@ function ryUni(n,pin,old){if(!API||!pin||pin.length<4)return;const h=ryH(),m=ryU
  if(old)for(const k in m)if(m[k].n===n){rySet(k,m[k].u,ryHash(m[k].u,old),ryHash(m[k].u,pin),n);return}}
 
 /* شريط صغير أسفل الشاشة: التحديثات وطريقة التثبيت */
-const VER='8aa9432279',lsg=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const VER='8ccdb9e3c2',lsg=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let UPBT=0;
 function upBar(k,t,b,go,ms){const o=$('upb');if(o&&o.dataset.k==='v'&&k!=='v')return;if(o)o.remove();clearTimeout(UPBT);const d=document.createElement('div');d.id='upb';d.dataset.k=k;d.setAttribute('role','status');d.innerHTML=`${k==='i'?IC('home'):'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7M10 20.500h4"/></svg>'}<span>${t}</span><button type="button" class="ug">${b}</button>${k==='v'?'':`<button type="button" class="ux" aria-label="إغلاق">${IC('x')}</button>`}`;document.body.appendChild(d);d.querySelector('.ug').onclick=()=>{if(k!=='v')d.remove();go&&go(d)};const x=d.querySelector('.ux');if(x)x.onclick=()=>{d.remove();if(k==='i')lss('rihlaIns','1')};if(ms)UPBT=setTimeout(()=>d.remove(),ms)}
 const shSig=o=>{o=Object.assign({},o);delete o.c1;delete o.c2;try{const c=JSON.parse(o.cfg||'{}')||{};delete c.an;o.cfg=JSON.stringify(Object.keys(c).sort().map(k=>[k,c[k]]))}catch(e){}if(o.cfg==='[]')delete o.cfg;return JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]))};
@@ -1676,8 +1676,7 @@ function enWipe(){try{localStorage.removeItem('rihlaAll');localStorage.removeIte
 function renderGate(){const g=$('gate');
  if(!GM){g.innerHTML=`<h2>أهلًا بكِ</h2><p>اختاري طريقة الدخول</p>
   ${SESS?`<button class="gb" data-g="c"><span>${IC('home')}</span><b>متابعة بحسابي</b><small>${SESS.r==='t'?'لوحة المعلمة':esc(SESS.name)}</small></button>`:''}  <button class="gb" data-g="s"><span><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></span><b>دخول كطالبة</b><small>باسمك ورمزك، لتسجيل حفظك ومتابعتك</small></button>
-  <button class="gb" data-g="t"><span><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg></span><b>دخول كمعلمة</b><small>لمتابعة الطالبات وإضافتهن وتعديلهن</small></button>
-  <button class="gb" data-g="g"><span><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></span><b>دخول كزائرة</b><small>لتصفح المستويات والمصحف دون تسجيل</small></button>`;
+  <button class="gb" data-g="t"><span><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg></span><b>دخول كمعلمة</b><small>لمتابعة الطالبات وإضافتهن وتعديلهن</small></button>`;
   g.querySelectorAll('.gb').forEach(b=>b.onclick=()=>{tick();if(b.dataset.g==='c'){enOff();route();return}if(b.dataset.g==='g'){enOff();if(SESS){setSess(null);enWipe();startSess()}setGuest(true);PR={};if(location.hash==='#tracker')history.replaceState(null,'',location.pathname+location.search);route();return}GM=b.dataset.g;renderGate()});return}
  const T=GM==='t';
  g.innerHTML=`<button class="back" id="gback" style="margin-top:0">→ رجوع</button><h2>${T?'دخول المعلمة':'دخول الطالبة'}</h2><form class="lg" id="gf">${T?'':'<label>اسمك<input id="ln" autocomplete="username" maxlength="60" placeholder="اكتبي اسمكِ كما سجّلته المعلمة"></label>'}<label>${T?'رمز المعلمة':'رمزك'}<input id="lp" type="password" inputmode="numeric" autocomplete="current-password"></label><button class="s" id="lgo">دخول</button><p class="lerr" id="lerr" role="alert"></p></form>`;
