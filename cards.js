@@ -1267,7 +1267,7 @@ function draw(c,x,o,im){c.save();rr(c,4,4,892,592,0);c.fillStyle='#fff';c.fill()
  if(x.p){ci(R-11);c.fillStyle=o.p;c.fill();txt(c,AR(x.p),cx,cy+20,64,'700','#fff',164,'center')}
  else{txt(c,'الرمز',cx,cy-4,36,'700',o.k,170,'center');txt(c,'الذي اخترتِه',cx,cy+38,30,'700',o.k,176,'center')}
  txt(c,o.fn,850,510,28,'700',o.p,220);
- c.fillStyle=o.s1;c.fillRect(0,538,900,62);txt(c,'أول مرة: ادخلي رياض التجويد برمزكِ المعتاد، ثم رياض القرآن بهذا الرمز',450,577,28,'700',o.p,840,'center');c.restore();rr(c,4,4,892,592,0);c.lineWidth=3;c.strokeStyle=o.p;c.stroke();c.restore()}
+ c.fillStyle=o.s1;c.fillRect(0,538,900,62);txt(c,'ادخلي بهذا الرمز، ثم اختاري رياض التجويد أو رياض القرآن',450,577,28,'700',o.p,840,'center');c.restore();rr(c,4,4,892,592,0);c.lineWidth=3;c.strokeStyle=o.p;c.stroke();c.restore()}
 async function card(x,o){await fonts();const im=await img(o.logo),c=document.createElement('canvas');c.width=1350;c.height=900;const k=c.getContext('2d');k.scale(1.5,1.5);draw(k,x,o,im);return c}
 /* ملف PDF: صفحات A4، ثماني بطاقات في الصفحة */
 async function pdf(L,o,cb){await fonts();const im=await img(o.logo),W=1654,H=2339,per=8,N=Math.ceil(L.length/per),J=[];const c=document.createElement('canvas');c.width=W;c.height=H;const k=c.getContext('2d');
