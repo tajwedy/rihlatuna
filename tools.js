@@ -182,7 +182,7 @@ const byId=(a,b)=>{const m={};(a||[]).concat(b||[]).forEach(x=>{if(!m[x.i]||x.x|
 function merge(a,b){b=Object.assign(blank(),b||{});const o=blank();o.err=byId(a.err,b.err).slice(-1500);
  ['bm','am','ses'].forEach(k=>o[k]=(b[k].t||0)>(a[k].t||0)?b[k]:a[k]);
  [['srs','u'],['quiz','t']].forEach(([k,t])=>{o[k]=Object.assign({},b[k]);for(const i in a[k])if(!o[k][i]||(a[k][i][t]||0)>=(o[k][i][t]||0))o[k][i]=a[k][i]});return o}
-async function rpc(n,b){const A=window.RIHLA_API;if(!A)throw 0;const r=await fetch(A.url+'/rest/v1/rpc/rihla_'+n,{method:'POST',headers:{apikey:A.key,Authorization:'Bearer '+A.key,'Content-Type':'application/json'},body:JSON.stringify(b)});if(r.status===404){NOSQL=true;throw 0}if(!r.ok)throw 0;return r.json()}
+async function rpc(n,b){const A=window.RIHLA_API;if(!A)throw 0;const r=await fetch(A.url+'/rest/v1/rpc/rihla_'+n,{method:'POST',headers:{apikey:A.key,Authorization:'Bearer '+A.key,'Content-Type':'application/json'},body:JSON.stringify(b)});if(r.status===404){NOSQL=true;throw 0}if(!r.ok)throw 0;return JSON.parse((await r.text()).replace(/("g": ?)"متقنة"/g,'$1"تم التسميع"')||'null')}
 let sT=0;
 function save(){ls('mushafData|'+who(),D);badge();if(!SE||SE.r!=='s'||NOSQL)return;clearTimeout(sT);sT=setTimeout(()=>rpc('msave',{p_tok:SE.tok,p_d:D}).catch(()=>{}),900)}
 let UK=null;
