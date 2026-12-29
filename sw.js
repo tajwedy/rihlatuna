@@ -12,6 +12,6 @@ self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method
  if(u.hostname==='verses.quran.foundation'&&u.search)return;
  if(u.hostname==='verses.quran.foundation'&&u.pathname.includes('/fonts/')){e.respondWith((async()=>{let c=null;try{c=await caches.open(F);const h=await c.match(q.url);if(h)return h}catch(x){}const r=await fetch(q);if(c&&r.ok&&r.type!=='opaque')c.put(q.url,r.clone()).catch(()=>{});return r})());return}
  if(u.origin!==self.location.origin||!u.pathname.startsWith(B)||q.headers.has('range')||u.searchParams.has('r'))return;
- const st=/\/(g|m)\/\d+\.json$|quran\.json$|icon-\d+\.png$/.test(u.pathname);
+ const st=/\/(g|m|t)\/\d+\.json$|quran\.json$|icon-\d+\.png$/.test(u.pathname);
  e.respondWith((async()=>{let h;try{h=await (await caches.open(C)).match(key(q.url))}catch(x){return fetch(q)}if(st&&h){e.waitUntil(net(q.url).catch(()=>{}));return h}const n=net(q.url);if(!h)return n;e.waitUntil(n.catch(()=>{}));
   return Promise.race([n.then(r=>r.ok?r:h),new Promise(r=>setTimeout(()=>r(h),6000))]).catch(()=>h)})())});
